@@ -302,6 +302,7 @@ def build_attack_order(chain_script=None, privileged_debug=False):
 
 BENIGN_BUSY_TIMEOUT_SECONDS = 150.0
 BENIGN_STOP_WAIT_SECONDS = 95.0
+ATTACK_SCRIPT_TIMEOUT_SECONDS = 90
 
 
 def stop_benign_workload(
@@ -526,6 +527,7 @@ def write_run_manifest(
         f"kernel: {host['kernel']}",
         f"docker_version: {host['docker_version']}",
         f"falco_version: {host['falco_version']}",
+        f"attack_script_timeout_s: {ATTACK_SCRIPT_TIMEOUT_SECONDS}",
         "[env]",
     ]
     for key in recorded_keys:
@@ -563,6 +565,7 @@ def run_attack_scripts(
     privileged_debug=False,
     lock_path=None,
     busy_timeout=BENIGN_BUSY_TIMEOUT_SECONDS,
+    script_timeout=ATTACK_SCRIPT_TIMEOUT_SECONDS,
 ):
     attack_scripts_dir = Path(attack_scripts_dir)
     order = build_attack_order(
@@ -623,7 +626,7 @@ def run_attack_scripts(
             try:
                 result = subprocess.run(
                     [interpreter, str(script_path), *extra_args],
-                    timeout=30,
+                    timeout=script_timeout,
                     capture_output=True,
                     text=True,
                 )
@@ -640,7 +643,7 @@ def run_attack_scripts(
 
             except subprocess.TimeoutExpired:
                 script_rc = 124
-                log(f"WARNING: {filename} timed out after 30s, continuing")
+                log(f"WARNING: {filename} timed out after {script_timeout}s, continuing")
 
             except Exception as exc:
                 script_rc = 1

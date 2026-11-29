@@ -1602,3 +1602,44 @@ def test_f19_stop_benign_workload_waits_for_busy_and_cleans_locks(tmp_path, monk
     assert any(e[0] == "kill" for e in events)
     assert not lock2.exists()
     assert not busy2.exists()
+
+
+def test_f20_attack_script_timeout_is_90s_and_recorded_in_manifest(tmp_path, monkeypatch):
+    """F20: per-script timeout defaults to 90 s, preserves rc=124, and is recorded in run_manifest.txt."""
+    import inspect
+    import subprocess as real_subprocess
+
+    assert harness.ATTACK_SCRIPT_TIMEOUT_SECONDS == 90
+    sig = inspect.signature(harness.run_attack_scripts)
+    assert sig.parameters["script_timeout"].default == 90
+
+    scripts_dir = _make_scripts(tmp_path, n=1)
+    chain_script = scripts_dir / "scenario10_chain.sh"
+    chain_script.write_text("exit 0\n", encoding="utf-8")
+
+    observed_timeouts = []
+    logged = []
+
+    def fake_run(cmd, timeout=None, capture_output=True, text=True):
+        observed_timeouts.append((Path(cmd[1]).name, timeout))
+        if Path(cmd[1]).name == "scenario10_chain.sh":
+            raise real_subprocess.TimeoutExpired(cmd=cmd, timeout=timeout)
+        return type("Res", (), {"stdout": "", "stderr": "", "returncode": 0})()
+
+    monkeypatch.setattr(harness.time, "sleep", lambda _s: None)
+    monkeypatch.setattr(harness.subprocess, "run", fake_run)
+    monkeypatch.setattr(harness, "log", logged.append)
+
+    windows, _ = harness.run_attack_scripts(scripts_dir, chain_script=chain_script.name)
+    assert observed_timeouts == [("scenario1_sqli.sh", 90), ("scenario10_chain.sh", 90)]
+    assert windows["S1"]["rc"] == 0
+    assert windows["S10"]["rc"] == 124
+    assert any("timed out after 90s" in msg for msg in logged)
+
+    monkeypatch.setattr(
+        harness.subprocess,
+        "run",
+        lambda *a, **k: type("Res", (), {"returncode": 1, "stdout": ""})(),
+    )
+    manifest = harness.write_run_manifest(tmp_path)
+    assert "attack_script_timeout_s: 90\n" in manifest.read_text(encoding="utf-8")
