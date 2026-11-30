@@ -1,0 +1,77 @@
+RUN 20261129T172449Z: 148 alerts, harness score 28/28, S10 stages all fired: True
+
+Attribution counts:
+  attack               66
+  attack_collateral    9
+  ambiguous            0
+  benign               67
+  setup                0
+  unattributed         6
+
+Per scenario
+  (stock) fired=-     alerts=128 matched=-   (expect ~n/a)
+  S1      fired=True  alerts=2   matched=1   (expect ~2)
+  S2      fired=True  alerts=2   matched=2   (expect ~n/a)
+  S3      fired=True  alerts=2   matched=1   (expect ~2)
+  S4      fired=True  alerts=2   matched=1   (expect ~2)
+  S5      fired=True  alerts=2   matched=1   (expect ~1)
+  S6      fired=True  alerts=1   matched=1   (expect ~1)
+  S7      fired=True  alerts=2   matched=2   (expect ~2)
+  S8      fired=True  alerts=2   matched=1   (expect ~6)
+  S9      fired=True  alerts=5   matched=1   (expect ~2)
+  S11     fired=True  alerts=1   matched=1   (expect ~n/a)
+  S12     fired=True  alerts=4   matched=2   (expect ~n/a)
+  S13     fired=True  alerts=1   matched=1   (expect ~n/a)
+  S14     fired=True  alerts=1   matched=1   (expect ~n/a)
+  S15     fired=True  alerts=2   matched=1   (expect ~n/a)
+  S16     fired=True  alerts=5   matched=5   (expect ~n/a)
+  S17     fired=True  alerts=7   matched=1   (expect ~n/a)
+  S18     fired=True  alerts=4   matched=4   (expect ~n/a)
+  S19     fired=True  alerts=2   matched=2   (expect ~n/a)
+  S20     fired=False alerts=2   matched=0   (expect ~n/a)
+  S21     fired=True  alerts=1   matched=1   (expect ~n/a)
+  S22     fired=True  alerts=2   matched=1   (expect ~n/a)
+  S23     fired=True  alerts=1   matched=1   (expect ~n/a)
+  S24     fired=True  alerts=2   matched=1   (expect ~n/a)
+  S25     fired=True  alerts=3   matched=1   (expect ~n/a)
+  S26     fired=False alerts=5   matched=0   (expect ~n/a)
+  S27     fired=True  alerts=2   matched=2   (expect ~n/a)
+  S28     fired=True  alerts=2   matched=2   (expect ~n/a)
+  S29     fired=True  alerts=2   matched=1   (expect ~n/a)
+
+Collateral alerts (9):
+    8x  [S5] crazy_rosalind / Launch Sensitive Mount Container (rule_technique=T1610)
+    1x  [S25] smx-database / SentinelMesh Unauthorized Database Connection (rule_technique=T1021)
+
+S8 alerts by (container, process, dest):
+    2x  smx-webapp / curl -> 104.20.23.154   [EXTERNAL (real S8)]
+  => 2 S8 alert(s) with a real external destination (expect 2: attack + chain)
+
+S5 alerts by source IP:
+    1x  172.18.0.7  [ephemeral client (attacker)]
+
+S6 writes:
+    1x  sh -> /srv/smx/logs/test.log
+
+S9 reads:
+    2x  ('/etc/shadow', 'cat', 'smx-webapp')
+    1x  ('/etc/shadow', 'useradd', 'smx-database')
+    1x  ('/etc/shadow', 'userdel', 'smx-database')
+    1x  ('/root/.ssh/config', 'ssh', 'smx-database')
+
+S7 titles:
+    1x  Grafana Login Succeeded (unconfirmed — username not visible 
+    1x  Grafana Anonymous Dashboard Access
+
+Benign/window coordination:
+  windows=29 pause entries=29 timed-out benign actions=0
+
+S10 chain: latest alert per stage (should increase S1<S3<S4<S9<S8):
+  S1: 2026-11-29T17:32:41Z
+  S3: 2026-11-29T17:32:43Z
+  S4: 2026-11-29T17:32:45Z
+  S9: 2026-11-29T17:32:47Z
+  S8: 2026-11-29T17:32:49Z
+
+============================================================
+CLEAN: every scenario fired, no noise flagged. Safe to freeze.

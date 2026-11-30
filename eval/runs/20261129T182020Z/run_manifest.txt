@@ -1,0 +1,110 @@
+date_utc: 2026-11-29T18:28:37Z
+env_id: E2
+container_prefix: smx
+env_file: /home/vboxuser/SentinelMesh/.env
+host_os: Ubuntu 24.04.5 LTS
+kernel: 6.14.0-27-generic
+docker_version: Docker version 29.10.1, build c48360f
+falco_version: Falco version: 0.45.0; Libs version:  0.26.0
+attack_script_timeout_s: 90
+[env]
+ENV_ID=E2
+COMPOSE_PROJECT_NAME=smx
+CONTAINER_PREFIX=smx
+LAB_NET_NAME=smx_net
+WEBAPP_CONTAINER=smx-webapp
+AUTHSERVICE_CONTAINER=smx-authservice
+DATABASE_CONTAINER=smx-database
+LOGCOLLECTOR_CONTAINER=smx-logcollector
+DASHBOARD_CONTAINER=smx-dashboard
+PROXY_CONTAINER=smx-proxy
+NGROK_CONTAINER=smx-ngrok
+DEBUG_CONTAINER=smx-debug
+WEBAPP_PORT=6000
+AUTHSERVICE_PORT=6001
+POSTGRES_PORT=6432
+GRAFANA_PORT=3300
+FLUENTD_PORT=25224
+LOG_DIR=/srv/smx/logs
+DB_NAME=smx
+DB_USER=postgres
+DB_PASS=smx_pg_9d4e8a2f7c1b6305
+JWT_SECRET=smx_jwt_4b8e2f91c7d360a5e8b1d4f2
+TEST_USER=testuser
+TEST_PASS=smx_user_7c3a9e15b8d240f6
+AUTH_DEFAULT_USER=admin
+AUTH_DEFAULT_PASS=admin123
+GRAFANA_ADMIN_USER=admin
+GRAFANA_ADMIN_PASS=admin
+running_containers: 5
+smx-authservice image=smx-authservice digest=smx-authservice@sha256:cd27e434f6be673f428bedac81f5023b8e3062269397d48fa6246daa8cef7655 image_id=sha256:cd27e434f6be673f428bedac81f5023b8e3062269397d48fa6246daa8cef7655
+smx-dashboard image=smx-dashboard digest=smx-dashboard@sha256:f9c1b2aaafc49aa271f80621bf466a9de577484703de76ed61cdca834cdc4fd6 image_id=sha256:f9c1b2aaafc49aa271f80621bf466a9de577484703de76ed61cdca834cdc4fd6
+smx-database image=smx-database digest=smx-database@sha256:3a36fff637b87dbb6383de058f387d13653209b136618964c73908f91870e0af image_id=sha256:3a36fff637b87dbb6383de058f387d13653209b136618964c73908f91870e0af
+smx-logcollector image=smx-logcollector digest=smx-logcollector@sha256:0312a9334b57dbb89c80c42f701732649c860860b4d6075368cff963bccadc8c image_id=sha256:0312a9334b57dbb89c80c42f701732649c860860b4d6075368cff963bccadc8c
+smx-webapp image=smx-webapp digest=smx-webapp@sha256:054e3d6d7f6404789af68119eaf5eb7af69735eb1ce17ba5e0e474aebf6983bc image_id=sha256:054e3d6d7f6404789af68119eaf5eb7af69735eb1ce17ba5e0e474aebf6983bc
+env_id: E2
+date_utc: 2026-11-29T18:28:37Z
+host: Linux 6.14.0-27-generic x86_64
+Sun Nov 29 18:28:37 2026: Falco version: 0.45.0 (x86_64)
+Sun Nov 29 18:28:37 2026: Falco initialized with configuration files:
+Sun Nov 29 18:28:37 2026:    /etc/falco/config.d/engine-kind-falcoctl.yaml | schema validation: ok
+Sun Nov 29 18:28:37 2026:    /etc/falco/config.d/falco.container_plugin.yaml | schema validation: ok
+Sun Nov 29 18:28:37 2026:    /etc/falco/falco.yaml | schema validation: ok
+Sun Nov 29 18:28:37 2026: System info: Linux version 6.14.0-27-generic (buildd@lcy02-amd64-120) (x86_64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #27~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Tue Jul 22 17:38:49 UTC 2
+falco: Falco version: 0.45.0
+docker: Docker version 29.10.1, build c48360f
+git_commit: 60495b89f80205ca8f4c3d8f2dc47a47a784530f
+285f32f54ba90a0d8151cd6d46e5afe5a3cb6f398215c4cfb530cada1574bedd  detection/falco-rules/s05_db_access.yaml
+a4e52b61f69a0db9db14b05ba87cb9c42af2770c968a11a57be9fac91c844f62  detection/falco-rules/s06_log_tamper.yaml
+40daa98588464dba24a216af9a52c4e4d69f452d2f97a2382481c249e70b024f  detection/falco-rules/s08_exfiltration.yaml
+8373b57c7a2f14710012dea613686ce21288466d919a9b423163f5b9063a6dff  detection/falco-rules/s09_credential_access.yaml
+b384d16416ff610ca5672151e078fc62e7ea8d79f58d9851215a9d3d99e2e3b6  detection/falco-stock/falco-incubating_rules.yaml
+30a1a60263ab97650c851011468da03b17fc0096a7cfa3b6686eba5de73b865b  detection/falco-stock/falco_rules.yaml
+f05ad34f07c43930932ea6dd84c08a37bc8e5ba9f88901ca091ff1b52b3f33d3  detection/falco-stock/falco-sandbox_rules.yaml
+48df78c03baf3198d9942cf0cbb198c30cc506a2892fb905e1d4dae2bdd0f37b  linux_run/benign_workload.sh
+4863dc233bc64125e61d3ddb0525e404dba4465d43b3fd94751148e857e281fe  eval/attribute.py
+48852d5273c59ac4eaab796668f7b103e3e70fb61fdf6a007c77943b2cd7853f  eval/ground_truth.json
+34d15ac701e7cf1e2871a50ea6ba99517f085fa9efd32975df8fb17e5b409464  attack_scripts/scenario10_chain.sh
+935b6f7b6e690304e1a9432d011b9476033dfdf45b68d4730c3684c939c6ded4  attack_scripts/scenario11_terminal_shell.sh
+522fe58b86870d9362205e34efaf2dec47881d4debddf08d7e48251f74fdd335  attack_scripts/scenario12_search_private_keys.sh
+bd00ad180efc2e91ec054f1ef022c469d85c953d0cb04fbf60eb238582068eb8  attack_scripts/scenario13_memfd_exec.sh
+a0f4a7dfa40e9c59667d2b27065aacf77012904bd4f8f554814de7b5390c565a  attack_scripts/scenario14_ptrace_attach.sh
+71798393e52a6c3c365b2916cf509b4218a076b4da420c7cec9d94a3325956ac  attack_scripts/scenario15_packet_socket.sh
+aceac00b98676a29dca797e7c5447960e6a42b6cb949d838c18809a218c45d1d  attack_scripts/scenario16_remove_bulk_data.sh
+d88f0518db11ee4010591f00dcab5ad01e0fb00e4bf70c781ff2194b64103918  attack_scripts/scenario17_exec_dev_shm.sh
+dd8758056530c3634b962bdd8f0941be8d966c0fc624ab32fef8c4b1a4ce338d  attack_scripts/scenario18_cron_persistence.sh
+03e993385bff2fd2f0f35dd4c8e06ccc8000700ebd0ea722736633849e91a474  attack_scripts/scenario19_shell_config.sh
+25bf67490b78616dd92de96793d7e7f52670ca35194ec3762394603b21fd1da7  attack_scripts/scenario1_sqli.sh
+565bf4167a25285c2b8849390d69f57fda01796835052b8be5043d8397dfc59a  attack_scripts/scenario20_useradd.sh
+de46f891551e85f29a30312a99a9991593a8ca0d2f51c844249723dd1571e246  attack_scripts/scenario21_setuid.sh
+43e556e3b25bc7c45a7c4969ce33f8c3f8b9f253fe3abf32572b5cf04312e15e  attack_scripts/scenario22_remote_file_copy.sh
+27d7ded1fc64152149010abbc03a79f2ef1d9f497ff0fbb5230969508dab035f  attack_scripts/scenario23_authorized_keys.sh
+a33084a1b4985d54c29fd19e498c87b8dc7e6bd224ce54800002c7f010baea43  attack_scripts/scenario24_read_proc_environ.sh
+467e0d8fbbad6951c8583b9e8ac7970ecb1c764b94685d825918fd92e70a098d  attack_scripts/scenario25_network_tool.sh
+935d90729e1cfb9b9b637f7b7296ecfec2cb78c58a1ba743d625c3f1332a7dca  attack_scripts/scenario26_hidden_files.sh
+68ef42453e768954c3693608971d28c99ebb66b0a1fa832f3e00edc45910f315  attack_scripts/scenario27_decode_payload.sh
+ea2bdfd8849a2057afedb723cd00486d103c3ad25c072dd3292201a796b9744d  attack_scripts/scenario28_delete_shell_history.sh
+623ce89c193519ad62ed96a0168cafab37897cff7190bc5ceb58873ead0c83cd  attack_scripts/scenario29_privileged_mount.sh
+b03d562b3caa5b936b6a282232d8cb3d674a4f0be73bc0634c3123ce1ce71106  attack_scripts/scenario2_bruteforce.sh
+7748c7c9f885d766166038f071048e87e62c0d47511832abe36ea82650947d3e  attack_scripts/scenario3_default_credentials.sh
+f5a4de401b997a27976cb8bf60762920f281954ad13ac309dd356c25a7c2661a  attack_scripts/scenario4_jwt_confusion.py
+65b5dcc9e03617ba72d6882b0af313a0c6bae55b1b6a796e272e0ff38bd014f6  attack_scripts/scenario5_db_connection.sh
+47cede22fc59e5a0bf0e98f7fa02356472ad216d15aac3d536397066a6a57f46  attack_scripts/scenario6_log_tampering.sh
+2b63038724e453226c09a98316126caabcd0ac3dbcb1663ab8a5200cc7a4a17a  attack_scripts/scenario7_grafana_default_creds.sh
+ea4229c2b81e2208c64b845fc383ba1f586ed2b8dadc8201ad1f4f43fb3a6b31  attack_scripts/scenario8_exfiltration.sh
+e3395a99175d4042439af371e312dde1148f5b7860fc39074df15d9215aec2df  attack_scripts/scenario9_credential_access.sh
+83f794f23caf1baf78a13d8db77c1cb5f98fc8b79ba2d521bdf98820bd698e0e  docker-compose.yml
+b44ae87a7ed4571e444fb918cf5da996119a7b48ea2204f1e7510de575380f4c  env/E1.env
+3c96b439b3315c04384682ef66af4868ec36cb5b532652e4cd6c82450c2565b0  env/E2.env
+smx-dashboard smx-dashboard sha256:f9c1b2aaafc49aa271f80621bf466a9de577484703de76ed61cdca834cdc4fd6
+smx-authservice smx-authservice sha256:cd27e434f6be673f428bedac81f5023b8e3062269397d48fa6246daa8cef7655
+smx-webapp smx-webapp sha256:054e3d6d7f6404789af68119eaf5eb7af69735eb1ce17ba5e0e474aebf6983bc
+smx-database smx-database sha256:3a36fff637b87dbb6383de058f387d13653209b136618964c73908f91870e0af
+smx-logcollector smx-logcollector sha256:0312a9334b57dbb89c80c42f701732649c860860b4d6075368cff963bccadc8c
+time="2026-11-29T18:28:37Z" level=warning msg="The \"NGROK_AUTHTOKEN\" variable is not set. Defaulting to a blank string."
+NAME               IMAGE              COMMAND                  SERVICE        CREATED         STATUS                   PORTS
+smx-authservice    smx-authservice    "python app.py"          authservice    8 minutes ago   Up 8 minutes (healthy)   127.0.0.1:6001->5001/tcp
+smx-dashboard      smx-dashboard      "/run.sh"                dashboard      8 minutes ago   Up 8 minutes             127.0.0.1:3300->3000/tcp
+smx-database       smx-database       "docker-entrypoint.s…"   database       8 minutes ago   Up 8 minutes (healthy)   127.0.0.1:6432->5432/tcp
+smx-logcollector   smx-logcollector   "tini -- /bin/entryp…"   logcollector   8 minutes ago   Up 8 minutes             5140/tcp, 127.0.0.1:25224->24224/tcp
+smx-webapp         smx-webapp         "python app.py"          webapp         8 minutes ago   Up 8 minutes (healthy)   127.0.0.1:6000->5000/tcp
