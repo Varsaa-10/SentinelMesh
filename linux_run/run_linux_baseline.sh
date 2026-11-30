@@ -70,13 +70,18 @@ RUN="$(ls -1d "$RUN_DIR"/2* | sort | tail -n1)"
 
 {
   echo "env_id: ${ENV_ID}"
+  echo "container_engine: ${CONTAINER_ENGINE}"
   echo "date_utc: $(date -u +%FT%TZ)"
   echo "host: $(uname -srm)"
   echo "falco: $(falco --version | head -n1)"
   echo "docker: $(docker --version)"
+  if [ "${CONTAINER_ENGINE}" = "podman" ]; then
+    echo "podman: $(podman --version 2>/dev/null | head -n1 || echo unknown)"
+    echo "selinux: $(getenforce 2>/dev/null || echo unavailable)"
+  fi
   echo "git_commit: $(git rev-parse HEAD 2>/dev/null || echo n/a)"
   sha256sum detection/falco-rules/*.yaml detection/falco-stock/*.yaml linux_run/benign_workload.sh eval/attribute.py eval/ground_truth.json attack_scripts/* docker-compose.yml env/*.env
-  for c in $(docker ps --format '{{.Names}}' | grep "^${CONTAINER_PREFIX}-"); do
+  for c in $(docker ps --format '{{.Names}}' | grep "^${CONTAINER_PREFIX}-" || true); do
     echo "$c $(docker inspect -f '{{.Config.Image}} {{.Image}}' "$c")"
   done
   docker compose ps

@@ -1643,3 +1643,356 @@ def test_f20_attack_script_timeout_is_90s_and_recorded_in_manifest(tmp_path, mon
     )
     manifest = harness.write_run_manifest(tmp_path)
     assert "attack_script_timeout_s: 90\n" in manifest.read_text(encoding="utf-8")
+
+
+# ---------------------------------------------------------------------------
+# A3a: E3 profile (rootful Podman via Docker-compatible API)
+# ---------------------------------------------------------------------------
+
+
+def test_a3a_e3_env_profile_and_docker_host_only_under_e3(monkeypatch):
+    """E3 defines Podman/rotated values, and DOCKER_HOST is set only under E3."""
+    from linux_run.lab_env import PODMAN_DOCKER_HOST, lab_env_context, load_lab_env
+
+    repo_root = Path(__file__).resolve().parents[1]
+    e1 = parse_env_file(repo_root / "env" / "E1.env")
+    e2 = parse_env_file(repo_root / "env" / "E2.env")
+    e3 = parse_env_file(repo_root / "env" / "E3.env")
+
+    assert e3["ENV_ID"] == "E3"
+    assert e3["CONTAINER_ENGINE"] == "podman"
+    assert "CONTAINER_ENGINE" not in e1
+    assert "CONTAINER_ENGINE" not in e2
+    assert e3["CONTAINER_PREFIX"] == "sme3"
+    assert e3["LAB_NET_NAME"] == "sme3_net"
+    assert e3["LOG_DIR"] == "/srv/sme3/logs"
+    assert (e3["WEBAPP_PORT"], e3["AUTHSERVICE_PORT"], e3["POSTGRES_PORT"], e3["GRAFANA_PORT"], e3["FLUENTD_PORT"]) == (
+        "7000", "7001", "7432", "3400", "26224"
+    )
+    for key in ("DB_PASS", "JWT_SECRET", "TEST_PASS", "DB_NAME", "CONTAINER_PREFIX", "LAB_NET_NAME", "LOG_DIR"):
+        assert e3[key] != e1[key] and e3[key] != e2[key]
+    for kept in ("AUTH_DEFAULT_USER", "AUTH_DEFAULT_PASS", "GRAFANA_ADMIN_USER", "GRAFANA_ADMIN_PASS"):
+        assert e3[kept] == e1[kept] == e2[kept]
+
+    monkeypatch.delenv("DOCKER_HOST", raising=False)
+    monkeypatch.delenv("SM_ENV_FILE", raising=False)
+
+    env_e1 = load_lab_env(repo_root, env_file=repo_root / "env" / "E1.env")
+    env_e2 = load_lab_env(repo_root, env_file=repo_root / "env" / "E2.env")
+    env_e3 = load_lab_env(repo_root, env_file=repo_root / "env" / "E3.env")
+
+    assert env_e1["CONTAINER_ENGINE"] == "docker" and "DOCKER_HOST" not in env_e1
+    assert env_e2["CONTAINER_ENGINE"] == "docker" and "DOCKER_HOST" not in env_e2
+    assert env_e3["CONTAINER_ENGINE"] == "podman" and env_e3["DOCKER_HOST"] == PODMAN_DOCKER_HOST
+
+    with lab_env_context(env_e1):
+        assert "DOCKER_HOST" not in os.environ
+    with lab_env_context(env_e3):
+        assert os.environ.get("DOCKER_HOST") == PODMAN_DOCKER_HOST
+    assert "DOCKER_HOST" not in os.environ
+
+    bash_bin = _find_working_bash()
+    if bash_bin is not None:
+        base_env = {k: v for k, v in os.environ.items() if k not in ("DOCKER_HOST", "CONTAINER_ENGINE", "SM_ENV_FILE")}
+        for prof, want_engine, want_host in (
+            ("E1", "docker", ""),
+            ("E3", "podman", PODMAN_DOCKER_HOST),
+            ("E2", "docker", ""),
+        ):
+            proc = _run_bash_with_retry(
+                bash_bin,
+                f'SM_ENV_FILE=env/{prof}.env; . linux_run/lab_env.sh; printf "%s|%s\\n" "$CONTAINER_ENGINE" "${{DOCKER_HOST:-}}"',
+                env=base_env,
+                cwd=repo_root,
+            )
+            assert proc.returncode == 0, proc.stderr
+            assert proc.stdout.strip() == f"{want_engine}|{want_host}"
+
+        # Same-shell re-sourcing E3 -> E1 clears lab_env-managed DOCKER_HOST.
+        same_shell = _run_bash_with_retry(
+            bash_bin,
+            'SM_ENV_FILE=env/E3.env; . linux_run/lab_env.sh; e3="${CONTAINER_ENGINE}|${DOCKER_HOST:-}"; '
+            'SM_ENV_FILE=env/E1.env; . linux_run/lab_env.sh; e1="${CONTAINER_ENGINE}|${DOCKER_HOST:-}"; '
+            'printf "%s :: %s\\n" "$e3" "$e1"',
+            env=base_env,
+            cwd=repo_root,
+        )
+        assert same_shell.returncode == 0, same_shell.stderr
+        assert same_shell.stdout.strip() == f"podman|{PODMAN_DOCKER_HOST} :: docker|"
+
+
+def test_a3a_set_env_e1_e3_e2_e1_roundtrip_selinux_and_byte_identical(tmp_path):
+    """Roundtrip E1 -> E3 -> E2 -> E1 leaves E1 byte-identical, keeps E2 identical, and applies :ro,Z only to E3 bind mounts."""
+    import stat
+
+    bash_bin = _find_working_bash()
+    if bash_bin is None:
+        pytest.skip("No working bash executable available")
+
+    repo_root = Path(__file__).resolve().parents[1]
+    _copy_managed_tree(repo_root, tmp_path)
+    shutil.copy2(repo_root / "linux_run" / "lab_env.sh", tmp_path / "linux_run" / "lab_env.sh")
+    shutil.copy2(repo_root / "linux_run" / "lab_env.py", tmp_path / "linux_run" / "lab_env.py")
+
+    managed_files = [
+        "docker-compose.yml",
+        "docker-compose.debug.yml",
+        "detection/falco-rules/s05_db_access.yaml",
+        "detection/falco-rules/s06_log_tamper.yaml",
+        "detection/falco-rules/s08_exfiltration.yaml",
+        "detection/falco-rules/s09_credential_access.yaml",
+        "detection/log-tail/tailer.py",
+        "linux_run/preflight.sh",
+        "linux_run/check_run.py",
+        "services/logcollector/Dockerfile",
+        "services/logcollector/fluent.conf",
+        "services/database/init.sql",
+        "services/dashboard/provisioning/datasources.yml",
+    ]
+    e1_snapshot = {rel: (tmp_path / rel).read_bytes() for rel in managed_files}
+    clean_env = {k: v for k, v in os.environ.items() if k not in ("DOCKER_HOST", "CONTAINER_ENGINE", "SM_ENV_FILE")}
+
+    # Capture reference direct E1 -> E2 outputs first
+    assert _run_bash_with_retry(bash_bin, "bash linux_run/set_env.sh E2", env=clean_env, cwd=tmp_path).returncode == 0
+    e2_snapshot = {rel: (tmp_path / rel).read_bytes() for rel in managed_files}
+    assert _run_bash_with_retry(bash_bin, "bash linux_run/set_env.sh E1", env=clean_env, cwd=tmp_path).returncode == 0
+    for rel, orig in e1_snapshot.items():
+        assert (tmp_path / rel).read_bytes() == orig
+
+    # E1 -> E3 under restrictive umask
+    res_e3 = _run_bash_with_retry(bash_bin, "umask 077 && bash linux_run/set_env.sh E3", env=clean_env, cwd=tmp_path)
+    assert res_e3.returncode == 0, res_e3.stderr
+
+    compose_e3 = (tmp_path / "docker-compose.yml").read_text(encoding="utf-8")
+    assert "sme3-webapp" in compose_e3 and "sme3_net" in compose_e3
+    assert "127.0.0.1:7000:5000" in compose_e3 and "LOG_DIR=/srv/sme3/logs" in compose_e3
+    assert "POSTGRES_DB=sme3" in compose_e3
+    assert "sentinelmesh-webapp" not in compose_e3 and "smx-webapp" not in compose_e3
+    bind_lines = [ln.strip() for ln in compose_e3.splitlines() if ln.strip().startswith("- ./")]
+    assert len(bind_lines) == 5
+    assert all(ln.endswith(":ro,Z") for ln in bind_lines), bind_lines
+    assert "log_data:/srv/sme3/logs\n" in compose_e3
+    assert "db_data:/var/lib/postgresql/data\n" in compose_e3
+    assert "grafana_data:/var/lib/grafana\n" in compose_e3
+
+    debug_e3 = (tmp_path / "docker-compose.debug.yml").read_text(encoding="utf-8")
+    assert "sme3-debug" in debug_e3 and "sme3_net" in debug_e3
+    assert "docker.io/library/alpine@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1" in debug_e3
+
+    env_e3 = _run_bash_with_retry(
+        bash_bin, '. linux_run/lab_env.sh && printf "%s|%s\\n" "$CONTAINER_ENGINE" "${DOCKER_HOST:-}"',
+        env=clean_env, cwd=tmp_path,
+    )
+    assert env_e3.returncode == 0
+    assert env_e3.stdout.strip() == "podman|unix:///run/podman/podman.sock"
+
+    # E3 -> E2 matches direct E1 -> E2 byte-for-byte
+    res_e2 = _run_bash_with_retry(bash_bin, "umask 077 && bash linux_run/set_env.sh E2", env=clean_env, cwd=tmp_path)
+    assert res_e2.returncode == 0, res_e2.stderr
+    for rel, expected in e2_snapshot.items():
+        assert (tmp_path / rel).read_bytes() == expected, f"E3->E2 mismatch in {rel}"
+    env_e2 = _run_bash_with_retry(
+        bash_bin, '. linux_run/lab_env.sh && printf "%s|%s\\n" "$CONTAINER_ENGINE" "${DOCKER_HOST:-}"',
+        env=clean_env, cwd=tmp_path,
+    )
+    assert env_e2.stdout.strip() == "docker|"
+
+    # E2 -> E1 matches original E1 byte-for-byte and keeps permissions
+    res_e1 = _run_bash_with_retry(bash_bin, "umask 077 && bash linux_run/set_env.sh E1", env=clean_env, cwd=tmp_path)
+    assert res_e1.returncode == 0, res_e1.stderr
+    for rel, orig in e1_snapshot.items():
+        assert (tmp_path / rel).read_bytes() == orig, f"E2->E1 mismatch in {rel}"
+    if os.name != "nt":
+        assert ((tmp_path / "linux_run/preflight.sh").stat().st_mode & 0o777) == 0o755
+        assert ((tmp_path / "services/database/init.sql").stat().st_mode & stat.S_IROTH) != 0
+
+
+def test_a3a_inspect_falco_container_plugin_and_manifest_podman_fields(tmp_path, monkeypatch):
+    """Container plugin config parser + write_run_manifest Podman/SELinux/engine fields."""
+    from linux_run.lab_env import PODMAN_DOCKER_HOST, inspect_falco_container_plugin
+
+    cfg = tmp_path / "falco"
+    dropin = cfg / "config.d"
+    dropin.mkdir(parents=True)
+
+    assert inspect_falco_container_plugin(cfg)["found_config"] is False
+
+    (cfg / "falco.yaml").write_text(
+        "load_plugins: []\nplugins:\n  - name: container\n    library_path: libcontainer.so\n    init_config:\n      label_max_len: 100\n",
+        encoding="utf-8",
+    )
+    (dropin / "falco.container_plugin.yaml").write_text("load_plugins: [container]\n", encoding="utf-8")
+    default_res = inspect_falco_container_plugin(cfg)
+    assert default_res["loaded"] is True
+    assert default_res["podman_enabled"] is True
+    assert default_res["podman_socket_match"] is True
+    assert default_res["source_mode"] == "default"
+
+    (dropin / "zz_override.yaml").write_text(
+        "plugins:\n  - name: container\n    library_path: libcontainer.so\n    init_config:\n      engines:\n        podman:\n          enabled: false\n          sockets: [/run/podman/podman.sock]\n",
+        encoding="utf-8",
+    )
+    disabled_res = inspect_falco_container_plugin(cfg)
+    assert disabled_res["podman_enabled"] is False
+    assert disabled_res["podman_socket_match"] is False
+
+    (dropin / "zz_override.yaml").write_text(
+        "plugins:\n  - name: container\n    library_path: libcontainer.so\n    init_config:\n      engines:\n        podman:\n          enabled: true\n          sockets: [/run/other/podman.sock]\n",
+        encoding="utf-8",
+    )
+    wrong_sock = inspect_falco_container_plugin(cfg)
+    assert wrong_sock["podman_enabled"] is True
+    assert wrong_sock["podman_socket_match"] is False
+
+    (dropin / "zz_override.yaml").write_text(
+        "plugins:\n  - name: container\n    library_path: libcontainer.so\n    init_config:\n      engines:\n        podman:\n          enabled: true\n          sockets: [/run/podman/podman.sock]\n        docker:\n          enabled: false\n",
+        encoding="utf-8",
+    )
+    explicit_ok = inspect_falco_container_plugin(cfg)
+    assert explicit_ok["podman_enabled"] is True
+    assert explicit_ok["podman_socket_match"] is True
+    assert explicit_ok["engines"] == ["podman"]
+
+    repo_root = Path(__file__).resolve().parents[1]
+    e3_env_path = repo_root / "env" / "E3.env"
+    seen_docker_hosts = []
+
+    def fake_run(cmd, capture_output=True, text=True, timeout=15):
+        seen_docker_hosts.append((cmd[:2], os.environ.get("DOCKER_HOST")))
+        if cmd == ["docker", "--version"]:
+            return type("Res", (), {"returncode": 0, "stdout": "Docker version 27.5.1\n"})()
+        if cmd == ["podman", "--version"]:
+            return type("Res", (), {"returncode": 0, "stdout": "podman version 5.4.0\n"})()
+        if cmd == ["falco", "--version"]:
+            return type("Res", (), {"returncode": 0, "stdout": "Falco version: 0.45.0\n"})()
+        if cmd == ["falco", "--list-plugins"]:
+            return type("Res", (), {"returncode": 0, "stdout": "Plugins Loaded: 1\nName: container\n"})()
+        if cmd == ["getenforce"]:
+            return type("Res", (), {"returncode": 0, "stdout": "Enforcing\n"})()
+        if cmd[:2] == ["docker", "ps"]:
+            return type("Res", (), {"returncode": 0, "stdout": ""})()
+        return type("Res", (), {"returncode": 1, "stdout": ""})()
+
+    monkeypatch.delenv("DOCKER_HOST", raising=False)
+    monkeypatch.setattr(harness, "_FALCO_CONFIG_DIR", cfg)
+    monkeypatch.setattr(harness.subprocess, "run", fake_run)
+
+    manifest = harness.write_run_manifest(tmp_path, env_file=e3_env_path)
+    text = manifest.read_text(encoding="utf-8")
+    assert "env_id: E3" in text
+    assert "podman_version: podman version 5.4.0" in text
+    assert "selinux_mode: Enforcing" in text
+    assert "falco_plugin_engines: container(" in text
+    assert "cli_loaded=[container]" in text
+    assert "CONTAINER_ENGINE=podman" in text
+    assert f"DOCKER_HOST={PODMAN_DOCKER_HOST}" in text
+    assert any(d == PODMAN_DOCKER_HOST for _, d in seen_docker_hosts)
+    assert "DOCKER_HOST" not in os.environ
+
+
+def test_a3a_preflight_podman_and_s5_compat(tmp_path):
+    """Verify preflight network-inspect/helper-digest fallback and S5 compat under E3."""
+    bash_bin = _find_working_bash()
+    if bash_bin is None:
+        pytest.skip("No working bash executable available")
+
+    repo_root = Path(__file__).resolve().parents[1]
+    preflight_text = (repo_root / "linux_run" / "preflight.sh").read_text(encoding="utf-8")
+    s5_script = (repo_root / "attack_scripts" / "scenario5_db_connection.sh").as_posix()
+
+    fake_bin = tmp_path / "bin"
+    fake_bin.mkdir()
+    log_calls = tmp_path / "docker_s5.log"
+    fake_docker = fake_bin / "docker"
+    fake_docker.write_text(
+        '#!/usr/bin/env bash\n'
+        f'printf "%s\\n" "$*" >> "{log_calls.as_posix()}"\n'
+        'if [ "$1" = "version" ]; then\n'
+        '  if [ "${BAD_SERVER:-0}" = "1" ]; then printf "Server: Docker Engine\\n"; exit 0; fi\n'
+        '  printf "Client: Docker Engine\\nServer: Podman Engine\\n Version: 5.4.0\\n"; exit 0\n'
+        'fi\n'
+        'if [ "$1" = "compose" ] && [ "$2" = "version" ]; then exit 0; fi\n'
+        'if [ "$1" = "network" ] && [ "$2" = "ls" ]; then printf "sme3_net\\n"; exit 0; fi\n'
+        'if [ "$1" = "network" ] && [ "$2" = "inspect" ]; then\n'
+        '  case "$*" in *IPAM.Config*) exit 0;; *Subnets*) printf "172.30.0.0/16 \\n"; exit 0;; esac\n'
+        '  exit 0\n'
+        'fi\n'
+        'if [ "$1" = "image" ] && [ "$2" = "inspect" ]; then\n'
+        '  case "$3" in\n'
+        '    docker.io/library/*@sha256:*) exit 0;;\n'
+        '    *) exit 1;;\n'
+        '  esac\n'
+        'fi\n'
+        'if [ "$1" = "run" ]; then exit 0; fi\n'
+        'exit 0\n',
+        encoding="utf-8",
+    )
+    fake_docker.chmod(0o755)
+    (fake_bin / "podman").write_text("#!/usr/bin/env bash\necho podman version 5.4.0\n", encoding="utf-8")
+    (fake_bin / "podman").chmod(0o755)
+    (fake_bin / "falco").write_text("#!/usr/bin/env bash\necho 'Name: container'\n", encoding="utf-8")
+    (fake_bin / "falco").chmod(0o755)
+    (fake_bin / "getenforce").write_text("#!/usr/bin/env bash\necho Enforcing\n", encoding="utf-8")
+    (fake_bin / "getenforce").chmod(0o755)
+
+    falco_cfg = tmp_path / "etc_falco"
+    (falco_cfg / "config.d").mkdir(parents=True)
+    (falco_cfg / "falco.yaml").write_text(
+        "load_plugins: []\nplugins:\n  - name: container\n    library_path: libcontainer.so\n",
+        encoding="utf-8",
+    )
+    (falco_cfg / "config.d" / "falco.container_plugin.yaml").write_text(
+        "load_plugins: [container]\n",
+        encoding="utf-8",
+    )
+
+    sep = ";" if os.name == "nt" else ":"
+    env = {
+        **os.environ,
+        "PATH": f"{fake_bin}{sep}{os.environ['PATH']}",
+        "SM_ENV_FILE": str(repo_root / "env" / "E3.env"),
+        "FALCO_CONFIG_DIR": str(falco_cfg),
+    }
+
+    # S5 uses network name sme3_net and resolves Podman docker.io/library/postgres@sha256:... image
+    s5_res = _run_bash_with_retry(bash_bin, f'bash "{s5_script}"', env=env, cwd=repo_root)
+    assert s5_res.returncode == 0, s5_res.stderr
+    s5_calls = log_calls.read_text(encoding="utf-8")
+    assert "--network sme3_net docker.io/library/postgres@sha256:23799e521dee9265a8b388ecf3bc0f1eaa34b95be67f5a76af4f8f6adb44c720" in s5_calls
+
+    # Preflight Section 8 accepts docker.io/library/<repo>@sha256:... under CONTAINER_ENGINE=podman
+    section8 = (
+        "CONTAINER_ENGINE=podman\nFAIL=0\n"
+        'ok() { echo "OK $*"; }\nbad() { echo "FAIL $*"; FAIL=1; }\n'
+        + preflight_text.split('echo "== 8. Attack helper images"', 1)[1].split("echo\n[ $FAIL", 1)[0]
+        + "\nexit $FAIL\n"
+    )
+    sec8_res = _run_bash_with_retry(bash_bin, section8, env=env, cwd=repo_root)
+    assert sec8_res.returncode == 0, sec8_res.stdout
+
+    # Preflight network inspect falls back cleanly to .Subnets under podman
+    net_snippet = (
+        "CONTAINER_ENGINE=podman\nFAIL=0\n"
+        'ok() { echo "OK $*"; }\nbad() { echo "FAIL $*"; FAIL=1; }\n'
+        + 'SUBNET="$(docker network inspect sentinelmesh_net'
+        + preflight_text.split('SUBNET="$(docker network inspect sentinelmesh_net', 1)[1].split("echo \"== 4.", 1)[0]
+        + "\nexit $FAIL\n"
+    )
+    net_res = _run_bash_with_retry(bash_bin, net_snippet, env=env, cwd=repo_root)
+    assert net_res.returncode == 0 and "OK network subnet 172.30.0.0/16" in net_res.stdout
+
+    # Preflight fails when Falco container plugin disables podman engine
+    (falco_cfg / "config.d" / "falco.container_plugin.yaml").write_text(
+        "load_plugins: [container]\nplugins:\n  - name: container\n    library_path: libcontainer.so\n"
+        "    init_config:\n      engines:\n        podman:\n          enabled: false\n",
+        encoding="utf-8",
+    )
+    plugin_fail = _run_bash_with_retry(
+        bash_bin,
+        f'ROOT="{repo_root.as_posix()}"\nPODMAN_SOCK=/run/podman/podman.sock\n'
+        'PLUGIN_ENGINE_INFO="$(PYTHONPATH="$ROOT" python3 -c \'import json,os; from linux_run.lab_env import inspect_falco_container_plugin; print(json.dumps(inspect_falco_container_plugin()))\')"\n'
+        'printf "%s" "$PLUGIN_ENGINE_INFO" | python3 -c "import json,sys; d=json.load(sys.stdin); sys.exit(0 if d.get(\'podman_enabled\') and d.get(\'podman_socket_match\') else 1)"',
+        env=env,
+        cwd=repo_root,
+    )
+    assert plugin_fail.returncode != 0

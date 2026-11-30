@@ -65,10 +65,13 @@ if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 try:
-    from linux_run.lab_env import load_lab_env
+    from linux_run.lab_env import apply_lab_env, load_lab_env
 except Exception:
     def load_lab_env():
-        return {"DASHBOARD_CONTAINER": "sentinelmesh-dashboard"}
+        return {"DASHBOARD_CONTAINER": "sentinelmesh-dashboard", "CONTAINER_ENGINE": "docker"}
+
+    def apply_lab_env(_lab_env):
+        return None
 try:
     from common import emit_alert
 except ImportError:
@@ -140,6 +143,7 @@ def follow_docker_logs(container_name):
 
 def main():
     lab_env = load_lab_env()
+    apply_lab_env(lab_env)
     ap = argparse.ArgumentParser(description="S7 Grafana default-creds / anonymous-access detector")
     ap.add_argument("--container", default=lab_env["DASHBOARD_CONTAINER"])
     ap.add_argument("--service", default="dashboard")

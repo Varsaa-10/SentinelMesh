@@ -42,6 +42,9 @@ if str(REPO_ROOT) not in sys.path:
 from eval.attribute import attribute_alerts, summarize_attribution  # noqa: E402
 from linux_run.lab_env import (  # noqa: E402
     DEFAULT_ENV,
+    apply_lab_env,
+    inspect_falco_container_plugin,
+    lab_env_context,
     load_lab_env,
     parse_env_file,
     resolve_active_env_file,
@@ -399,7 +402,7 @@ def collect_container_image_digests():
     if ps_proc.returncode != 0:
         return []
 
-    names = sorted(line.strip() for line in ps_proc.stdout.splitlines() if line.strip())
+    names = sorted(line.strip().lstrip("/") for line in ps_proc.stdout.splitlines() if line.strip())
     entries = []
     for name in names:
         config_image = ""
@@ -460,10 +463,50 @@ def _read_command_version(cmd: List[str]) -> str:
 
 
 _OS_RELEASE_PATH = Path("/etc/os-release")
+_SELINUX_ENFORCE_PATH = Path("/sys/fs/selinux/enforce")
+_FALCO_CONFIG_DIR = Path("/etc/falco")
+
+
+def _read_selinux_mode() -> str:
+    """Return SELinux enforcement mode (Enforcing/Permissive/Disabled/unavailable)."""
+    mode = _read_command_version(["getenforce"])
+    if mode != "unknown":
+        return mode
+    if _SELINUX_ENFORCE_PATH.exists():
+        try:
+            raw = _SELINUX_ENFORCE_PATH.read_text(encoding="utf-8", errors="replace").strip()
+            if raw == "1":
+                return "Enforcing"
+            if raw == "0":
+                return "Permissive"
+        except OSError:
+            pass
+    return "unavailable"
+
+
+def _read_falco_plugin_engines() -> str:
+    """Summarize Falco container plugin engine settings (and --list-plugins status)."""
+    info = inspect_falco_container_plugin(config_dir=_FALCO_CONFIG_DIR)
+    summary = str(info.get("summary") or "unknown")
+    cli_plugins = []
+    try:
+        res = subprocess.run(["falco", "--list-plugins"], capture_output=True, text=True, timeout=15)
+        if res.returncode == 0 and res.stdout:
+            for line in res.stdout.splitlines():
+                stripped = line.strip()
+                if stripped.lower().startswith("name:"):
+                    pname = stripped.split(":", 1)[1].strip()
+                    if pname:
+                        cli_plugins.append(pname)
+    except (OSError, subprocess.SubprocessError):
+        pass
+    if cli_plugins:
+        return f"{summary}; cli_loaded=[{','.join(cli_plugins)}]"
+    return summary
 
 
 def collect_host_environment() -> Dict[str, str]:
-    """Collect host OS, kernel, Docker version, and Falco version strings."""
+    """Collect host OS, kernel, container engine/SELinux/Falco plugin versions."""
     host_os = "Windows" if os.name == "nt" else os.name
     kernel = "unknown"
     if hasattr(os, "uname"):
@@ -489,7 +532,10 @@ def collect_host_environment() -> Dict[str, str]:
         "host_os": host_os,
         "kernel": kernel,
         "docker_version": _read_command_version(["docker", "--version"]),
+        "podman_version": _read_command_version(["podman", "--version"]),
         "falco_version": _read_command_version(["falco", "--version"]),
+        "selinux_mode": _read_selinux_mode(),
+        "falco_plugin_engines": _read_falco_plugin_engines(),
     }
 
 
@@ -501,7 +547,6 @@ def write_run_manifest(
     """Write env profile, host versions, and running container digests to run_manifest.txt."""
     run_path = Path(run_path)
     manifest_path = run_path / "run_manifest.txt"
-    containers = collect_container_image_digests()
 
     env_source = Path(env_file) if env_file is not None else resolve_active_env_file(REPO_ROOT)
     file_values = parse_env_file(env_source) if env_source is not None else {}
@@ -517,7 +562,9 @@ def write_run_manifest(
         if key not in recorded_keys and key not in {"WEBAPP_URL", "AUTHSERVICE_URL", "GRAFANA_URL"}:
             recorded_keys.append(key)
 
-    host = collect_host_environment()
+    with lab_env_context(effective):
+        containers = collect_container_image_digests()
+        host = collect_host_environment()
     lines = [
         f"date_utc: {datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}",
         f"env_id: {effective.get('ENV_ID', 'E1')}",
@@ -526,7 +573,10 @@ def write_run_manifest(
         f"host_os: {host['host_os']}",
         f"kernel: {host['kernel']}",
         f"docker_version: {host['docker_version']}",
+        f"podman_version: {host['podman_version']}",
         f"falco_version: {host['falco_version']}",
+        f"selinux_mode: {host['selinux_mode']}",
+        f"falco_plugin_engines: {host['falco_plugin_engines']}",
         f"attack_script_timeout_s: {ATTACK_SCRIPT_TIMEOUT_SECONDS}",
         "[env]",
     ]
@@ -987,6 +1037,7 @@ def build_dual_reports(
 def main():
 
     lab_env = load_lab_env(REPO_ROOT)
+    apply_lab_env(lab_env)
     ap = argparse.ArgumentParser(
         description=(
             "SentinelMesh Module A3 logging harness / "

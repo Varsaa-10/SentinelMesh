@@ -14,12 +14,16 @@ if [ -z "$_SM_SELECTED_ENV" ]; then
     fi
 fi
 
-# Preserve any caller-provided URL overrides across profile sourcing
+# Preserve any caller-provided URL / socket overrides across profile sourcing
 _CALLER_WEBAPP_URL="${WEBAPP_URL:-}"
 _CALLER_AUTHSERVICE_URL="${AUTHSERVICE_URL:-}"
 _CALLER_GRAFANA_URL="${GRAFANA_URL:-}"
+_CALLER_DOCKER_HOST="${DOCKER_HOST:-}"
 
 if [ -n "$_SM_SELECTED_ENV" ] && [ -f "$_SM_SELECTED_ENV" ]; then
+    # Default engine to docker before sourcing so E1/E2 (.env without CONTAINER_ENGINE)
+    # do not inherit a stale CONTAINER_ENGINE=podman from an earlier E3 shell.
+    CONTAINER_ENGINE="docker"
     set -a
     # shellcheck disable=SC1090
     . "$_SM_SELECTED_ENV"
@@ -27,6 +31,8 @@ if [ -n "$_SM_SELECTED_ENV" ] && [ -f "$_SM_SELECTED_ENV" ]; then
 fi
 
 ENV_ID="${ENV_ID:-E1}"
+CONTAINER_ENGINE="${CONTAINER_ENGINE:-docker}"
+PODMAN_SOCK="${PODMAN_SOCK:-/run/podman/podman.sock}"
 CONTAINER_PREFIX="${CONTAINER_PREFIX:-sentinelmesh}"
 COMPOSE_PROJECT_NAME="${COMPOSE_PROJECT_NAME:-$CONTAINER_PREFIX}"
 LAB_NET_NAME="${LAB_NET_NAME:-${CONTAINER_PREFIX}_net}"
@@ -76,7 +82,18 @@ else
     GRAFANA_URL="http://127.0.0.1:${GRAFANA_PORT}"
 fi
 
-export ENV_ID COMPOSE_PROJECT_NAME CONTAINER_PREFIX LAB_NET_NAME \
+if [ "$CONTAINER_ENGINE" = "podman" ]; then
+    if [ -n "$_CALLER_DOCKER_HOST" ]; then
+        DOCKER_HOST="$_CALLER_DOCKER_HOST"
+    else
+        DOCKER_HOST="unix://${PODMAN_SOCK}"
+    fi
+    export DOCKER_HOST
+elif [ "${DOCKER_HOST:-}" = "unix://${PODMAN_SOCK}" ]; then
+    unset DOCKER_HOST
+fi
+
+export ENV_ID CONTAINER_ENGINE COMPOSE_PROJECT_NAME CONTAINER_PREFIX LAB_NET_NAME \
     WEBAPP_CONTAINER AUTHSERVICE_CONTAINER DATABASE_CONTAINER \
     LOGCOLLECTOR_CONTAINER DASHBOARD_CONTAINER PROXY_CONTAINER \
     NGROK_CONTAINER DEBUG_CONTAINER \

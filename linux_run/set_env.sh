@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
-# set_env.sh — switch active lab environment profile (e.g. E1 or E2).
+# set_env.sh — switch active lab environment profile (e.g. E1, E2, or E3).
 #
-# Usage:  ./linux_run/set_env.sh <E1|E2>
+# Usage:  ./linux_run/set_env.sh <E1|E2|E3>
 #
 # Writes repo-root .env from env/<PROFILE>.env and rewrites deployment values
 # (container names, network name, host ports, log directory, and rotated DB /
 # app credentials) across compose, Falco lab rules, tailer defaults, preflight,
-# check_run, and service configs. Refuses to succeed if any old value remains.
+# check_run, and service configs (plus SELinux :ro,Z bind mounts under E3).
+# Refuses to succeed if any old value remains.
 # Leaves the current subnet untouched and commutes cleanly with set_subnet.sh.
 set -euo pipefail
 
@@ -16,7 +17,7 @@ cd "$ROOT"
 
 TARGET="${1:-}"
 if [ -z "$TARGET" ]; then
-  echo "usage: $0 <E1|E2>" >&2
+  echo "usage: $0 <E1|E2|E3>" >&2
   exit 2
 fi
 
@@ -144,6 +145,13 @@ if [ "$CUR" = "$TARGET" ]; then
       fi
     done
   done
+  if [ "$TARGET" = "E3" ] && grep -qE '^[[:space:]]*-[[:space:]]*\./.*:ro$' docker-compose.yml; then
+    echo "MISSING SELinux :ro,Z bind mount label in docker-compose.yml" >&2
+    OTHER_LEFTOVER=1
+  elif [ "$TARGET" != "E3" ] && grep -qE '^[[:space:]]*-[[:space:]]*\./.*:ro,Z$' docker-compose.yml; then
+    echo "LEFTOVER SELinux :ro,Z bind mount label in docker-compose.yml" >&2
+    OTHER_LEFTOVER=1
+  fi
   [ "$OTHER_LEFTOVER" -eq 0 ] || exit 1
   echo "Environment already set to $TARGET (.env refreshed)."
   exit 0
@@ -185,7 +193,8 @@ rewrite_file "docker-compose.yml" \
   -e "s#DB_PASS=${OLD_PASS_RE}\b#DB_PASS=${NEW_PASS_S}#g" \
   -e "s#POSTGRES_PASSWORD=${OLD_PASS_RE}\b#POSTGRES_PASSWORD=${NEW_PASS_S}#g"
 
-# Strip any previous injected LOG_DIR / JWT_SECRET lines; re-insert when TARGET != E1
+# Strip previous injected LOG_DIR/JWT_SECRET lines; normalize SELinux bind mount
+# labels (:ro vs :ro,Z); re-insert non-E1 env vars and apply :ro,Z for E3 only.
 tmp_dc="$(mktemp)"
 awk -v target="$TARGET" -v log_dir="$NEW_LOG_DIR" -v jwt_sec="$NEW_JWT_SECRET" '
   /^[[:space:]]*- (LOG_DIR|JWT_SECRET)=/ { next }
@@ -194,6 +203,12 @@ awk -v target="$TARGET" -v log_dir="$NEW_LOG_DIR" -v jwt_sec="$NEW_JWT_SECRET" '
   /^[[:space:]]*database:[[:space:]]*$/ { svc="database" }
   /^[[:space:]]*logcollector:[[:space:]]*$/ { svc="logcollector" }
   /^[[:space:]]*dashboard:[[:space:]]*$/ { svc="dashboard" }
+  /^[[:space:]]*-[[:space:]]*\.\// {
+    sub(/:ro(,Z)?$/, ":ro")
+    if (target == "E3") {
+      sub(/:ro$/, ":ro,Z")
+    }
+  }
   {
     print
     if (target != "E1" && /^[[:space:]]*- DB_PASS=/) {
@@ -208,10 +223,18 @@ awk -v target="$TARGET" -v log_dir="$NEW_LOG_DIR" -v jwt_sec="$NEW_JWT_SECRET" '
 ' docker-compose.yml | tr -d '\r' > "$tmp_dc"
 replace_preserving_mode "$tmp_dc" "docker-compose.yml"
 
-# 2. docker-compose.debug.yml
+# 2. docker-compose.debug.yml (qualify S29 image without :tag under E3 for Podman digest pull compat)
+S29_E1_IMG="alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1"
+S29_E3_IMG="docker.io/library/alpine@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1"
+if [ "$TARGET" = "E3" ]; then
+  DEBUG_IMG_EXPR="s#${S29_E1_IMG}#${S29_E3_IMG}#g"
+else
+  DEBUG_IMG_EXPR="s#${S29_E3_IMG}#${S29_E1_IMG}#g"
+fi
 rewrite_file "docker-compose.debug.yml" \
   -e "s#${OLD_PREF_RE}-debug#${NEW_PREF_S}-debug#g" \
-  -e "s#\b${OLD_NET_RE}\b#${NEW_NET_S}#g"
+  -e "s#\b${OLD_NET_RE}\b#${NEW_NET_S}#g" \
+  -e "$DEBUG_IMG_EXPR"
 
 # 3. Falco lab rules (preserve list names, tags, rule names, and current subnet IPs)
 rewrite_file "detection/falco-rules/s05_db_access.yaml" \
@@ -304,6 +327,11 @@ if [ "$OLD_DB_PASS" != "$NEW_DB_PASS" ]; then
 fi
 if [ "$OLD_TEST_PASS" != "$NEW_TEST_PASS" ]; then
   check_none_grep "test user password" "'${OLD_TUSER_RE}', '${OLD_TPASS_RE}'" "services/database/init.sql"
+fi
+if [ "$TARGET" = "E3" ]; then
+  check_none_grep "unlabeled SELinux bind mount" '^[[:space:]]*-[[:space:]]*\./.*:ro$' "docker-compose.yml"
+else
+  check_none_grep "E3 SELinux :ro,Z bind mount" '^[[:space:]]*-[[:space:]]*\./.*:ro,Z$' "docker-compose.yml"
 fi
 
 if [ "$LEFT" -ne 0 ]; then
