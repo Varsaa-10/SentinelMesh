@@ -1,0 +1,365 @@
+{
+  "seed": 20261201,
+  "prediction_3": {
+    "prediction_id": "Prediction 3",
+    "statement": "The shell, package-management and network-tool rules raise false alarms during the benign workload.",
+    "verdict": "partially_held",
+    "category_triggered_in_all_envs": {
+      "shell": false,
+      "package_management": true,
+      "network_tool": false
+    },
+    "summary": "Partially held (1 of 3 predicted categories): package-management ('Launch Package Management Process in Container') raised 37, 60, and 60 false alarms in E1, E2, and E3 benign-only captures respectively (18.5, 30.0, and 30.0/h). Shell rules (0 in E1/E2/E3) and network-tool rules (0 in E1/E2/E3) raised no false alarms because routine_docker_exec runs non-interactively (proc.tty==0) and the benign workload invokes curl/apk rather than nmap/nc/tcpdump. Meanwhile, the unanticipated protocol rule 'Unexpected UDP Traffic' dominated workload FPs (683, 1,075, and 890 in benign-only runs), and E3 Podman generated infrastructure alerts ('Change thread namespace' and Aardvark-dns 'SentinelMesh Unexpected Outbound Connection').",
+    "categories": {
+      "shell": {
+        "rule_titles": [
+          "Terminal shell in container",
+          "Run shell untrusted",
+          "Web Server Spawned Shell",
+          "Reverse Shell from Web Server",
+          "Modify Shell Configuration File",
+          "Delete or rename shell history"
+        ],
+        "triggered_in_any_env": false,
+        "triggered_in_all_envs": false,
+        "by_env": {
+          "E1": {
+            "benign_only_total": 0,
+            "benign_only_hours": 2.0,
+            "benign_only_rate_per_hour": 0.0,
+            "benign_only_by_rule": {
+              "Terminal shell in container": 0,
+              "Run shell untrusted": 0,
+              "Web Server Spawned Shell": 0,
+              "Reverse Shell from Web Server": 0,
+              "Modify Shell Configuration File": 0,
+              "Delete or rename shell history": 0
+            },
+            "attack_runs_benign_total": 0,
+            "attack_runs_benign_by_rule": {
+              "Terminal shell in container": 0,
+              "Run shell untrusted": 0,
+              "Web Server Spawned Shell": 0,
+              "Reverse Shell from Web Server": 0,
+              "Modify Shell Configuration File": 0,
+              "Delete or rename shell history": 0
+            }
+          },
+          "E2": {
+            "benign_only_total": 0,
+            "benign_only_hours": 2.0,
+            "benign_only_rate_per_hour": 0.0,
+            "benign_only_by_rule": {
+              "Terminal shell in container": 0,
+              "Run shell untrusted": 0,
+              "Web Server Spawned Shell": 0,
+              "Reverse Shell from Web Server": 0,
+              "Modify Shell Configuration File": 0,
+              "Delete or rename shell history": 0
+            },
+            "attack_runs_benign_total": 0,
+            "attack_runs_benign_by_rule": {
+              "Terminal shell in container": 0,
+              "Run shell untrusted": 0,
+              "Web Server Spawned Shell": 0,
+              "Reverse Shell from Web Server": 0,
+              "Modify Shell Configuration File": 0,
+              "Delete or rename shell history": 0
+            }
+          },
+          "E3": {
+            "benign_only_total": 0,
+            "benign_only_hours": 2.0,
+            "benign_only_rate_per_hour": 0.0,
+            "benign_only_by_rule": {
+              "Terminal shell in container": 0,
+              "Run shell untrusted": 0,
+              "Web Server Spawned Shell": 0,
+              "Reverse Shell from Web Server": 0,
+              "Modify Shell Configuration File": 0,
+              "Delete or rename shell history": 0
+            },
+            "attack_runs_benign_total": 0,
+            "attack_runs_benign_by_rule": {
+              "Terminal shell in container": 0,
+              "Run shell untrusted": 0,
+              "Web Server Spawned Shell": 0,
+              "Reverse Shell from Web Server": 0,
+              "Modify Shell Configuration File": 0,
+              "Delete or rename shell history": 0
+            }
+          }
+        }
+      },
+      "package_management": {
+        "rule_titles": [
+          "Launch Package Management Process in Container",
+          "Update Package Repository"
+        ],
+        "triggered_in_any_env": true,
+        "triggered_in_all_envs": true,
+        "by_env": {
+          "E1": {
+            "benign_only_total": 37,
+            "benign_only_hours": 2.0,
+            "benign_only_rate_per_hour": 18.5,
+            "benign_only_by_rule": {
+              "Launch Package Management Process in Container": 37,
+              "Update Package Repository": 0
+            },
+            "attack_runs_benign_total": 23,
+            "attack_runs_benign_by_rule": {
+              "Launch Package Management Process in Container": 23,
+              "Update Package Repository": 0
+            }
+          },
+          "E2": {
+            "benign_only_total": 60,
+            "benign_only_hours": 2.0,
+            "benign_only_rate_per_hour": 30.0,
+            "benign_only_by_rule": {
+              "Launch Package Management Process in Container": 60,
+              "Update Package Repository": 0
+            },
+            "attack_runs_benign_total": 24,
+            "attack_runs_benign_by_rule": {
+              "Launch Package Management Process in Container": 24,
+              "Update Package Repository": 0
+            }
+          },
+          "E3": {
+            "benign_only_total": 60,
+            "benign_only_hours": 2.0,
+            "benign_only_rate_per_hour": 30.0,
+            "benign_only_by_rule": {
+              "Launch Package Management Process in Container": 60,
+              "Update Package Repository": 0
+            },
+            "attack_runs_benign_total": 24,
+            "attack_runs_benign_by_rule": {
+              "Launch Package Management Process in Container": 24,
+              "Update Package Repository": 0
+            }
+          }
+        }
+      },
+      "network_tool": {
+        "rule_titles": [
+          "Launch Suspicious Network Tool in Container",
+          "Launch Suspicious Network Tool on Host",
+          "Network Tool Executed During NPM Package Install",
+          "Netcat Remote Code Execution in Container",
+          "Netcat/Socat Remote Code Execution on Host"
+        ],
+        "triggered_in_any_env": false,
+        "triggered_in_all_envs": false,
+        "by_env": {
+          "E1": {
+            "benign_only_total": 0,
+            "benign_only_hours": 2.0,
+            "benign_only_rate_per_hour": 0.0,
+            "benign_only_by_rule": {
+              "Launch Suspicious Network Tool in Container": 0,
+              "Launch Suspicious Network Tool on Host": 0,
+              "Network Tool Executed During NPM Package Install": 0,
+              "Netcat Remote Code Execution in Container": 0,
+              "Netcat/Socat Remote Code Execution on Host": 0
+            },
+            "attack_runs_benign_total": 0,
+            "attack_runs_benign_by_rule": {
+              "Launch Suspicious Network Tool in Container": 0,
+              "Launch Suspicious Network Tool on Host": 0,
+              "Network Tool Executed During NPM Package Install": 0,
+              "Netcat Remote Code Execution in Container": 0,
+              "Netcat/Socat Remote Code Execution on Host": 0
+            }
+          },
+          "E2": {
+            "benign_only_total": 0,
+            "benign_only_hours": 2.0,
+            "benign_only_rate_per_hour": 0.0,
+            "benign_only_by_rule": {
+              "Launch Suspicious Network Tool in Container": 0,
+              "Launch Suspicious Network Tool on Host": 0,
+              "Network Tool Executed During NPM Package Install": 0,
+              "Netcat Remote Code Execution in Container": 0,
+              "Netcat/Socat Remote Code Execution on Host": 0
+            },
+            "attack_runs_benign_total": 0,
+            "attack_runs_benign_by_rule": {
+              "Launch Suspicious Network Tool in Container": 0,
+              "Launch Suspicious Network Tool on Host": 0,
+              "Network Tool Executed During NPM Package Install": 0,
+              "Netcat Remote Code Execution in Container": 0,
+              "Netcat/Socat Remote Code Execution on Host": 0
+            }
+          },
+          "E3": {
+            "benign_only_total": 0,
+            "benign_only_hours": 2.0,
+            "benign_only_rate_per_hour": 0.0,
+            "benign_only_by_rule": {
+              "Launch Suspicious Network Tool in Container": 0,
+              "Launch Suspicious Network Tool on Host": 0,
+              "Network Tool Executed During NPM Package Install": 0,
+              "Netcat Remote Code Execution in Container": 0,
+              "Netcat/Socat Remote Code Execution on Host": 0
+            },
+            "attack_runs_benign_total": 0,
+            "attack_runs_benign_by_rule": {
+              "Launch Suspicious Network Tool in Container": 0,
+              "Launch Suspicious Network Tool on Host": 0,
+              "Network Tool Executed During NPM Package Install": 0,
+              "Netcat Remote Code Execution in Container": 0,
+              "Netcat/Socat Remote Code Execution on Host": 0
+            }
+          }
+        }
+      }
+    },
+    "companion_network_activity_rules": {
+      "Unexpected UDP Traffic": {
+        "E1": {
+          "benign_only_total": 683,
+          "benign_only_rate_per_hour": 341.5,
+          "attack_runs_benign_total": 388
+        },
+        "E2": {
+          "benign_only_total": 1075,
+          "benign_only_rate_per_hour": 537.5,
+          "attack_runs_benign_total": 411
+        },
+        "E3": {
+          "benign_only_total": 890,
+          "benign_only_rate_per_hour": 445.0,
+          "attack_runs_benign_total": 353
+        }
+      },
+      "SentinelMesh Unexpected Outbound Connection": {
+        "E1": {
+          "benign_only_total": 0,
+          "benign_only_rate_per_hour": 0.0,
+          "attack_runs_benign_total": 0
+        },
+        "E2": {
+          "benign_only_total": 0,
+          "benign_only_rate_per_hour": 0.0,
+          "attack_runs_benign_total": 0
+        },
+        "E3": {
+          "benign_only_total": 1835,
+          "benign_only_rate_per_hour": 917.5,
+          "attack_runs_benign_total": 0
+        }
+      }
+    }
+  },
+  "prediction_5": {
+    "prediction_id": "Prediction 5",
+    "statement": "Detection is the same across subnets within an environment, and may differ between E1, E2 and E3 for the Podman and k3s setups.",
+    "verdict_within_env": "held",
+    "between_env_difference_observed": false,
+    "within_env_by_env": {
+      "E1": {
+        "identical_across_subnets": true,
+        "max_subnet_rate_difference": 0.0,
+        "scenarios_with_subnet_diff": [],
+        "min_within_env_fisher_p_exact": 1.0
+      },
+      "E2": {
+        "identical_across_subnets": true,
+        "max_subnet_rate_difference": 0.0,
+        "scenarios_with_subnet_diff": [],
+        "min_within_env_fisher_p_exact": 1.0
+      },
+      "E3": {
+        "identical_across_subnets": true,
+        "max_subnet_rate_difference": 0.0,
+        "scenarios_with_subnet_diff": [],
+        "min_within_env_fisher_p_exact": 1.0
+      }
+    },
+    "between_env": {
+      "scenarios_differing_between_envs": [],
+      "min_between_env_fisher_p_exact": 1.0,
+      "min_between_env_fisher_p_holm": 1.0
+    },
+    "summary": "Within-environment prediction held: detection was 100% identical across all 3 subnets in every environment (27/29 scenarios fired 2/2 per subnet; S20 and S26 fired 0/2 per subnet; all within-env exact Fisher p = 1.0). Between-environment detection did not differ: every scenario S1-S29 had the exact same detection rate in E1, E2, and E3 (27 at 6/6, S20 and S26 at 0/6; min exact Fisher p = 1.0, Holm-adjusted p = 1.0). Because E3 ran rootful Podman (no rootless Podman or k3s), runtime differences surfaced in infrastructure alert overhead ('Change thread namespace' on crun, Aardvark-dns gateway DNS lookups on S8/S10) rather than binary scenario detection failures."
+  },
+  "sensitivity_without_20261119T143139Z": {
+    "excluded_run_id": "20261119T143139Z",
+    "reason": "E1 run 20261119T143139Z had benign action pkg_index_update run 14:36:24-14:53:07 UTC; S19-S29 and S10 (11 windows) ran after the 15-minute benign workload ended.",
+    "p1_max_detection_rate_delta": 0.0,
+    "p1_e1_n_full": 6,
+    "p1_e1_n_sensitivity": 5,
+    "p1_e1_ci95_at_100pct_full": [
+      0.5407418735600995,
+      1.0
+    ],
+    "p1_e1_ci95_at_100pct_sensitivity": [
+      0.4781762498950185,
+      1.0
+    ],
+    "p1_between_env_min_fisher_p_sensitivity": 1.0,
+    "p1_between_env_min_holm_p_sensitivity": 1.0,
+    "p1_agreement_all29_sensitivity": {
+      "E1": 29,
+      "E2": 29,
+      "E3": 29
+    },
+    "p2_benign_only_unchanged": true,
+    "p2_attack_non_scenario_E1_full": {
+      "run_count": 6,
+      "total_alerts": 1040,
+      "attack": 503,
+      "non_scenario_total": 537,
+      "non_scenario_container": 100,
+      "non_scenario_host": 437,
+      "benign": 411,
+      "benign_container": 46,
+      "benign_host": 365,
+      "attack_collateral": 66,
+      "attack_collateral_container": 54,
+      "attack_collateral_host": 12,
+      "unattributed": 12,
+      "unattributed_container": 0,
+      "unattributed_host": 12,
+      "infrastructure": 48,
+      "infrastructure_container": 0,
+      "infrastructure_host": 48,
+      "infrastructure_clauses": {
+        "runtime_process": 48
+      },
+      "setup": 0,
+      "ambiguous": 0
+    },
+    "p2_attack_non_scenario_E1_sensitivity": {
+      "run_count": 5,
+      "total_alerts": 882,
+      "attack": 414,
+      "non_scenario_total": 468,
+      "non_scenario_container": 85,
+      "non_scenario_host": 383,
+      "benign": 363,
+      "benign_container": 40,
+      "benign_host": 323,
+      "attack_collateral": 55,
+      "attack_collateral_container": 45,
+      "attack_collateral_host": 10,
+      "unattributed": 10,
+      "unattributed_container": 0,
+      "unattributed_host": 10,
+      "infrastructure": 40,
+      "infrastructure_container": 0,
+      "infrastructure_host": 40,
+      "infrastructure_clauses": {
+        "runtime_process": 40
+      },
+      "setup": 0,
+      "ambiguous": 0
+    },
+    "p2_attack_E1_mean_benign_per_run_full": 68.5,
+    "p2_attack_E1_mean_benign_per_run_sensitivity": 72.6,
+    "conclusion": "Detection rates (27/29 at 100%, S20 and S26 at 0%), prediction agreement (29/29 = 100%), between-env Fisher/Holm p-values (all 1.0), and P2 benign-only false-alarm rates are completely unchanged. Only the E1 denominator shifts from 6 to 5 (widening 100% Clopper-Pearson CI lower bound from 0.5407 to 0.4782) and E1 mean benign alerts per attack run rises from 68.50 to 72.60 because the paused tail had fewer benign actions."
+  }
+}

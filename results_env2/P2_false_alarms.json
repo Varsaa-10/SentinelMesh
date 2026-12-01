@@ -1,0 +1,4488 @@
+{
+  "seed": 20261201,
+  "checksum_verified_raw_files": 114,
+  "analysis": "P2_false_alarms",
+  "unit": "captures",
+  "duration_source_field": "baseline1_results.json:benign_minutes",
+  "duration_note": "Each benign-only capture's duration is read from baseline1_results.json['benign_minutes'] (60.0 min = 1.0 h per capture, 2.0 h per environment). The observed elapsed span between first and last entries in benign_actions.jsonl is also recorded for transparency.",
+  "scoring_note": "Per PLAN_ENV2.md sections 5 & 7, every alert in benign-only captures counts toward the false-positive total (including infrastructure-labelled alerts), while container processes, host processes, and infrastructure breakdowns (clause runtime_process vs gateway_dns) are reported alongside it. Gate automatic-action share is deferred to A8c.",
+  "benign_only_captures": [
+    {
+      "run_id": "20261119T150140Z",
+      "env": "E1",
+      "subnet": "172.30.0.0/16",
+      "benign_minutes": 60.0,
+      "benign_hours": 1.0,
+      "action_span_minutes": 58.166666666666664,
+      "rate_per_hour": 286.0,
+      "total": 286,
+      "container": 28,
+      "host": 258,
+      "infrastructure_total": 0,
+      "infrastructure_container": 0,
+      "infrastructure_host": 0,
+      "infrastructure_clauses": {},
+      "non_infrastructure_total": 286,
+      "non_infrastructure_container": 28,
+      "non_infrastructure_host": 258
+    },
+    {
+      "run_id": "20261119T161621Z",
+      "env": "E1",
+      "subnet": "172.30.0.0/16",
+      "benign_minutes": 60.0,
+      "benign_hours": 1.0,
+      "action_span_minutes": 56.68333333333333,
+      "rate_per_hour": 434.0,
+      "total": 434,
+      "container": 46,
+      "host": 388,
+      "infrastructure_total": 0,
+      "infrastructure_container": 0,
+      "infrastructure_host": 0,
+      "infrastructure_clauses": {},
+      "non_infrastructure_total": 434,
+      "non_infrastructure_container": 46,
+      "non_infrastructure_host": 388
+    },
+    {
+      "run_id": "20261129T183034Z",
+      "env": "E2",
+      "subnet": "172.30.0.0/16",
+      "benign_minutes": 60.0,
+      "benign_hours": 1.0,
+      "action_span_minutes": 59.88333333333333,
+      "rate_per_hour": 568.0,
+      "total": 568,
+      "container": 60,
+      "host": 508,
+      "infrastructure_total": 0,
+      "infrastructure_container": 0,
+      "infrastructure_host": 0,
+      "infrastructure_clauses": {},
+      "non_infrastructure_total": 568,
+      "non_infrastructure_container": 60,
+      "non_infrastructure_host": 508
+    },
+    {
+      "run_id": "20261129T193303Z",
+      "env": "E2",
+      "subnet": "172.30.0.0/16",
+      "benign_minutes": 60.0,
+      "benign_hours": 1.0,
+      "action_span_minutes": 59.88333333333333,
+      "rate_per_hour": 570.0,
+      "total": 570,
+      "container": 59,
+      "host": 511,
+      "infrastructure_total": 0,
+      "infrastructure_container": 0,
+      "infrastructure_host": 0,
+      "infrastructure_clauses": {},
+      "non_infrastructure_total": 570,
+      "non_infrastructure_container": 59,
+      "non_infrastructure_host": 511
+    },
+    {
+      "run_id": "20261130T201906Z",
+      "env": "E3",
+      "subnet": "172.30.0.0/16",
+      "benign_minutes": 60.0,
+      "benign_hours": 1.0,
+      "action_span_minutes": 59.95,
+      "rate_per_hour": 21043.0,
+      "total": 21043,
+      "container": 1884,
+      "host": 19159,
+      "infrastructure_total": 20590,
+      "infrastructure_container": 1825,
+      "infrastructure_host": 18765,
+      "infrastructure_clauses": {
+        "gateway_dns": 916,
+        "runtime_process": 19674
+      },
+      "non_infrastructure_total": 453,
+      "non_infrastructure_container": 59,
+      "non_infrastructure_host": 394
+    },
+    {
+      "run_id": "20261130T212449Z",
+      "env": "E3",
+      "subnet": "172.30.0.0/16",
+      "benign_minutes": 60.0,
+      "benign_hours": 1.0,
+      "action_span_minutes": 59.983333333333334,
+      "rate_per_hour": 21117.0,
+      "total": 21117,
+      "container": 2014,
+      "host": 19103,
+      "infrastructure_total": 20620,
+      "infrastructure_container": 1954,
+      "infrastructure_host": 18666,
+      "infrastructure_clauses": {
+        "gateway_dns": 919,
+        "runtime_process": 19701
+      },
+      "non_infrastructure_total": 497,
+      "non_infrastructure_container": 60,
+      "non_infrastructure_host": 437
+    }
+  ],
+  "by_env": {
+    "E1": {
+      "total": {
+        "env": "E1",
+        "rule_title": "TOTAL",
+        "hours": 2.0,
+        "action_span_hours": 1.9141666666666666,
+        "total": 720,
+        "rate_per_hour": 360.0,
+        "rate_ci95": [
+          334.1810563660984,
+          387.28425878115337
+        ],
+        "rate_per_hour_action_span": 376.14279494993474,
+        "capture_mean_rate_per_hour": 360.0,
+        "capture_sd_rate_per_hour": 104.65180361560904,
+        "container": 74,
+        "container_rate_per_hour": 37.0,
+        "host": 646,
+        "host_rate_per_hour": 323.0,
+        "infrastructure_total": 0,
+        "infrastructure_rate_per_hour": 0.0,
+        "infrastructure_container": 0,
+        "infrastructure_host": 0,
+        "infrastructure_clauses": {},
+        "non_infrastructure_total": 720,
+        "non_infrastructure_rate_per_hour": 360.0,
+        "non_infrastructure_container": 74,
+        "non_infrastructure_host": 646,
+        "per_capture": [
+          {
+            "run_id": "20261119T150140Z",
+            "benign_hours": 1.0,
+            "total": 286,
+            "rate_per_hour": 286.0,
+            "container": 28,
+            "host": 258,
+            "infrastructure_total": 0,
+            "infrastructure_container": 0,
+            "infrastructure_host": 0,
+            "infrastructure_clauses": {},
+            "non_infrastructure_total": 286
+          },
+          {
+            "run_id": "20261119T161621Z",
+            "benign_hours": 1.0,
+            "total": 434,
+            "rate_per_hour": 434.0,
+            "container": 46,
+            "host": 388,
+            "infrastructure_total": 0,
+            "infrastructure_container": 0,
+            "infrastructure_host": 0,
+            "infrastructure_clauses": {},
+            "non_infrastructure_total": 434
+          }
+        ]
+      },
+      "rules": [
+        {
+          "env": "E1",
+          "rule_title": "Unexpected UDP Traffic",
+          "hours": 2.0,
+          "action_span_hours": 1.9141666666666666,
+          "total": 683,
+          "rate_per_hour": 341.5,
+          "rate_ci95": [
+            316.3657028961007,
+            368.10009488868735
+          ],
+          "rate_per_hour_action_span": 356.8132346538964,
+          "capture_mean_rate_per_hour": 341.5,
+          "capture_sd_rate_per_hour": 98.2878425849301,
+          "container": 37,
+          "container_rate_per_hour": 18.5,
+          "host": 646,
+          "host_rate_per_hour": 323.0,
+          "infrastructure_total": 0,
+          "infrastructure_rate_per_hour": 0.0,
+          "infrastructure_container": 0,
+          "infrastructure_host": 0,
+          "infrastructure_clauses": {},
+          "non_infrastructure_total": 683,
+          "non_infrastructure_rate_per_hour": 341.5,
+          "non_infrastructure_container": 37,
+          "non_infrastructure_host": 646,
+          "per_capture": [
+            {
+              "run_id": "20261119T150140Z",
+              "benign_hours": 1.0,
+              "total": 272,
+              "rate_per_hour": 272.0,
+              "container": 14,
+              "host": 258,
+              "infrastructure_total": 0,
+              "infrastructure_container": 0,
+              "infrastructure_host": 0,
+              "infrastructure_clauses": {},
+              "non_infrastructure_total": 272
+            },
+            {
+              "run_id": "20261119T161621Z",
+              "benign_hours": 1.0,
+              "total": 411,
+              "rate_per_hour": 411.0,
+              "container": 23,
+              "host": 388,
+              "infrastructure_total": 0,
+              "infrastructure_container": 0,
+              "infrastructure_host": 0,
+              "infrastructure_clauses": {},
+              "non_infrastructure_total": 411
+            }
+          ]
+        },
+        {
+          "env": "E1",
+          "rule_title": "Launch Package Management Process in Container",
+          "hours": 2.0,
+          "action_span_hours": 1.9141666666666666,
+          "total": 37,
+          "rate_per_hour": 18.5,
+          "rate_ci95": [
+            13.025707283553015,
+            25.499813070965413
+          ],
+          "rate_per_hour_action_span": 19.329560296038313,
+          "capture_mean_rate_per_hour": 18.5,
+          "capture_sd_rate_per_hour": 6.363961030678928,
+          "container": 37,
+          "container_rate_per_hour": 18.5,
+          "host": 0,
+          "host_rate_per_hour": 0.0,
+          "infrastructure_total": 0,
+          "infrastructure_rate_per_hour": 0.0,
+          "infrastructure_container": 0,
+          "infrastructure_host": 0,
+          "infrastructure_clauses": {},
+          "non_infrastructure_total": 37,
+          "non_infrastructure_rate_per_hour": 18.5,
+          "non_infrastructure_container": 37,
+          "non_infrastructure_host": 0,
+          "per_capture": [
+            {
+              "run_id": "20261119T150140Z",
+              "benign_hours": 1.0,
+              "total": 14,
+              "rate_per_hour": 14.0,
+              "container": 14,
+              "host": 0,
+              "infrastructure_total": 0,
+              "infrastructure_container": 0,
+              "infrastructure_host": 0,
+              "infrastructure_clauses": {},
+              "non_infrastructure_total": 14
+            },
+            {
+              "run_id": "20261119T161621Z",
+              "benign_hours": 1.0,
+              "total": 23,
+              "rate_per_hour": 23.0,
+              "container": 23,
+              "host": 0,
+              "infrastructure_total": 0,
+              "infrastructure_container": 0,
+              "infrastructure_host": 0,
+              "infrastructure_clauses": {},
+              "non_infrastructure_total": 23
+            }
+          ]
+        }
+      ]
+    },
+    "E2": {
+      "total": {
+        "env": "E2",
+        "rule_title": "TOTAL",
+        "hours": 2.0,
+        "action_span_hours": 1.9961111111111112,
+        "total": 1138,
+        "rate_per_hour": 569.0,
+        "rate_ci95": [
+          536.4171318655806,
+          603.04448419736
+        ],
+        "rate_per_hour_action_span": 570.1085443918731,
+        "capture_mean_rate_per_hour": 569.0,
+        "capture_sd_rate_per_hour": 1.4142135623730951,
+        "container": 119,
+        "container_rate_per_hour": 59.5,
+        "host": 1019,
+        "host_rate_per_hour": 509.5,
+        "infrastructure_total": 0,
+        "infrastructure_rate_per_hour": 0.0,
+        "infrastructure_container": 0,
+        "infrastructure_host": 0,
+        "infrastructure_clauses": {},
+        "non_infrastructure_total": 1138,
+        "non_infrastructure_rate_per_hour": 569.0,
+        "non_infrastructure_container": 119,
+        "non_infrastructure_host": 1019,
+        "per_capture": [
+          {
+            "run_id": "20261129T183034Z",
+            "benign_hours": 1.0,
+            "total": 568,
+            "rate_per_hour": 568.0,
+            "container": 60,
+            "host": 508,
+            "infrastructure_total": 0,
+            "infrastructure_container": 0,
+            "infrastructure_host": 0,
+            "infrastructure_clauses": {},
+            "non_infrastructure_total": 568
+          },
+          {
+            "run_id": "20261129T193303Z",
+            "benign_hours": 1.0,
+            "total": 570,
+            "rate_per_hour": 570.0,
+            "container": 59,
+            "host": 511,
+            "infrastructure_total": 0,
+            "infrastructure_container": 0,
+            "infrastructure_host": 0,
+            "infrastructure_clauses": {},
+            "non_infrastructure_total": 570
+          }
+        ]
+      },
+      "rules": [
+        {
+          "env": "E2",
+          "rule_title": "Unexpected UDP Traffic",
+          "hours": 2.0,
+          "action_span_hours": 1.9961111111111112,
+          "total": 1075,
+          "rate_per_hour": 537.5,
+          "rate_ci95": [
+            505.8453083441778,
+            570.6167235855811
+          ],
+          "rate_per_hour_action_span": 538.5471750626217,
+          "capture_mean_rate_per_hour": 537.5,
+          "capture_sd_rate_per_hour": 2.1213203435596424,
+          "container": 59,
+          "container_rate_per_hour": 29.5,
+          "host": 1016,
+          "host_rate_per_hour": 508.0,
+          "infrastructure_total": 0,
+          "infrastructure_rate_per_hour": 0.0,
+          "infrastructure_container": 0,
+          "infrastructure_host": 0,
+          "infrastructure_clauses": {},
+          "non_infrastructure_total": 1075,
+          "non_infrastructure_rate_per_hour": 537.5,
+          "non_infrastructure_container": 59,
+          "non_infrastructure_host": 1016,
+          "per_capture": [
+            {
+              "run_id": "20261129T183034Z",
+              "benign_hours": 1.0,
+              "total": 536,
+              "rate_per_hour": 536.0,
+              "container": 30,
+              "host": 506,
+              "infrastructure_total": 0,
+              "infrastructure_container": 0,
+              "infrastructure_host": 0,
+              "infrastructure_clauses": {},
+              "non_infrastructure_total": 536
+            },
+            {
+              "run_id": "20261129T193303Z",
+              "benign_hours": 1.0,
+              "total": 539,
+              "rate_per_hour": 539.0,
+              "container": 29,
+              "host": 510,
+              "infrastructure_total": 0,
+              "infrastructure_container": 0,
+              "infrastructure_host": 0,
+              "infrastructure_clauses": {},
+              "non_infrastructure_total": 539
+            }
+          ]
+        },
+        {
+          "env": "E2",
+          "rule_title": "Launch Package Management Process in Container",
+          "hours": 2.0,
+          "action_span_hours": 1.9961111111111112,
+          "total": 60,
+          "rate_per_hour": 30.0,
+          "rate_ci95": [
+            22.893160475003633,
+            38.61594670332166
+          ],
+          "rate_per_hour_action_span": 30.058446980239353,
+          "capture_mean_rate_per_hour": 30.0,
+          "capture_sd_rate_per_hour": 0.0,
+          "container": 60,
+          "container_rate_per_hour": 30.0,
+          "host": 0,
+          "host_rate_per_hour": 0.0,
+          "infrastructure_total": 0,
+          "infrastructure_rate_per_hour": 0.0,
+          "infrastructure_container": 0,
+          "infrastructure_host": 0,
+          "infrastructure_clauses": {},
+          "non_infrastructure_total": 60,
+          "non_infrastructure_rate_per_hour": 30.0,
+          "non_infrastructure_container": 60,
+          "non_infrastructure_host": 0,
+          "per_capture": [
+            {
+              "run_id": "20261129T183034Z",
+              "benign_hours": 1.0,
+              "total": 30,
+              "rate_per_hour": 30.0,
+              "container": 30,
+              "host": 0,
+              "infrastructure_total": 0,
+              "infrastructure_container": 0,
+              "infrastructure_host": 0,
+              "infrastructure_clauses": {},
+              "non_infrastructure_total": 30
+            },
+            {
+              "run_id": "20261129T193303Z",
+              "benign_hours": 1.0,
+              "total": 30,
+              "rate_per_hour": 30.0,
+              "container": 30,
+              "host": 0,
+              "infrastructure_total": 0,
+              "infrastructure_container": 0,
+              "infrastructure_host": 0,
+              "infrastructure_clauses": {},
+              "non_infrastructure_total": 30
+            }
+          ]
+        },
+        {
+          "env": "E2",
+          "rule_title": "Write below etc",
+          "hours": 2.0,
+          "action_span_hours": 1.9961111111111112,
+          "total": 3,
+          "rate_per_hour": 1.5,
+          "rate_ci95": [
+            0.3093360614478007,
+            4.383636534871162
+          ],
+          "rate_per_hour_action_span": 1.5029223490119676,
+          "capture_mean_rate_per_hour": 1.5,
+          "capture_sd_rate_per_hour": 0.7071067811865476,
+          "container": 0,
+          "container_rate_per_hour": 0.0,
+          "host": 3,
+          "host_rate_per_hour": 1.5,
+          "infrastructure_total": 0,
+          "infrastructure_rate_per_hour": 0.0,
+          "infrastructure_container": 0,
+          "infrastructure_host": 0,
+          "infrastructure_clauses": {},
+          "non_infrastructure_total": 3,
+          "non_infrastructure_rate_per_hour": 1.5,
+          "non_infrastructure_container": 0,
+          "non_infrastructure_host": 3,
+          "per_capture": [
+            {
+              "run_id": "20261129T183034Z",
+              "benign_hours": 1.0,
+              "total": 2,
+              "rate_per_hour": 2.0,
+              "container": 0,
+              "host": 2,
+              "infrastructure_total": 0,
+              "infrastructure_container": 0,
+              "infrastructure_host": 0,
+              "infrastructure_clauses": {},
+              "non_infrastructure_total": 2
+            },
+            {
+              "run_id": "20261129T193303Z",
+              "benign_hours": 1.0,
+              "total": 1,
+              "rate_per_hour": 1.0,
+              "container": 0,
+              "host": 1,
+              "infrastructure_total": 0,
+              "infrastructure_container": 0,
+              "infrastructure_host": 0,
+              "infrastructure_clauses": {},
+              "non_infrastructure_total": 1
+            }
+          ]
+        }
+      ]
+    },
+    "E3": {
+      "total": {
+        "env": "E3",
+        "rule_title": "TOTAL",
+        "hours": 2.0,
+        "action_span_hours": 1.9988888888888892,
+        "total": 42160,
+        "rate_per_hour": 21080.0,
+        "rate_ci95": [
+          20879.255267719174,
+          21282.194269966712
+        ],
+        "rate_per_hour_action_span": 21091.717620900497,
+        "capture_mean_rate_per_hour": 21080.0,
+        "capture_sd_rate_per_hour": 52.32590180780452,
+        "container": 3898,
+        "container_rate_per_hour": 1949.0,
+        "host": 38262,
+        "host_rate_per_hour": 19131.0,
+        "infrastructure_total": 41210,
+        "infrastructure_rate_per_hour": 20605.0,
+        "infrastructure_container": 3779,
+        "infrastructure_host": 37431,
+        "infrastructure_clauses": {
+          "gateway_dns": 1835,
+          "runtime_process": 39375
+        },
+        "non_infrastructure_total": 950,
+        "non_infrastructure_rate_per_hour": 475.0,
+        "non_infrastructure_container": 119,
+        "non_infrastructure_host": 831,
+        "per_capture": [
+          {
+            "run_id": "20261130T201906Z",
+            "benign_hours": 1.0,
+            "total": 21043,
+            "rate_per_hour": 21043.0,
+            "container": 1884,
+            "host": 19159,
+            "infrastructure_total": 20590,
+            "infrastructure_container": 1825,
+            "infrastructure_host": 18765,
+            "infrastructure_clauses": {
+              "gateway_dns": 916,
+              "runtime_process": 19674
+            },
+            "non_infrastructure_total": 453
+          },
+          {
+            "run_id": "20261130T212449Z",
+            "benign_hours": 1.0,
+            "total": 21117,
+            "rate_per_hour": 21117.0,
+            "container": 2014,
+            "host": 19103,
+            "infrastructure_total": 20620,
+            "infrastructure_container": 1954,
+            "infrastructure_host": 18666,
+            "infrastructure_clauses": {
+              "gateway_dns": 919,
+              "runtime_process": 19701
+            },
+            "non_infrastructure_total": 497
+          }
+        ]
+      },
+      "rules": [
+        {
+          "env": "E3",
+          "rule_title": "Change thread namespace",
+          "hours": 2.0,
+          "action_span_hours": 1.9988888888888892,
+          "total": 39375,
+          "rate_per_hour": 19687.5,
+          "rate_ci95": [
+            19493.5148608412,
+            19882.934759681866
+          ],
+          "rate_per_hour_action_span": 19698.443579766536,
+          "capture_mean_rate_per_hour": 19687.5,
+          "capture_sd_rate_per_hour": 19.091883092036785,
+          "container": 1944,
+          "container_rate_per_hour": 972.0,
+          "host": 37431,
+          "host_rate_per_hour": 18715.5,
+          "infrastructure_total": 39375,
+          "infrastructure_rate_per_hour": 19687.5,
+          "infrastructure_container": 1944,
+          "infrastructure_host": 37431,
+          "infrastructure_clauses": {
+            "runtime_process": 39375
+          },
+          "non_infrastructure_total": 0,
+          "non_infrastructure_rate_per_hour": 0.0,
+          "non_infrastructure_container": 0,
+          "non_infrastructure_host": 0,
+          "per_capture": [
+            {
+              "run_id": "20261130T201906Z",
+              "benign_hours": 1.0,
+              "total": 19674,
+              "rate_per_hour": 19674.0,
+              "container": 909,
+              "host": 18765,
+              "infrastructure_total": 19674,
+              "infrastructure_container": 909,
+              "infrastructure_host": 18765,
+              "infrastructure_clauses": {
+                "runtime_process": 19674
+              },
+              "non_infrastructure_total": 0
+            },
+            {
+              "run_id": "20261130T212449Z",
+              "benign_hours": 1.0,
+              "total": 19701,
+              "rate_per_hour": 19701.0,
+              "container": 1035,
+              "host": 18666,
+              "infrastructure_total": 19701,
+              "infrastructure_container": 1035,
+              "infrastructure_host": 18666,
+              "infrastructure_clauses": {
+                "runtime_process": 19701
+              },
+              "non_infrastructure_total": 0
+            }
+          ]
+        },
+        {
+          "env": "E3",
+          "rule_title": "SentinelMesh Unexpected Outbound Connection",
+          "hours": 2.0,
+          "action_span_hours": 1.9988888888888892,
+          "total": 1835,
+          "rate_per_hour": 917.5,
+          "rate_ci95": [
+            875.9961742751248,
+            960.4623790711025
+          ],
+          "rate_per_hour_action_span": 918.0100055586436,
+          "capture_mean_rate_per_hour": 917.5,
+          "capture_sd_rate_per_hour": 2.1213203435596424,
+          "container": 1835,
+          "container_rate_per_hour": 917.5,
+          "host": 0,
+          "host_rate_per_hour": 0.0,
+          "infrastructure_total": 1835,
+          "infrastructure_rate_per_hour": 917.5,
+          "infrastructure_container": 1835,
+          "infrastructure_host": 0,
+          "infrastructure_clauses": {
+            "gateway_dns": 1835
+          },
+          "non_infrastructure_total": 0,
+          "non_infrastructure_rate_per_hour": 0.0,
+          "non_infrastructure_container": 0,
+          "non_infrastructure_host": 0,
+          "per_capture": [
+            {
+              "run_id": "20261130T201906Z",
+              "benign_hours": 1.0,
+              "total": 916,
+              "rate_per_hour": 916.0,
+              "container": 916,
+              "host": 0,
+              "infrastructure_total": 916,
+              "infrastructure_container": 916,
+              "infrastructure_host": 0,
+              "infrastructure_clauses": {
+                "gateway_dns": 916
+              },
+              "non_infrastructure_total": 0
+            },
+            {
+              "run_id": "20261130T212449Z",
+              "benign_hours": 1.0,
+              "total": 919,
+              "rate_per_hour": 919.0,
+              "container": 919,
+              "host": 0,
+              "infrastructure_total": 919,
+              "infrastructure_container": 919,
+              "infrastructure_host": 0,
+              "infrastructure_clauses": {
+                "gateway_dns": 919
+              },
+              "non_infrastructure_total": 0
+            }
+          ]
+        },
+        {
+          "env": "E3",
+          "rule_title": "Unexpected UDP Traffic",
+          "hours": 2.0,
+          "action_span_hours": 1.9988888888888892,
+          "total": 890,
+          "rate_per_hour": 445.0,
+          "rate_ci95": [
+            416.2407464324386,
+            475.2227515447825
+          ],
+          "rate_per_hour_action_span": 445.2473596442467,
+          "capture_mean_rate_per_hour": 445.0,
+          "capture_sd_rate_per_hour": 31.11269837220809,
+          "container": 59,
+          "container_rate_per_hour": 29.5,
+          "host": 831,
+          "host_rate_per_hour": 415.5,
+          "infrastructure_total": 0,
+          "infrastructure_rate_per_hour": 0.0,
+          "infrastructure_container": 0,
+          "infrastructure_host": 0,
+          "infrastructure_clauses": {},
+          "non_infrastructure_total": 890,
+          "non_infrastructure_rate_per_hour": 445.0,
+          "non_infrastructure_container": 59,
+          "non_infrastructure_host": 831,
+          "per_capture": [
+            {
+              "run_id": "20261130T201906Z",
+              "benign_hours": 1.0,
+              "total": 423,
+              "rate_per_hour": 423.0,
+              "container": 29,
+              "host": 394,
+              "infrastructure_total": 0,
+              "infrastructure_container": 0,
+              "infrastructure_host": 0,
+              "infrastructure_clauses": {},
+              "non_infrastructure_total": 423
+            },
+            {
+              "run_id": "20261130T212449Z",
+              "benign_hours": 1.0,
+              "total": 467,
+              "rate_per_hour": 467.0,
+              "container": 30,
+              "host": 437,
+              "infrastructure_total": 0,
+              "infrastructure_container": 0,
+              "infrastructure_host": 0,
+              "infrastructure_clauses": {},
+              "non_infrastructure_total": 467
+            }
+          ]
+        },
+        {
+          "env": "E3",
+          "rule_title": "Launch Package Management Process in Container",
+          "hours": 2.0,
+          "action_span_hours": 1.9988888888888892,
+          "total": 60,
+          "rate_per_hour": 30.0,
+          "rate_ci95": [
+            22.893160475003633,
+            38.61594670332166
+          ],
+          "rate_per_hour_action_span": 30.016675931072815,
+          "capture_mean_rate_per_hour": 30.0,
+          "capture_sd_rate_per_hour": 0.0,
+          "container": 60,
+          "container_rate_per_hour": 30.0,
+          "host": 0,
+          "host_rate_per_hour": 0.0,
+          "infrastructure_total": 0,
+          "infrastructure_rate_per_hour": 0.0,
+          "infrastructure_container": 0,
+          "infrastructure_host": 0,
+          "infrastructure_clauses": {},
+          "non_infrastructure_total": 60,
+          "non_infrastructure_rate_per_hour": 30.0,
+          "non_infrastructure_container": 60,
+          "non_infrastructure_host": 0,
+          "per_capture": [
+            {
+              "run_id": "20261130T201906Z",
+              "benign_hours": 1.0,
+              "total": 30,
+              "rate_per_hour": 30.0,
+              "container": 30,
+              "host": 0,
+              "infrastructure_total": 0,
+              "infrastructure_container": 0,
+              "infrastructure_host": 0,
+              "infrastructure_clauses": {},
+              "non_infrastructure_total": 30
+            },
+            {
+              "run_id": "20261130T212449Z",
+              "benign_hours": 1.0,
+              "total": 30,
+              "rate_per_hour": 30.0,
+              "container": 30,
+              "host": 0,
+              "infrastructure_total": 0,
+              "infrastructure_container": 0,
+              "infrastructure_host": 0,
+              "infrastructure_clauses": {},
+              "non_infrastructure_total": 30
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "rule_rows": [
+    {
+      "env": "E1",
+      "rule_title": "Unexpected UDP Traffic",
+      "hours": 2.0,
+      "action_span_hours": 1.9141666666666666,
+      "total": 683,
+      "rate_per_hour": 341.5,
+      "rate_ci95": [
+        316.3657028961007,
+        368.10009488868735
+      ],
+      "rate_per_hour_action_span": 356.8132346538964,
+      "capture_mean_rate_per_hour": 341.5,
+      "capture_sd_rate_per_hour": 98.2878425849301,
+      "container": 37,
+      "container_rate_per_hour": 18.5,
+      "host": 646,
+      "host_rate_per_hour": 323.0,
+      "infrastructure_total": 0,
+      "infrastructure_rate_per_hour": 0.0,
+      "infrastructure_container": 0,
+      "infrastructure_host": 0,
+      "infrastructure_clauses": {},
+      "non_infrastructure_total": 683,
+      "non_infrastructure_rate_per_hour": 341.5,
+      "non_infrastructure_container": 37,
+      "non_infrastructure_host": 646,
+      "per_capture": [
+        {
+          "run_id": "20261119T150140Z",
+          "benign_hours": 1.0,
+          "total": 272,
+          "rate_per_hour": 272.0,
+          "container": 14,
+          "host": 258,
+          "infrastructure_total": 0,
+          "infrastructure_container": 0,
+          "infrastructure_host": 0,
+          "infrastructure_clauses": {},
+          "non_infrastructure_total": 272
+        },
+        {
+          "run_id": "20261119T161621Z",
+          "benign_hours": 1.0,
+          "total": 411,
+          "rate_per_hour": 411.0,
+          "container": 23,
+          "host": 388,
+          "infrastructure_total": 0,
+          "infrastructure_container": 0,
+          "infrastructure_host": 0,
+          "infrastructure_clauses": {},
+          "non_infrastructure_total": 411
+        }
+      ]
+    },
+    {
+      "env": "E1",
+      "rule_title": "Launch Package Management Process in Container",
+      "hours": 2.0,
+      "action_span_hours": 1.9141666666666666,
+      "total": 37,
+      "rate_per_hour": 18.5,
+      "rate_ci95": [
+        13.025707283553015,
+        25.499813070965413
+      ],
+      "rate_per_hour_action_span": 19.329560296038313,
+      "capture_mean_rate_per_hour": 18.5,
+      "capture_sd_rate_per_hour": 6.363961030678928,
+      "container": 37,
+      "container_rate_per_hour": 18.5,
+      "host": 0,
+      "host_rate_per_hour": 0.0,
+      "infrastructure_total": 0,
+      "infrastructure_rate_per_hour": 0.0,
+      "infrastructure_container": 0,
+      "infrastructure_host": 0,
+      "infrastructure_clauses": {},
+      "non_infrastructure_total": 37,
+      "non_infrastructure_rate_per_hour": 18.5,
+      "non_infrastructure_container": 37,
+      "non_infrastructure_host": 0,
+      "per_capture": [
+        {
+          "run_id": "20261119T150140Z",
+          "benign_hours": 1.0,
+          "total": 14,
+          "rate_per_hour": 14.0,
+          "container": 14,
+          "host": 0,
+          "infrastructure_total": 0,
+          "infrastructure_container": 0,
+          "infrastructure_host": 0,
+          "infrastructure_clauses": {},
+          "non_infrastructure_total": 14
+        },
+        {
+          "run_id": "20261119T161621Z",
+          "benign_hours": 1.0,
+          "total": 23,
+          "rate_per_hour": 23.0,
+          "container": 23,
+          "host": 0,
+          "infrastructure_total": 0,
+          "infrastructure_container": 0,
+          "infrastructure_host": 0,
+          "infrastructure_clauses": {},
+          "non_infrastructure_total": 23
+        }
+      ]
+    },
+    {
+      "env": "E1",
+      "rule_title": "TOTAL",
+      "hours": 2.0,
+      "action_span_hours": 1.9141666666666666,
+      "total": 720,
+      "rate_per_hour": 360.0,
+      "rate_ci95": [
+        334.1810563660984,
+        387.28425878115337
+      ],
+      "rate_per_hour_action_span": 376.14279494993474,
+      "capture_mean_rate_per_hour": 360.0,
+      "capture_sd_rate_per_hour": 104.65180361560904,
+      "container": 74,
+      "container_rate_per_hour": 37.0,
+      "host": 646,
+      "host_rate_per_hour": 323.0,
+      "infrastructure_total": 0,
+      "infrastructure_rate_per_hour": 0.0,
+      "infrastructure_container": 0,
+      "infrastructure_host": 0,
+      "infrastructure_clauses": {},
+      "non_infrastructure_total": 720,
+      "non_infrastructure_rate_per_hour": 360.0,
+      "non_infrastructure_container": 74,
+      "non_infrastructure_host": 646,
+      "per_capture": [
+        {
+          "run_id": "20261119T150140Z",
+          "benign_hours": 1.0,
+          "total": 286,
+          "rate_per_hour": 286.0,
+          "container": 28,
+          "host": 258,
+          "infrastructure_total": 0,
+          "infrastructure_container": 0,
+          "infrastructure_host": 0,
+          "infrastructure_clauses": {},
+          "non_infrastructure_total": 286
+        },
+        {
+          "run_id": "20261119T161621Z",
+          "benign_hours": 1.0,
+          "total": 434,
+          "rate_per_hour": 434.0,
+          "container": 46,
+          "host": 388,
+          "infrastructure_total": 0,
+          "infrastructure_container": 0,
+          "infrastructure_host": 0,
+          "infrastructure_clauses": {},
+          "non_infrastructure_total": 434
+        }
+      ]
+    },
+    {
+      "env": "E2",
+      "rule_title": "Unexpected UDP Traffic",
+      "hours": 2.0,
+      "action_span_hours": 1.9961111111111112,
+      "total": 1075,
+      "rate_per_hour": 537.5,
+      "rate_ci95": [
+        505.8453083441778,
+        570.6167235855811
+      ],
+      "rate_per_hour_action_span": 538.5471750626217,
+      "capture_mean_rate_per_hour": 537.5,
+      "capture_sd_rate_per_hour": 2.1213203435596424,
+      "container": 59,
+      "container_rate_per_hour": 29.5,
+      "host": 1016,
+      "host_rate_per_hour": 508.0,
+      "infrastructure_total": 0,
+      "infrastructure_rate_per_hour": 0.0,
+      "infrastructure_container": 0,
+      "infrastructure_host": 0,
+      "infrastructure_clauses": {},
+      "non_infrastructure_total": 1075,
+      "non_infrastructure_rate_per_hour": 537.5,
+      "non_infrastructure_container": 59,
+      "non_infrastructure_host": 1016,
+      "per_capture": [
+        {
+          "run_id": "20261129T183034Z",
+          "benign_hours": 1.0,
+          "total": 536,
+          "rate_per_hour": 536.0,
+          "container": 30,
+          "host": 506,
+          "infrastructure_total": 0,
+          "infrastructure_container": 0,
+          "infrastructure_host": 0,
+          "infrastructure_clauses": {},
+          "non_infrastructure_total": 536
+        },
+        {
+          "run_id": "20261129T193303Z",
+          "benign_hours": 1.0,
+          "total": 539,
+          "rate_per_hour": 539.0,
+          "container": 29,
+          "host": 510,
+          "infrastructure_total": 0,
+          "infrastructure_container": 0,
+          "infrastructure_host": 0,
+          "infrastructure_clauses": {},
+          "non_infrastructure_total": 539
+        }
+      ]
+    },
+    {
+      "env": "E2",
+      "rule_title": "Launch Package Management Process in Container",
+      "hours": 2.0,
+      "action_span_hours": 1.9961111111111112,
+      "total": 60,
+      "rate_per_hour": 30.0,
+      "rate_ci95": [
+        22.893160475003633,
+        38.61594670332166
+      ],
+      "rate_per_hour_action_span": 30.058446980239353,
+      "capture_mean_rate_per_hour": 30.0,
+      "capture_sd_rate_per_hour": 0.0,
+      "container": 60,
+      "container_rate_per_hour": 30.0,
+      "host": 0,
+      "host_rate_per_hour": 0.0,
+      "infrastructure_total": 0,
+      "infrastructure_rate_per_hour": 0.0,
+      "infrastructure_container": 0,
+      "infrastructure_host": 0,
+      "infrastructure_clauses": {},
+      "non_infrastructure_total": 60,
+      "non_infrastructure_rate_per_hour": 30.0,
+      "non_infrastructure_container": 60,
+      "non_infrastructure_host": 0,
+      "per_capture": [
+        {
+          "run_id": "20261129T183034Z",
+          "benign_hours": 1.0,
+          "total": 30,
+          "rate_per_hour": 30.0,
+          "container": 30,
+          "host": 0,
+          "infrastructure_total": 0,
+          "infrastructure_container": 0,
+          "infrastructure_host": 0,
+          "infrastructure_clauses": {},
+          "non_infrastructure_total": 30
+        },
+        {
+          "run_id": "20261129T193303Z",
+          "benign_hours": 1.0,
+          "total": 30,
+          "rate_per_hour": 30.0,
+          "container": 30,
+          "host": 0,
+          "infrastructure_total": 0,
+          "infrastructure_container": 0,
+          "infrastructure_host": 0,
+          "infrastructure_clauses": {},
+          "non_infrastructure_total": 30
+        }
+      ]
+    },
+    {
+      "env": "E2",
+      "rule_title": "Write below etc",
+      "hours": 2.0,
+      "action_span_hours": 1.9961111111111112,
+      "total": 3,
+      "rate_per_hour": 1.5,
+      "rate_ci95": [
+        0.3093360614478007,
+        4.383636534871162
+      ],
+      "rate_per_hour_action_span": 1.5029223490119676,
+      "capture_mean_rate_per_hour": 1.5,
+      "capture_sd_rate_per_hour": 0.7071067811865476,
+      "container": 0,
+      "container_rate_per_hour": 0.0,
+      "host": 3,
+      "host_rate_per_hour": 1.5,
+      "infrastructure_total": 0,
+      "infrastructure_rate_per_hour": 0.0,
+      "infrastructure_container": 0,
+      "infrastructure_host": 0,
+      "infrastructure_clauses": {},
+      "non_infrastructure_total": 3,
+      "non_infrastructure_rate_per_hour": 1.5,
+      "non_infrastructure_container": 0,
+      "non_infrastructure_host": 3,
+      "per_capture": [
+        {
+          "run_id": "20261129T183034Z",
+          "benign_hours": 1.0,
+          "total": 2,
+          "rate_per_hour": 2.0,
+          "container": 0,
+          "host": 2,
+          "infrastructure_total": 0,
+          "infrastructure_container": 0,
+          "infrastructure_host": 0,
+          "infrastructure_clauses": {},
+          "non_infrastructure_total": 2
+        },
+        {
+          "run_id": "20261129T193303Z",
+          "benign_hours": 1.0,
+          "total": 1,
+          "rate_per_hour": 1.0,
+          "container": 0,
+          "host": 1,
+          "infrastructure_total": 0,
+          "infrastructure_container": 0,
+          "infrastructure_host": 0,
+          "infrastructure_clauses": {},
+          "non_infrastructure_total": 1
+        }
+      ]
+    },
+    {
+      "env": "E2",
+      "rule_title": "TOTAL",
+      "hours": 2.0,
+      "action_span_hours": 1.9961111111111112,
+      "total": 1138,
+      "rate_per_hour": 569.0,
+      "rate_ci95": [
+        536.4171318655806,
+        603.04448419736
+      ],
+      "rate_per_hour_action_span": 570.1085443918731,
+      "capture_mean_rate_per_hour": 569.0,
+      "capture_sd_rate_per_hour": 1.4142135623730951,
+      "container": 119,
+      "container_rate_per_hour": 59.5,
+      "host": 1019,
+      "host_rate_per_hour": 509.5,
+      "infrastructure_total": 0,
+      "infrastructure_rate_per_hour": 0.0,
+      "infrastructure_container": 0,
+      "infrastructure_host": 0,
+      "infrastructure_clauses": {},
+      "non_infrastructure_total": 1138,
+      "non_infrastructure_rate_per_hour": 569.0,
+      "non_infrastructure_container": 119,
+      "non_infrastructure_host": 1019,
+      "per_capture": [
+        {
+          "run_id": "20261129T183034Z",
+          "benign_hours": 1.0,
+          "total": 568,
+          "rate_per_hour": 568.0,
+          "container": 60,
+          "host": 508,
+          "infrastructure_total": 0,
+          "infrastructure_container": 0,
+          "infrastructure_host": 0,
+          "infrastructure_clauses": {},
+          "non_infrastructure_total": 568
+        },
+        {
+          "run_id": "20261129T193303Z",
+          "benign_hours": 1.0,
+          "total": 570,
+          "rate_per_hour": 570.0,
+          "container": 59,
+          "host": 511,
+          "infrastructure_total": 0,
+          "infrastructure_container": 0,
+          "infrastructure_host": 0,
+          "infrastructure_clauses": {},
+          "non_infrastructure_total": 570
+        }
+      ]
+    },
+    {
+      "env": "E3",
+      "rule_title": "Change thread namespace",
+      "hours": 2.0,
+      "action_span_hours": 1.9988888888888892,
+      "total": 39375,
+      "rate_per_hour": 19687.5,
+      "rate_ci95": [
+        19493.5148608412,
+        19882.934759681866
+      ],
+      "rate_per_hour_action_span": 19698.443579766536,
+      "capture_mean_rate_per_hour": 19687.5,
+      "capture_sd_rate_per_hour": 19.091883092036785,
+      "container": 1944,
+      "container_rate_per_hour": 972.0,
+      "host": 37431,
+      "host_rate_per_hour": 18715.5,
+      "infrastructure_total": 39375,
+      "infrastructure_rate_per_hour": 19687.5,
+      "infrastructure_container": 1944,
+      "infrastructure_host": 37431,
+      "infrastructure_clauses": {
+        "runtime_process": 39375
+      },
+      "non_infrastructure_total": 0,
+      "non_infrastructure_rate_per_hour": 0.0,
+      "non_infrastructure_container": 0,
+      "non_infrastructure_host": 0,
+      "per_capture": [
+        {
+          "run_id": "20261130T201906Z",
+          "benign_hours": 1.0,
+          "total": 19674,
+          "rate_per_hour": 19674.0,
+          "container": 909,
+          "host": 18765,
+          "infrastructure_total": 19674,
+          "infrastructure_container": 909,
+          "infrastructure_host": 18765,
+          "infrastructure_clauses": {
+            "runtime_process": 19674
+          },
+          "non_infrastructure_total": 0
+        },
+        {
+          "run_id": "20261130T212449Z",
+          "benign_hours": 1.0,
+          "total": 19701,
+          "rate_per_hour": 19701.0,
+          "container": 1035,
+          "host": 18666,
+          "infrastructure_total": 19701,
+          "infrastructure_container": 1035,
+          "infrastructure_host": 18666,
+          "infrastructure_clauses": {
+            "runtime_process": 19701
+          },
+          "non_infrastructure_total": 0
+        }
+      ]
+    },
+    {
+      "env": "E3",
+      "rule_title": "SentinelMesh Unexpected Outbound Connection",
+      "hours": 2.0,
+      "action_span_hours": 1.9988888888888892,
+      "total": 1835,
+      "rate_per_hour": 917.5,
+      "rate_ci95": [
+        875.9961742751248,
+        960.4623790711025
+      ],
+      "rate_per_hour_action_span": 918.0100055586436,
+      "capture_mean_rate_per_hour": 917.5,
+      "capture_sd_rate_per_hour": 2.1213203435596424,
+      "container": 1835,
+      "container_rate_per_hour": 917.5,
+      "host": 0,
+      "host_rate_per_hour": 0.0,
+      "infrastructure_total": 1835,
+      "infrastructure_rate_per_hour": 917.5,
+      "infrastructure_container": 1835,
+      "infrastructure_host": 0,
+      "infrastructure_clauses": {
+        "gateway_dns": 1835
+      },
+      "non_infrastructure_total": 0,
+      "non_infrastructure_rate_per_hour": 0.0,
+      "non_infrastructure_container": 0,
+      "non_infrastructure_host": 0,
+      "per_capture": [
+        {
+          "run_id": "20261130T201906Z",
+          "benign_hours": 1.0,
+          "total": 916,
+          "rate_per_hour": 916.0,
+          "container": 916,
+          "host": 0,
+          "infrastructure_total": 916,
+          "infrastructure_container": 916,
+          "infrastructure_host": 0,
+          "infrastructure_clauses": {
+            "gateway_dns": 916
+          },
+          "non_infrastructure_total": 0
+        },
+        {
+          "run_id": "20261130T212449Z",
+          "benign_hours": 1.0,
+          "total": 919,
+          "rate_per_hour": 919.0,
+          "container": 919,
+          "host": 0,
+          "infrastructure_total": 919,
+          "infrastructure_container": 919,
+          "infrastructure_host": 0,
+          "infrastructure_clauses": {
+            "gateway_dns": 919
+          },
+          "non_infrastructure_total": 0
+        }
+      ]
+    },
+    {
+      "env": "E3",
+      "rule_title": "Unexpected UDP Traffic",
+      "hours": 2.0,
+      "action_span_hours": 1.9988888888888892,
+      "total": 890,
+      "rate_per_hour": 445.0,
+      "rate_ci95": [
+        416.2407464324386,
+        475.2227515447825
+      ],
+      "rate_per_hour_action_span": 445.2473596442467,
+      "capture_mean_rate_per_hour": 445.0,
+      "capture_sd_rate_per_hour": 31.11269837220809,
+      "container": 59,
+      "container_rate_per_hour": 29.5,
+      "host": 831,
+      "host_rate_per_hour": 415.5,
+      "infrastructure_total": 0,
+      "infrastructure_rate_per_hour": 0.0,
+      "infrastructure_container": 0,
+      "infrastructure_host": 0,
+      "infrastructure_clauses": {},
+      "non_infrastructure_total": 890,
+      "non_infrastructure_rate_per_hour": 445.0,
+      "non_infrastructure_container": 59,
+      "non_infrastructure_host": 831,
+      "per_capture": [
+        {
+          "run_id": "20261130T201906Z",
+          "benign_hours": 1.0,
+          "total": 423,
+          "rate_per_hour": 423.0,
+          "container": 29,
+          "host": 394,
+          "infrastructure_total": 0,
+          "infrastructure_container": 0,
+          "infrastructure_host": 0,
+          "infrastructure_clauses": {},
+          "non_infrastructure_total": 423
+        },
+        {
+          "run_id": "20261130T212449Z",
+          "benign_hours": 1.0,
+          "total": 467,
+          "rate_per_hour": 467.0,
+          "container": 30,
+          "host": 437,
+          "infrastructure_total": 0,
+          "infrastructure_container": 0,
+          "infrastructure_host": 0,
+          "infrastructure_clauses": {},
+          "non_infrastructure_total": 467
+        }
+      ]
+    },
+    {
+      "env": "E3",
+      "rule_title": "Launch Package Management Process in Container",
+      "hours": 2.0,
+      "action_span_hours": 1.9988888888888892,
+      "total": 60,
+      "rate_per_hour": 30.0,
+      "rate_ci95": [
+        22.893160475003633,
+        38.61594670332166
+      ],
+      "rate_per_hour_action_span": 30.016675931072815,
+      "capture_mean_rate_per_hour": 30.0,
+      "capture_sd_rate_per_hour": 0.0,
+      "container": 60,
+      "container_rate_per_hour": 30.0,
+      "host": 0,
+      "host_rate_per_hour": 0.0,
+      "infrastructure_total": 0,
+      "infrastructure_rate_per_hour": 0.0,
+      "infrastructure_container": 0,
+      "infrastructure_host": 0,
+      "infrastructure_clauses": {},
+      "non_infrastructure_total": 60,
+      "non_infrastructure_rate_per_hour": 30.0,
+      "non_infrastructure_container": 60,
+      "non_infrastructure_host": 0,
+      "per_capture": [
+        {
+          "run_id": "20261130T201906Z",
+          "benign_hours": 1.0,
+          "total": 30,
+          "rate_per_hour": 30.0,
+          "container": 30,
+          "host": 0,
+          "infrastructure_total": 0,
+          "infrastructure_container": 0,
+          "infrastructure_host": 0,
+          "infrastructure_clauses": {},
+          "non_infrastructure_total": 30
+        },
+        {
+          "run_id": "20261130T212449Z",
+          "benign_hours": 1.0,
+          "total": 30,
+          "rate_per_hour": 30.0,
+          "container": 30,
+          "host": 0,
+          "infrastructure_total": 0,
+          "infrastructure_container": 0,
+          "infrastructure_host": 0,
+          "infrastructure_clauses": {},
+          "non_infrastructure_total": 30
+        }
+      ]
+    },
+    {
+      "env": "E3",
+      "rule_title": "TOTAL",
+      "hours": 2.0,
+      "action_span_hours": 1.9988888888888892,
+      "total": 42160,
+      "rate_per_hour": 21080.0,
+      "rate_ci95": [
+        20879.255267719174,
+        21282.194269966712
+      ],
+      "rate_per_hour_action_span": 21091.717620900497,
+      "capture_mean_rate_per_hour": 21080.0,
+      "capture_sd_rate_per_hour": 52.32590180780452,
+      "container": 3898,
+      "container_rate_per_hour": 1949.0,
+      "host": 38262,
+      "host_rate_per_hour": 19131.0,
+      "infrastructure_total": 41210,
+      "infrastructure_rate_per_hour": 20605.0,
+      "infrastructure_container": 3779,
+      "infrastructure_host": 37431,
+      "infrastructure_clauses": {
+        "gateway_dns": 1835,
+        "runtime_process": 39375
+      },
+      "non_infrastructure_total": 950,
+      "non_infrastructure_rate_per_hour": 475.0,
+      "non_infrastructure_container": 119,
+      "non_infrastructure_host": 831,
+      "per_capture": [
+        {
+          "run_id": "20261130T201906Z",
+          "benign_hours": 1.0,
+          "total": 21043,
+          "rate_per_hour": 21043.0,
+          "container": 1884,
+          "host": 19159,
+          "infrastructure_total": 20590,
+          "infrastructure_container": 1825,
+          "infrastructure_host": 18765,
+          "infrastructure_clauses": {
+            "gateway_dns": 916,
+            "runtime_process": 19674
+          },
+          "non_infrastructure_total": 453
+        },
+        {
+          "run_id": "20261130T212449Z",
+          "benign_hours": 1.0,
+          "total": 21117,
+          "rate_per_hour": 21117.0,
+          "container": 2014,
+          "host": 19103,
+          "infrastructure_total": 20620,
+          "infrastructure_container": 1954,
+          "infrastructure_host": 18666,
+          "infrastructure_clauses": {
+            "gateway_dns": 919,
+            "runtime_process": 19701
+          },
+          "non_infrastructure_total": 497
+        }
+      ]
+    }
+  ],
+  "attack_non_scenario": {
+    "attack_run_count": 18,
+    "per_run": [
+      {
+        "run_id": "20261119T132542Z",
+        "env": "E1",
+        "subnet": "172.30.0.0/16",
+        "total_alerts": 157,
+        "attack": 67,
+        "non_scenario_total": 90,
+        "non_scenario_container": 17,
+        "non_scenario_host": 73,
+        "benign": 69,
+        "benign_container": 8,
+        "benign_host": 61,
+        "attack_collateral": 11,
+        "attack_collateral_container": 9,
+        "attack_collateral_host": 2,
+        "unattributed": 2,
+        "unattributed_container": 0,
+        "unattributed_host": 2,
+        "infrastructure": 8,
+        "infrastructure_container": 0,
+        "infrastructure_host": 8,
+        "infrastructure_clauses": {
+          "runtime_process": 8
+        },
+        "setup": 0,
+        "ambiguous": 0,
+        "by_rule": [
+          {
+            "attribution": "benign",
+            "rule_title": "Unexpected UDP Traffic",
+            "total": 65,
+            "container": 4,
+            "host": 61
+          },
+          {
+            "attribution": "attack_collateral",
+            "rule_title": "Launch Sensitive Mount Container",
+            "total": 8,
+            "container": 8,
+            "host": 0
+          },
+          {
+            "attribution": "infrastructure",
+            "rule_title": "BPF Program Not Profiled",
+            "total": 8,
+            "container": 0,
+            "host": 8
+          },
+          {
+            "attribution": "benign",
+            "rule_title": "Launch Package Management Process in Container",
+            "total": 4,
+            "container": 4,
+            "host": 0
+          },
+          {
+            "attribution": "attack_collateral",
+            "rule_title": "Unexpected UDP Traffic",
+            "total": 2,
+            "container": 0,
+            "host": 2
+          },
+          {
+            "attribution": "unattributed",
+            "rule_title": "Unexpected UDP Traffic",
+            "total": 2,
+            "container": 0,
+            "host": 2
+          },
+          {
+            "attribution": "attack_collateral",
+            "rule_title": "SentinelMesh Unauthorized Database Connection",
+            "total": 1,
+            "container": 1,
+            "host": 0
+          }
+        ]
+      },
+      {
+        "run_id": "20261119T133905Z",
+        "env": "E1",
+        "subnet": "172.30.0.0/16",
+        "total_alerts": 183,
+        "attack": 86,
+        "non_scenario_total": 97,
+        "non_scenario_container": 17,
+        "non_scenario_host": 80,
+        "benign": 76,
+        "benign_container": 8,
+        "benign_host": 68,
+        "attack_collateral": 11,
+        "attack_collateral_container": 9,
+        "attack_collateral_host": 2,
+        "unattributed": 2,
+        "unattributed_container": 0,
+        "unattributed_host": 2,
+        "infrastructure": 8,
+        "infrastructure_container": 0,
+        "infrastructure_host": 8,
+        "infrastructure_clauses": {
+          "runtime_process": 8
+        },
+        "setup": 0,
+        "ambiguous": 0,
+        "by_rule": [
+          {
+            "attribution": "benign",
+            "rule_title": "Unexpected UDP Traffic",
+            "total": 72,
+            "container": 4,
+            "host": 68
+          },
+          {
+            "attribution": "attack_collateral",
+            "rule_title": "Launch Sensitive Mount Container",
+            "total": 8,
+            "container": 8,
+            "host": 0
+          },
+          {
+            "attribution": "infrastructure",
+            "rule_title": "BPF Program Not Profiled",
+            "total": 8,
+            "container": 0,
+            "host": 8
+          },
+          {
+            "attribution": "benign",
+            "rule_title": "Launch Package Management Process in Container",
+            "total": 4,
+            "container": 4,
+            "host": 0
+          },
+          {
+            "attribution": "attack_collateral",
+            "rule_title": "Unexpected UDP Traffic",
+            "total": 2,
+            "container": 0,
+            "host": 2
+          },
+          {
+            "attribution": "unattributed",
+            "rule_title": "Unexpected UDP Traffic",
+            "total": 2,
+            "container": 0,
+            "host": 2
+          },
+          {
+            "attribution": "attack_collateral",
+            "rule_title": "SentinelMesh Unauthorized Database Connection",
+            "total": 1,
+            "container": 1,
+            "host": 0
+          }
+        ]
+      },
+      {
+        "run_id": "20261119T135142Z",
+        "env": "E1",
+        "subnet": "10.20.0.0/16",
+        "total_alerts": 172,
+        "attack": 87,
+        "non_scenario_total": 85,
+        "non_scenario_container": 17,
+        "non_scenario_host": 68,
+        "benign": 64,
+        "benign_container": 8,
+        "benign_host": 56,
+        "attack_collateral": 11,
+        "attack_collateral_container": 9,
+        "attack_collateral_host": 2,
+        "unattributed": 2,
+        "unattributed_container": 0,
+        "unattributed_host": 2,
+        "infrastructure": 8,
+        "infrastructure_container": 0,
+        "infrastructure_host": 8,
+        "infrastructure_clauses": {
+          "runtime_process": 8
+        },
+        "setup": 0,
+        "ambiguous": 0,
+        "by_rule": [
+          {
+            "attribution": "benign",
+            "rule_title": "Unexpected UDP Traffic",
+            "total": 60,
+            "container": 4,
+            "host": 56
+          },
+          {
+            "attribution": "attack_collateral",
+            "rule_title": "Launch Sensitive Mount Container",
+            "total": 8,
+            "container": 8,
+            "host": 0
+          },
+          {
+            "attribution": "infrastructure",
+            "rule_title": "BPF Program Not Profiled",
+            "total": 8,
+            "container": 0,
+            "host": 8
+          },
+          {
+            "attribution": "benign",
+            "rule_title": "Launch Package Management Process in Container",
+            "total": 4,
+            "container": 4,
+            "host": 0
+          },
+          {
+            "attribution": "attack_collateral",
+            "rule_title": "Unexpected UDP Traffic",
+            "total": 2,
+            "container": 0,
+            "host": 2
+          },
+          {
+            "attribution": "unattributed",
+            "rule_title": "Unexpected UDP Traffic",
+            "total": 2,
+            "container": 0,
+            "host": 2
+          },
+          {
+            "attribution": "attack_collateral",
+            "rule_title": "SentinelMesh Unauthorized Database Connection",
+            "total": 1,
+            "container": 1,
+            "host": 0
+          }
+        ]
+      },
+      {
+        "run_id": "20261119T140512Z",
+        "env": "E1",
+        "subnet": "10.20.0.0/16",
+        "total_alerts": 190,
+        "attack": 87,
+        "non_scenario_total": 103,
+        "non_scenario_container": 17,
+        "non_scenario_host": 86,
+        "benign": 82,
+        "benign_container": 8,
+        "benign_host": 74,
+        "attack_collateral": 11,
+        "attack_collateral_container": 9,
+        "attack_collateral_host": 2,
+        "unattributed": 2,
+        "unattributed_container": 0,
+        "unattributed_host": 2,
+        "infrastructure": 8,
+        "infrastructure_container": 0,
+        "infrastructure_host": 8,
+        "infrastructure_clauses": {
+          "runtime_process": 8
+        },
+        "setup": 0,
+        "ambiguous": 0,
+        "by_rule": [
+          {
+            "attribution": "benign",
+            "rule_title": "Unexpected UDP Traffic",
+            "total": 78,
+            "container": 4,
+            "host": 74
+          },
+          {
+            "attribution": "attack_collateral",
+            "rule_title": "Launch Sensitive Mount Container",
+            "total": 8,
+            "container": 8,
+            "host": 0
+          },
+          {
+            "attribution": "infrastructure",
+            "rule_title": "BPF Program Not Profiled",
+            "total": 8,
+            "container": 0,
+            "host": 8
+          },
+          {
+            "attribution": "benign",
+            "rule_title": "Launch Package Management Process in Container",
+            "total": 4,
+            "container": 4,
+            "host": 0
+          },
+          {
+            "attribution": "attack_collateral",
+            "rule_title": "Unexpected UDP Traffic",
+            "total": 2,
+            "container": 0,
+            "host": 2
+          },
+          {
+            "attribution": "unattributed",
+            "rule_title": "Unexpected UDP Traffic",
+            "total": 2,
+            "container": 0,
+            "host": 2
+          },
+          {
+            "attribution": "attack_collateral",
+            "rule_title": "SentinelMesh Unauthorized Database Connection",
+            "total": 1,
+            "container": 1,
+            "host": 0
+          }
+        ]
+      },
+      {
+        "run_id": "20261119T141841Z",
+        "env": "E1",
+        "subnet": "172.25.0.0/16",
+        "total_alerts": 180,
+        "attack": 87,
+        "non_scenario_total": 93,
+        "non_scenario_container": 17,
+        "non_scenario_host": 76,
+        "benign": 72,
+        "benign_container": 8,
+        "benign_host": 64,
+        "attack_collateral": 11,
+        "attack_collateral_container": 9,
+        "attack_collateral_host": 2,
+        "unattributed": 2,
+        "unattributed_container": 0,
+        "unattributed_host": 2,
+        "infrastructure": 8,
+        "infrastructure_container": 0,
+        "infrastructure_host": 8,
+        "infrastructure_clauses": {
+          "runtime_process": 8
+        },
+        "setup": 0,
+        "ambiguous": 0,
+        "by_rule": [
+          {
+            "attribution": "benign",
+            "rule_title": "Unexpected UDP Traffic",
+            "total": 68,
+            "container": 4,
+            "host": 64
+          },
+          {
+            "attribution": "attack_collateral",
+            "rule_title": "Launch Sensitive Mount Container",
+            "total": 8,
+            "container": 8,
+            "host": 0
+          },
+          {
+            "attribution": "infrastructure",
+            "rule_title": "BPF Program Not Profiled",
+            "total": 8,
+            "container": 0,
+            "host": 8
+          },
+          {
+            "attribution": "benign",
+            "rule_title": "Launch Package Management Process in Container",
+            "total": 4,
+            "container": 4,
+            "host": 0
+          },
+          {
+            "attribution": "attack_collateral",
+            "rule_title": "Unexpected UDP Traffic",
+            "total": 2,
+            "container": 0,
+            "host": 2
+          },
+          {
+            "attribution": "unattributed",
+            "rule_title": "Unexpected UDP Traffic",
+            "total": 2,
+            "container": 0,
+            "host": 2
+          },
+          {
+            "attribution": "attack_collateral",
+            "rule_title": "SentinelMesh Unauthorized Database Connection",
+            "total": 1,
+            "container": 1,
+            "host": 0
+          }
+        ]
+      },
+      {
+        "run_id": "20261119T143139Z",
+        "env": "E1",
+        "subnet": "172.25.0.0/16",
+        "total_alerts": 158,
+        "attack": 89,
+        "non_scenario_total": 69,
+        "non_scenario_container": 15,
+        "non_scenario_host": 54,
+        "benign": 48,
+        "benign_container": 6,
+        "benign_host": 42,
+        "attack_collateral": 11,
+        "attack_collateral_container": 9,
+        "attack_collateral_host": 2,
+        "unattributed": 2,
+        "unattributed_container": 0,
+        "unattributed_host": 2,
+        "infrastructure": 8,
+        "infrastructure_container": 0,
+        "infrastructure_host": 8,
+        "infrastructure_clauses": {
+          "runtime_process": 8
+        },
+        "setup": 0,
+        "ambiguous": 0,
+        "by_rule": [
+          {
+            "attribution": "benign",
+            "rule_title": "Unexpected UDP Traffic",
+            "total": 45,
+            "container": 3,
+            "host": 42
+          },
+          {
+            "attribution": "attack_collateral",
+            "rule_title": "Launch Sensitive Mount Container",
+            "total": 8,
+            "container": 8,
+            "host": 0
+          },
+          {
+            "attribution": "infrastructure",
+            "rule_title": "BPF Program Not Profiled",
+            "total": 8,
+            "container": 0,
+            "host": 8
+          },
+          {
+            "attribution": "benign",
+            "rule_title": "Launch Package Management Process in Container",
+            "total": 3,
+            "container": 3,
+            "host": 0
+          },
+          {
+            "attribution": "attack_collateral",
+            "rule_title": "Unexpected UDP Traffic",
+            "total": 2,
+            "container": 0,
+            "host": 2
+          },
+          {
+            "attribution": "unattributed",
+            "rule_title": "Unexpected UDP Traffic",
+            "total": 2,
+            "container": 0,
+            "host": 2
+          },
+          {
+            "attribution": "attack_collateral",
+            "rule_title": "SentinelMesh Unauthorized Database Connection",
+            "total": 1,
+            "container": 1,
+            "host": 0
+          }
+        ]
+      },
+      {
+        "run_id": "20261129T172449Z",
+        "env": "E2",
+        "subnet": "172.18.0.0/16",
+        "total_alerts": 148,
+        "attack": 66,
+        "non_scenario_total": 82,
+        "non_scenario_container": 17,
+        "non_scenario_host": 65,
+        "benign": 67,
+        "benign_container": 8,
+        "benign_host": 59,
+        "attack_collateral": 9,
+        "attack_collateral_container": 9,
+        "attack_collateral_host": 0,
+        "unattributed": 2,
+        "unattributed_container": 0,
+        "unattributed_host": 2,
+        "infrastructure": 4,
+        "infrastructure_container": 0,
+        "infrastructure_host": 4,
+        "infrastructure_clauses": {
+          "runtime_process": 4
+        },
+        "setup": 0,
+        "ambiguous": 0,
+        "by_rule": [
+          {
+            "attribution": "benign",
+            "rule_title": "Unexpected UDP Traffic",
+            "total": 63,
+            "container": 4,
+            "host": 59
+          },
+          {
+            "attribution": "attack_collateral",
+            "rule_title": "Launch Sensitive Mount Container",
+            "total": 8,
+            "container": 8,
+            "host": 0
+          },
+          {
+            "attribution": "benign",
+            "rule_title": "Launch Package Management Process in Container",
+            "total": 4,
+            "container": 4,
+            "host": 0
+          },
+          {
+            "attribution": "infrastructure",
+            "rule_title": "BPF Program Not Profiled",
+            "total": 4,
+            "container": 0,
+            "host": 4
+          },
+          {
+            "attribution": "unattributed",
+            "rule_title": "Unexpected UDP Traffic",
+            "total": 2,
+            "container": 0,
+            "host": 2
+          },
+          {
+            "attribution": "attack_collateral",
+            "rule_title": "SentinelMesh Unauthorized Database Connection",
+            "total": 1,
+            "container": 1,
+            "host": 0
+          }
+        ]
+      },
+      {
+        "run_id": "20261129T173530Z",
+        "env": "E2",
+        "subnet": "172.18.0.0/16",
+        "total_alerts": 160,
+        "attack": 68,
+        "non_scenario_total": 92,
+        "non_scenario_container": 17,
+        "non_scenario_host": 75,
+        "benign": 77,
+        "benign_container": 8,
+        "benign_host": 69,
+        "attack_collateral": 9,
+        "attack_collateral_container": 9,
+        "attack_collateral_host": 0,
+        "unattributed": 2,
+        "unattributed_container": 0,
+        "unattributed_host": 2,
+        "infrastructure": 4,
+        "infrastructure_container": 0,
+        "infrastructure_host": 4,
+        "infrastructure_clauses": {
+          "runtime_process": 4
+        },
+        "setup": 0,
+        "ambiguous": 0,
+        "by_rule": [
+          {
+            "attribution": "benign",
+            "rule_title": "Unexpected UDP Traffic",
+            "total": 73,
+            "container": 4,
+            "host": 69
+          },
+          {
+            "attribution": "attack_collateral",
+            "rule_title": "Launch Sensitive Mount Container",
+            "total": 8,
+            "container": 8,
+            "host": 0
+          },
+          {
+            "attribution": "benign",
+            "rule_title": "Launch Package Management Process in Container",
+            "total": 4,
+            "container": 4,
+            "host": 0
+          },
+          {
+            "attribution": "infrastructure",
+            "rule_title": "BPF Program Not Profiled",
+            "total": 4,
+            "container": 0,
+            "host": 4
+          },
+          {
+            "attribution": "unattributed",
+            "rule_title": "Unexpected UDP Traffic",
+            "total": 2,
+            "container": 0,
+            "host": 2
+          },
+          {
+            "attribution": "attack_collateral",
+            "rule_title": "SentinelMesh Unauthorized Database Connection",
+            "total": 1,
+            "container": 1,
+            "host": 0
+          }
+        ]
+      },
+      {
+        "run_id": "20261129T174805Z",
+        "env": "E2",
+        "subnet": "10.40.0.0/16",
+        "total_alerts": 151,
+        "attack": 68,
+        "non_scenario_total": 83,
+        "non_scenario_container": 17,
+        "non_scenario_host": 66,
+        "benign": 68,
+        "benign_container": 8,
+        "benign_host": 60,
+        "attack_collateral": 9,
+        "attack_collateral_container": 9,
+        "attack_collateral_host": 0,
+        "unattributed": 2,
+        "unattributed_container": 0,
+        "unattributed_host": 2,
+        "infrastructure": 4,
+        "infrastructure_container": 0,
+        "infrastructure_host": 4,
+        "infrastructure_clauses": {
+          "runtime_process": 4
+        },
+        "setup": 0,
+        "ambiguous": 0,
+        "by_rule": [
+          {
+            "attribution": "benign",
+            "rule_title": "Unexpected UDP Traffic",
+            "total": 64,
+            "container": 4,
+            "host": 60
+          },
+          {
+            "attribution": "attack_collateral",
+            "rule_title": "Launch Sensitive Mount Container",
+            "total": 8,
+            "container": 8,
+            "host": 0
+          },
+          {
+            "attribution": "benign",
+            "rule_title": "Launch Package Management Process in Container",
+            "total": 4,
+            "container": 4,
+            "host": 0
+          },
+          {
+            "attribution": "infrastructure",
+            "rule_title": "BPF Program Not Profiled",
+            "total": 4,
+            "container": 0,
+            "host": 4
+          },
+          {
+            "attribution": "unattributed",
+            "rule_title": "Unexpected UDP Traffic",
+            "total": 2,
+            "container": 0,
+            "host": 2
+          },
+          {
+            "attribution": "attack_collateral",
+            "rule_title": "SentinelMesh Unauthorized Database Connection",
+            "total": 1,
+            "container": 1,
+            "host": 0
+          }
+        ]
+      },
+      {
+        "run_id": "20261129T175843Z",
+        "env": "E2",
+        "subnet": "10.40.0.0/16",
+        "total_alerts": 175,
+        "attack": 70,
+        "non_scenario_total": 105,
+        "non_scenario_container": 17,
+        "non_scenario_host": 88,
+        "benign": 75,
+        "benign_container": 8,
+        "benign_host": 67,
+        "attack_collateral": 9,
+        "attack_collateral_container": 9,
+        "attack_collateral_host": 0,
+        "unattributed": 17,
+        "unattributed_container": 0,
+        "unattributed_host": 17,
+        "infrastructure": 4,
+        "infrastructure_container": 0,
+        "infrastructure_host": 4,
+        "infrastructure_clauses": {
+          "runtime_process": 4
+        },
+        "setup": 0,
+        "ambiguous": 0,
+        "by_rule": [
+          {
+            "attribution": "benign",
+            "rule_title": "Unexpected UDP Traffic",
+            "total": 71,
+            "container": 4,
+            "host": 67
+          },
+          {
+            "attribution": "unattributed",
+            "rule_title": "Change thread namespace",
+            "total": 10,
+            "container": 0,
+            "host": 10
+          },
+          {
+            "attribution": "attack_collateral",
+            "rule_title": "Launch Sensitive Mount Container",
+            "total": 8,
+            "container": 8,
+            "host": 0
+          },
+          {
+            "attribution": "unattributed",
+            "rule_title": "BPF Program Not Profiled",
+            "total": 5,
+            "container": 0,
+            "host": 5
+          },
+          {
+            "attribution": "benign",
+            "rule_title": "Launch Package Management Process in Container",
+            "total": 4,
+            "container": 4,
+            "host": 0
+          },
+          {
+            "attribution": "infrastructure",
+            "rule_title": "BPF Program Not Profiled",
+            "total": 4,
+            "container": 0,
+            "host": 4
+          },
+          {
+            "attribution": "unattributed",
+            "rule_title": "Unexpected UDP Traffic",
+            "total": 2,
+            "container": 0,
+            "host": 2
+          },
+          {
+            "attribution": "attack_collateral",
+            "rule_title": "SentinelMesh Unauthorized Database Connection",
+            "total": 1,
+            "container": 1,
+            "host": 0
+          }
+        ]
+      },
+      {
+        "run_id": "20261129T180945Z",
+        "env": "E2",
+        "subnet": "172.28.0.0/16",
+        "total_alerts": 161,
+        "attack": 68,
+        "non_scenario_total": 93,
+        "non_scenario_container": 17,
+        "non_scenario_host": 76,
+        "benign": 77,
+        "benign_container": 8,
+        "benign_host": 69,
+        "attack_collateral": 9,
+        "attack_collateral_container": 9,
+        "attack_collateral_host": 0,
+        "unattributed": 3,
+        "unattributed_container": 0,
+        "unattributed_host": 3,
+        "infrastructure": 4,
+        "infrastructure_container": 0,
+        "infrastructure_host": 4,
+        "infrastructure_clauses": {
+          "runtime_process": 4
+        },
+        "setup": 0,
+        "ambiguous": 0,
+        "by_rule": [
+          {
+            "attribution": "benign",
+            "rule_title": "Unexpected UDP Traffic",
+            "total": 73,
+            "container": 4,
+            "host": 69
+          },
+          {
+            "attribution": "attack_collateral",
+            "rule_title": "Launch Sensitive Mount Container",
+            "total": 8,
+            "container": 8,
+            "host": 0
+          },
+          {
+            "attribution": "benign",
+            "rule_title": "Launch Package Management Process in Container",
+            "total": 4,
+            "container": 4,
+            "host": 0
+          },
+          {
+            "attribution": "infrastructure",
+            "rule_title": "BPF Program Not Profiled",
+            "total": 4,
+            "container": 0,
+            "host": 4
+          },
+          {
+            "attribution": "unattributed",
+            "rule_title": "Unexpected UDP Traffic",
+            "total": 2,
+            "container": 0,
+            "host": 2
+          },
+          {
+            "attribution": "attack_collateral",
+            "rule_title": "SentinelMesh Unauthorized Database Connection",
+            "total": 1,
+            "container": 1,
+            "host": 0
+          },
+          {
+            "attribution": "unattributed",
+            "rule_title": "Write below etc",
+            "total": 1,
+            "container": 0,
+            "host": 1
+          }
+        ]
+      },
+      {
+        "run_id": "20261129T182020Z",
+        "env": "E2",
+        "subnet": "172.28.0.0/16",
+        "total_alerts": 154,
+        "attack": 67,
+        "non_scenario_total": 87,
+        "non_scenario_container": 18,
+        "non_scenario_host": 69,
+        "benign": 71,
+        "benign_container": 8,
+        "benign_host": 63,
+        "attack_collateral": 10,
+        "attack_collateral_container": 10,
+        "attack_collateral_host": 0,
+        "unattributed": 2,
+        "unattributed_container": 0,
+        "unattributed_host": 2,
+        "infrastructure": 4,
+        "infrastructure_container": 0,
+        "infrastructure_host": 4,
+        "infrastructure_clauses": {
+          "runtime_process": 4
+        },
+        "setup": 0,
+        "ambiguous": 0,
+        "by_rule": [
+          {
+            "attribution": "benign",
+            "rule_title": "Unexpected UDP Traffic",
+            "total": 67,
+            "container": 4,
+            "host": 63
+          },
+          {
+            "attribution": "attack_collateral",
+            "rule_title": "Launch Sensitive Mount Container",
+            "total": 8,
+            "container": 8,
+            "host": 0
+          },
+          {
+            "attribution": "benign",
+            "rule_title": "Launch Package Management Process in Container",
+            "total": 4,
+            "container": 4,
+            "host": 0
+          },
+          {
+            "attribution": "infrastructure",
+            "rule_title": "BPF Program Not Profiled",
+            "total": 4,
+            "container": 0,
+            "host": 4
+          },
+          {
+            "attribution": "unattributed",
+            "rule_title": "Unexpected UDP Traffic",
+            "total": 2,
+            "container": 0,
+            "host": 2
+          },
+          {
+            "attribution": "attack_collateral",
+            "rule_title": "Launch Excessively Capable Container",
+            "total": 1,
+            "container": 1,
+            "host": 0
+          },
+          {
+            "attribution": "attack_collateral",
+            "rule_title": "SentinelMesh Unauthorized Database Connection",
+            "total": 1,
+            "container": 1,
+            "host": 0
+          }
+        ]
+      },
+      {
+        "run_id": "20261130T185926Z",
+        "env": "E3",
+        "subnet": "172.19.0.0/16",
+        "total_alerts": 3029,
+        "attack": 86,
+        "non_scenario_total": 2943,
+        "non_scenario_container": 555,
+        "non_scenario_host": 2388,
+        "benign": 58,
+        "benign_container": 8,
+        "benign_host": 50,
+        "attack_collateral": 10,
+        "attack_collateral_container": 10,
+        "attack_collateral_host": 0,
+        "unattributed": 0,
+        "unattributed_container": 0,
+        "unattributed_host": 0,
+        "infrastructure": 2875,
+        "infrastructure_container": 537,
+        "infrastructure_host": 2338,
+        "infrastructure_clauses": {
+          "gateway_dns": 123,
+          "runtime_process": 2752
+        },
+        "setup": 0,
+        "ambiguous": 0,
+        "by_rule": [
+          {
+            "attribution": "infrastructure",
+            "rule_title": "Change thread namespace",
+            "total": 2750,
+            "container": 414,
+            "host": 2336
+          },
+          {
+            "attribution": "infrastructure",
+            "rule_title": "SentinelMesh Unexpected Outbound Connection",
+            "total": 123,
+            "container": 123,
+            "host": 0
+          },
+          {
+            "attribution": "benign",
+            "rule_title": "Unexpected UDP Traffic",
+            "total": 54,
+            "container": 4,
+            "host": 50
+          },
+          {
+            "attribution": "attack_collateral",
+            "rule_title": "Launch Sensitive Mount Container",
+            "total": 8,
+            "container": 8,
+            "host": 0
+          },
+          {
+            "attribution": "benign",
+            "rule_title": "Launch Package Management Process in Container",
+            "total": 4,
+            "container": 4,
+            "host": 0
+          },
+          {
+            "attribution": "infrastructure",
+            "rule_title": "BPF Program Not Profiled",
+            "total": 2,
+            "container": 0,
+            "host": 2
+          },
+          {
+            "attribution": "attack_collateral",
+            "rule_title": "Launch Excessively Capable Container",
+            "total": 1,
+            "container": 1,
+            "host": 0
+          },
+          {
+            "attribution": "attack_collateral",
+            "rule_title": "SentinelMesh Unauthorized Database Connection",
+            "total": 1,
+            "container": 1,
+            "host": 0
+          }
+        ]
+      },
+      {
+        "run_id": "20261130T191443Z",
+        "env": "E3",
+        "subnet": "172.19.0.0/16",
+        "total_alerts": 3039,
+        "attack": 89,
+        "non_scenario_total": 2950,
+        "non_scenario_container": 527,
+        "non_scenario_host": 2423,
+        "benign": 57,
+        "benign_container": 8,
+        "benign_host": 49,
+        "attack_collateral": 9,
+        "attack_collateral_container": 9,
+        "attack_collateral_host": 0,
+        "unattributed": 0,
+        "unattributed_container": 0,
+        "unattributed_host": 0,
+        "infrastructure": 2884,
+        "infrastructure_container": 510,
+        "infrastructure_host": 2374,
+        "infrastructure_clauses": {
+          "gateway_dns": 123,
+          "runtime_process": 2761
+        },
+        "setup": 0,
+        "ambiguous": 0,
+        "by_rule": [
+          {
+            "attribution": "infrastructure",
+            "rule_title": "Change thread namespace",
+            "total": 2759,
+            "container": 387,
+            "host": 2372
+          },
+          {
+            "attribution": "infrastructure",
+            "rule_title": "SentinelMesh Unexpected Outbound Connection",
+            "total": 123,
+            "container": 123,
+            "host": 0
+          },
+          {
+            "attribution": "benign",
+            "rule_title": "Unexpected UDP Traffic",
+            "total": 53,
+            "container": 4,
+            "host": 49
+          },
+          {
+            "attribution": "attack_collateral",
+            "rule_title": "Launch Sensitive Mount Container",
+            "total": 8,
+            "container": 8,
+            "host": 0
+          },
+          {
+            "attribution": "benign",
+            "rule_title": "Launch Package Management Process in Container",
+            "total": 4,
+            "container": 4,
+            "host": 0
+          },
+          {
+            "attribution": "infrastructure",
+            "rule_title": "BPF Program Not Profiled",
+            "total": 2,
+            "container": 0,
+            "host": 2
+          },
+          {
+            "attribution": "attack_collateral",
+            "rule_title": "SentinelMesh Unauthorized Database Connection",
+            "total": 1,
+            "container": 1,
+            "host": 0
+          }
+        ]
+      },
+      {
+        "run_id": "20261130T192801Z",
+        "env": "E3",
+        "subnet": "10.50.0.0/16",
+        "total_alerts": 3039,
+        "attack": 88,
+        "non_scenario_total": 2951,
+        "non_scenario_container": 372,
+        "non_scenario_host": 2579,
+        "benign": 60,
+        "benign_container": 8,
+        "benign_host": 52,
+        "attack_collateral": 10,
+        "attack_collateral_container": 10,
+        "attack_collateral_host": 0,
+        "unattributed": 0,
+        "unattributed_container": 0,
+        "unattributed_host": 0,
+        "infrastructure": 2881,
+        "infrastructure_container": 354,
+        "infrastructure_host": 2527,
+        "infrastructure_clauses": {
+          "gateway_dns": 129,
+          "runtime_process": 2752
+        },
+        "setup": 0,
+        "ambiguous": 0,
+        "by_rule": [
+          {
+            "attribution": "infrastructure",
+            "rule_title": "Change thread namespace",
+            "total": 2750,
+            "container": 225,
+            "host": 2525
+          },
+          {
+            "attribution": "infrastructure",
+            "rule_title": "SentinelMesh Unexpected Outbound Connection",
+            "total": 129,
+            "container": 129,
+            "host": 0
+          },
+          {
+            "attribution": "benign",
+            "rule_title": "Unexpected UDP Traffic",
+            "total": 56,
+            "container": 4,
+            "host": 52
+          },
+          {
+            "attribution": "attack_collateral",
+            "rule_title": "Launch Sensitive Mount Container",
+            "total": 8,
+            "container": 8,
+            "host": 0
+          },
+          {
+            "attribution": "benign",
+            "rule_title": "Launch Package Management Process in Container",
+            "total": 4,
+            "container": 4,
+            "host": 0
+          },
+          {
+            "attribution": "infrastructure",
+            "rule_title": "BPF Program Not Profiled",
+            "total": 2,
+            "container": 0,
+            "host": 2
+          },
+          {
+            "attribution": "attack_collateral",
+            "rule_title": "Launch Excessively Capable Container",
+            "total": 1,
+            "container": 1,
+            "host": 0
+          },
+          {
+            "attribution": "attack_collateral",
+            "rule_title": "SentinelMesh Unauthorized Database Connection",
+            "total": 1,
+            "container": 1,
+            "host": 0
+          }
+        ]
+      },
+      {
+        "run_id": "20261130T194049Z",
+        "env": "E3",
+        "subnet": "10.50.0.0/16",
+        "total_alerts": 3009,
+        "attack": 86,
+        "non_scenario_total": 2923,
+        "non_scenario_container": 413,
+        "non_scenario_host": 2510,
+        "benign": 72,
+        "benign_container": 8,
+        "benign_host": 64,
+        "attack_collateral": 10,
+        "attack_collateral_container": 10,
+        "attack_collateral_host": 0,
+        "unattributed": 0,
+        "unattributed_container": 0,
+        "unattributed_host": 0,
+        "infrastructure": 2841,
+        "infrastructure_container": 395,
+        "infrastructure_host": 2446,
+        "infrastructure_clauses": {
+          "gateway_dns": 125,
+          "runtime_process": 2716
+        },
+        "setup": 0,
+        "ambiguous": 0,
+        "by_rule": [
+          {
+            "attribution": "infrastructure",
+            "rule_title": "Change thread namespace",
+            "total": 2714,
+            "container": 270,
+            "host": 2444
+          },
+          {
+            "attribution": "infrastructure",
+            "rule_title": "SentinelMesh Unexpected Outbound Connection",
+            "total": 125,
+            "container": 125,
+            "host": 0
+          },
+          {
+            "attribution": "benign",
+            "rule_title": "Unexpected UDP Traffic",
+            "total": 68,
+            "container": 4,
+            "host": 64
+          },
+          {
+            "attribution": "attack_collateral",
+            "rule_title": "Launch Sensitive Mount Container",
+            "total": 8,
+            "container": 8,
+            "host": 0
+          },
+          {
+            "attribution": "benign",
+            "rule_title": "Launch Package Management Process in Container",
+            "total": 4,
+            "container": 4,
+            "host": 0
+          },
+          {
+            "attribution": "infrastructure",
+            "rule_title": "BPF Program Not Profiled",
+            "total": 2,
+            "container": 0,
+            "host": 2
+          },
+          {
+            "attribution": "attack_collateral",
+            "rule_title": "Launch Excessively Capable Container",
+            "total": 1,
+            "container": 1,
+            "host": 0
+          },
+          {
+            "attribution": "attack_collateral",
+            "rule_title": "SentinelMesh Unauthorized Database Connection",
+            "total": 1,
+            "container": 1,
+            "host": 0
+          }
+        ]
+      },
+      {
+        "run_id": "20261130T195343Z",
+        "env": "E3",
+        "subnet": "172.29.0.0/16",
+        "total_alerts": 3035,
+        "attack": 86,
+        "non_scenario_total": 2949,
+        "non_scenario_container": 378,
+        "non_scenario_host": 2571,
+        "benign": 61,
+        "benign_container": 8,
+        "benign_host": 53,
+        "attack_collateral": 10,
+        "attack_collateral_container": 10,
+        "attack_collateral_host": 0,
+        "unattributed": 0,
+        "unattributed_container": 0,
+        "unattributed_host": 0,
+        "infrastructure": 2878,
+        "infrastructure_container": 360,
+        "infrastructure_host": 2518,
+        "infrastructure_clauses": {
+          "gateway_dns": 126,
+          "runtime_process": 2752
+        },
+        "setup": 0,
+        "ambiguous": 0,
+        "by_rule": [
+          {
+            "attribution": "infrastructure",
+            "rule_title": "Change thread namespace",
+            "total": 2750,
+            "container": 234,
+            "host": 2516
+          },
+          {
+            "attribution": "infrastructure",
+            "rule_title": "SentinelMesh Unexpected Outbound Connection",
+            "total": 126,
+            "container": 126,
+            "host": 0
+          },
+          {
+            "attribution": "benign",
+            "rule_title": "Unexpected UDP Traffic",
+            "total": 57,
+            "container": 4,
+            "host": 53
+          },
+          {
+            "attribution": "attack_collateral",
+            "rule_title": "Launch Sensitive Mount Container",
+            "total": 8,
+            "container": 8,
+            "host": 0
+          },
+          {
+            "attribution": "benign",
+            "rule_title": "Launch Package Management Process in Container",
+            "total": 4,
+            "container": 4,
+            "host": 0
+          },
+          {
+            "attribution": "infrastructure",
+            "rule_title": "BPF Program Not Profiled",
+            "total": 2,
+            "container": 0,
+            "host": 2
+          },
+          {
+            "attribution": "attack_collateral",
+            "rule_title": "Launch Excessively Capable Container",
+            "total": 1,
+            "container": 1,
+            "host": 0
+          },
+          {
+            "attribution": "attack_collateral",
+            "rule_title": "SentinelMesh Unauthorized Database Connection",
+            "total": 1,
+            "container": 1,
+            "host": 0
+          }
+        ]
+      },
+      {
+        "run_id": "20261130T200636Z",
+        "env": "E3",
+        "subnet": "172.29.0.0/16",
+        "total_alerts": 3033,
+        "attack": 86,
+        "non_scenario_total": 2947,
+        "non_scenario_container": 260,
+        "non_scenario_host": 2687,
+        "benign": 69,
+        "benign_container": 8,
+        "benign_host": 61,
+        "attack_collateral": 10,
+        "attack_collateral_container": 10,
+        "attack_collateral_host": 0,
+        "unattributed": 0,
+        "unattributed_container": 0,
+        "unattributed_host": 0,
+        "infrastructure": 2868,
+        "infrastructure_container": 242,
+        "infrastructure_host": 2626,
+        "infrastructure_clauses": {
+          "gateway_dns": 125,
+          "runtime_process": 2743
+        },
+        "setup": 0,
+        "ambiguous": 0,
+        "by_rule": [
+          {
+            "attribution": "infrastructure",
+            "rule_title": "Change thread namespace",
+            "total": 2741,
+            "container": 117,
+            "host": 2624
+          },
+          {
+            "attribution": "infrastructure",
+            "rule_title": "SentinelMesh Unexpected Outbound Connection",
+            "total": 125,
+            "container": 125,
+            "host": 0
+          },
+          {
+            "attribution": "benign",
+            "rule_title": "Unexpected UDP Traffic",
+            "total": 65,
+            "container": 4,
+            "host": 61
+          },
+          {
+            "attribution": "attack_collateral",
+            "rule_title": "Launch Sensitive Mount Container",
+            "total": 8,
+            "container": 8,
+            "host": 0
+          },
+          {
+            "attribution": "benign",
+            "rule_title": "Launch Package Management Process in Container",
+            "total": 4,
+            "container": 4,
+            "host": 0
+          },
+          {
+            "attribution": "infrastructure",
+            "rule_title": "BPF Program Not Profiled",
+            "total": 2,
+            "container": 0,
+            "host": 2
+          },
+          {
+            "attribution": "attack_collateral",
+            "rule_title": "Launch Excessively Capable Container",
+            "total": 1,
+            "container": 1,
+            "host": 0
+          },
+          {
+            "attribution": "attack_collateral",
+            "rule_title": "SentinelMesh Unauthorized Database Connection",
+            "total": 1,
+            "container": 1,
+            "host": 0
+          }
+        ]
+      }
+    ],
+    "by_env_totals": {
+      "E1": {
+        "run_count": 6,
+        "total_alerts": 1040,
+        "attack": 503,
+        "non_scenario_total": 537,
+        "non_scenario_container": 100,
+        "non_scenario_host": 437,
+        "benign": 411,
+        "benign_container": 46,
+        "benign_host": 365,
+        "attack_collateral": 66,
+        "attack_collateral_container": 54,
+        "attack_collateral_host": 12,
+        "unattributed": 12,
+        "unattributed_container": 0,
+        "unattributed_host": 12,
+        "infrastructure": 48,
+        "infrastructure_container": 0,
+        "infrastructure_host": 48,
+        "infrastructure_clauses": {
+          "runtime_process": 48
+        },
+        "setup": 0,
+        "ambiguous": 0
+      },
+      "E2": {
+        "run_count": 6,
+        "total_alerts": 949,
+        "attack": 407,
+        "non_scenario_total": 542,
+        "non_scenario_container": 103,
+        "non_scenario_host": 439,
+        "benign": 435,
+        "benign_container": 48,
+        "benign_host": 387,
+        "attack_collateral": 55,
+        "attack_collateral_container": 55,
+        "attack_collateral_host": 0,
+        "unattributed": 28,
+        "unattributed_container": 0,
+        "unattributed_host": 28,
+        "infrastructure": 24,
+        "infrastructure_container": 0,
+        "infrastructure_host": 24,
+        "infrastructure_clauses": {
+          "runtime_process": 24
+        },
+        "setup": 0,
+        "ambiguous": 0
+      },
+      "E3": {
+        "run_count": 6,
+        "total_alerts": 18184,
+        "attack": 521,
+        "non_scenario_total": 17663,
+        "non_scenario_container": 2505,
+        "non_scenario_host": 15158,
+        "benign": 377,
+        "benign_container": 48,
+        "benign_host": 329,
+        "attack_collateral": 59,
+        "attack_collateral_container": 59,
+        "attack_collateral_host": 0,
+        "unattributed": 0,
+        "unattributed_container": 0,
+        "unattributed_host": 0,
+        "infrastructure": 17227,
+        "infrastructure_container": 2398,
+        "infrastructure_host": 14829,
+        "infrastructure_clauses": {
+          "gateway_dns": 751,
+          "runtime_process": 16476
+        },
+        "setup": 0,
+        "ambiguous": 0
+      }
+    }
+  },
+  "sensitivity_without_20261119T143139Z": {
+    "benign_only_unchanged": true,
+    "attack_non_scenario": {
+      "attack_run_count": 17,
+      "per_run": [
+        {
+          "run_id": "20261119T132542Z",
+          "env": "E1",
+          "subnet": "172.30.0.0/16",
+          "total_alerts": 157,
+          "attack": 67,
+          "non_scenario_total": 90,
+          "non_scenario_container": 17,
+          "non_scenario_host": 73,
+          "benign": 69,
+          "benign_container": 8,
+          "benign_host": 61,
+          "attack_collateral": 11,
+          "attack_collateral_container": 9,
+          "attack_collateral_host": 2,
+          "unattributed": 2,
+          "unattributed_container": 0,
+          "unattributed_host": 2,
+          "infrastructure": 8,
+          "infrastructure_container": 0,
+          "infrastructure_host": 8,
+          "infrastructure_clauses": {
+            "runtime_process": 8
+          },
+          "setup": 0,
+          "ambiguous": 0,
+          "by_rule": [
+            {
+              "attribution": "benign",
+              "rule_title": "Unexpected UDP Traffic",
+              "total": 65,
+              "container": 4,
+              "host": 61
+            },
+            {
+              "attribution": "attack_collateral",
+              "rule_title": "Launch Sensitive Mount Container",
+              "total": 8,
+              "container": 8,
+              "host": 0
+            },
+            {
+              "attribution": "infrastructure",
+              "rule_title": "BPF Program Not Profiled",
+              "total": 8,
+              "container": 0,
+              "host": 8
+            },
+            {
+              "attribution": "benign",
+              "rule_title": "Launch Package Management Process in Container",
+              "total": 4,
+              "container": 4,
+              "host": 0
+            },
+            {
+              "attribution": "attack_collateral",
+              "rule_title": "Unexpected UDP Traffic",
+              "total": 2,
+              "container": 0,
+              "host": 2
+            },
+            {
+              "attribution": "unattributed",
+              "rule_title": "Unexpected UDP Traffic",
+              "total": 2,
+              "container": 0,
+              "host": 2
+            },
+            {
+              "attribution": "attack_collateral",
+              "rule_title": "SentinelMesh Unauthorized Database Connection",
+              "total": 1,
+              "container": 1,
+              "host": 0
+            }
+          ]
+        },
+        {
+          "run_id": "20261119T133905Z",
+          "env": "E1",
+          "subnet": "172.30.0.0/16",
+          "total_alerts": 183,
+          "attack": 86,
+          "non_scenario_total": 97,
+          "non_scenario_container": 17,
+          "non_scenario_host": 80,
+          "benign": 76,
+          "benign_container": 8,
+          "benign_host": 68,
+          "attack_collateral": 11,
+          "attack_collateral_container": 9,
+          "attack_collateral_host": 2,
+          "unattributed": 2,
+          "unattributed_container": 0,
+          "unattributed_host": 2,
+          "infrastructure": 8,
+          "infrastructure_container": 0,
+          "infrastructure_host": 8,
+          "infrastructure_clauses": {
+            "runtime_process": 8
+          },
+          "setup": 0,
+          "ambiguous": 0,
+          "by_rule": [
+            {
+              "attribution": "benign",
+              "rule_title": "Unexpected UDP Traffic",
+              "total": 72,
+              "container": 4,
+              "host": 68
+            },
+            {
+              "attribution": "attack_collateral",
+              "rule_title": "Launch Sensitive Mount Container",
+              "total": 8,
+              "container": 8,
+              "host": 0
+            },
+            {
+              "attribution": "infrastructure",
+              "rule_title": "BPF Program Not Profiled",
+              "total": 8,
+              "container": 0,
+              "host": 8
+            },
+            {
+              "attribution": "benign",
+              "rule_title": "Launch Package Management Process in Container",
+              "total": 4,
+              "container": 4,
+              "host": 0
+            },
+            {
+              "attribution": "attack_collateral",
+              "rule_title": "Unexpected UDP Traffic",
+              "total": 2,
+              "container": 0,
+              "host": 2
+            },
+            {
+              "attribution": "unattributed",
+              "rule_title": "Unexpected UDP Traffic",
+              "total": 2,
+              "container": 0,
+              "host": 2
+            },
+            {
+              "attribution": "attack_collateral",
+              "rule_title": "SentinelMesh Unauthorized Database Connection",
+              "total": 1,
+              "container": 1,
+              "host": 0
+            }
+          ]
+        },
+        {
+          "run_id": "20261119T135142Z",
+          "env": "E1",
+          "subnet": "10.20.0.0/16",
+          "total_alerts": 172,
+          "attack": 87,
+          "non_scenario_total": 85,
+          "non_scenario_container": 17,
+          "non_scenario_host": 68,
+          "benign": 64,
+          "benign_container": 8,
+          "benign_host": 56,
+          "attack_collateral": 11,
+          "attack_collateral_container": 9,
+          "attack_collateral_host": 2,
+          "unattributed": 2,
+          "unattributed_container": 0,
+          "unattributed_host": 2,
+          "infrastructure": 8,
+          "infrastructure_container": 0,
+          "infrastructure_host": 8,
+          "infrastructure_clauses": {
+            "runtime_process": 8
+          },
+          "setup": 0,
+          "ambiguous": 0,
+          "by_rule": [
+            {
+              "attribution": "benign",
+              "rule_title": "Unexpected UDP Traffic",
+              "total": 60,
+              "container": 4,
+              "host": 56
+            },
+            {
+              "attribution": "attack_collateral",
+              "rule_title": "Launch Sensitive Mount Container",
+              "total": 8,
+              "container": 8,
+              "host": 0
+            },
+            {
+              "attribution": "infrastructure",
+              "rule_title": "BPF Program Not Profiled",
+              "total": 8,
+              "container": 0,
+              "host": 8
+            },
+            {
+              "attribution": "benign",
+              "rule_title": "Launch Package Management Process in Container",
+              "total": 4,
+              "container": 4,
+              "host": 0
+            },
+            {
+              "attribution": "attack_collateral",
+              "rule_title": "Unexpected UDP Traffic",
+              "total": 2,
+              "container": 0,
+              "host": 2
+            },
+            {
+              "attribution": "unattributed",
+              "rule_title": "Unexpected UDP Traffic",
+              "total": 2,
+              "container": 0,
+              "host": 2
+            },
+            {
+              "attribution": "attack_collateral",
+              "rule_title": "SentinelMesh Unauthorized Database Connection",
+              "total": 1,
+              "container": 1,
+              "host": 0
+            }
+          ]
+        },
+        {
+          "run_id": "20261119T140512Z",
+          "env": "E1",
+          "subnet": "10.20.0.0/16",
+          "total_alerts": 190,
+          "attack": 87,
+          "non_scenario_total": 103,
+          "non_scenario_container": 17,
+          "non_scenario_host": 86,
+          "benign": 82,
+          "benign_container": 8,
+          "benign_host": 74,
+          "attack_collateral": 11,
+          "attack_collateral_container": 9,
+          "attack_collateral_host": 2,
+          "unattributed": 2,
+          "unattributed_container": 0,
+          "unattributed_host": 2,
+          "infrastructure": 8,
+          "infrastructure_container": 0,
+          "infrastructure_host": 8,
+          "infrastructure_clauses": {
+            "runtime_process": 8
+          },
+          "setup": 0,
+          "ambiguous": 0,
+          "by_rule": [
+            {
+              "attribution": "benign",
+              "rule_title": "Unexpected UDP Traffic",
+              "total": 78,
+              "container": 4,
+              "host": 74
+            },
+            {
+              "attribution": "attack_collateral",
+              "rule_title": "Launch Sensitive Mount Container",
+              "total": 8,
+              "container": 8,
+              "host": 0
+            },
+            {
+              "attribution": "infrastructure",
+              "rule_title": "BPF Program Not Profiled",
+              "total": 8,
+              "container": 0,
+              "host": 8
+            },
+            {
+              "attribution": "benign",
+              "rule_title": "Launch Package Management Process in Container",
+              "total": 4,
+              "container": 4,
+              "host": 0
+            },
+            {
+              "attribution": "attack_collateral",
+              "rule_title": "Unexpected UDP Traffic",
+              "total": 2,
+              "container": 0,
+              "host": 2
+            },
+            {
+              "attribution": "unattributed",
+              "rule_title": "Unexpected UDP Traffic",
+              "total": 2,
+              "container": 0,
+              "host": 2
+            },
+            {
+              "attribution": "attack_collateral",
+              "rule_title": "SentinelMesh Unauthorized Database Connection",
+              "total": 1,
+              "container": 1,
+              "host": 0
+            }
+          ]
+        },
+        {
+          "run_id": "20261119T141841Z",
+          "env": "E1",
+          "subnet": "172.25.0.0/16",
+          "total_alerts": 180,
+          "attack": 87,
+          "non_scenario_total": 93,
+          "non_scenario_container": 17,
+          "non_scenario_host": 76,
+          "benign": 72,
+          "benign_container": 8,
+          "benign_host": 64,
+          "attack_collateral": 11,
+          "attack_collateral_container": 9,
+          "attack_collateral_host": 2,
+          "unattributed": 2,
+          "unattributed_container": 0,
+          "unattributed_host": 2,
+          "infrastructure": 8,
+          "infrastructure_container": 0,
+          "infrastructure_host": 8,
+          "infrastructure_clauses": {
+            "runtime_process": 8
+          },
+          "setup": 0,
+          "ambiguous": 0,
+          "by_rule": [
+            {
+              "attribution": "benign",
+              "rule_title": "Unexpected UDP Traffic",
+              "total": 68,
+              "container": 4,
+              "host": 64
+            },
+            {
+              "attribution": "attack_collateral",
+              "rule_title": "Launch Sensitive Mount Container",
+              "total": 8,
+              "container": 8,
+              "host": 0
+            },
+            {
+              "attribution": "infrastructure",
+              "rule_title": "BPF Program Not Profiled",
+              "total": 8,
+              "container": 0,
+              "host": 8
+            },
+            {
+              "attribution": "benign",
+              "rule_title": "Launch Package Management Process in Container",
+              "total": 4,
+              "container": 4,
+              "host": 0
+            },
+            {
+              "attribution": "attack_collateral",
+              "rule_title": "Unexpected UDP Traffic",
+              "total": 2,
+              "container": 0,
+              "host": 2
+            },
+            {
+              "attribution": "unattributed",
+              "rule_title": "Unexpected UDP Traffic",
+              "total": 2,
+              "container": 0,
+              "host": 2
+            },
+            {
+              "attribution": "attack_collateral",
+              "rule_title": "SentinelMesh Unauthorized Database Connection",
+              "total": 1,
+              "container": 1,
+              "host": 0
+            }
+          ]
+        },
+        {
+          "run_id": "20261129T172449Z",
+          "env": "E2",
+          "subnet": "172.18.0.0/16",
+          "total_alerts": 148,
+          "attack": 66,
+          "non_scenario_total": 82,
+          "non_scenario_container": 17,
+          "non_scenario_host": 65,
+          "benign": 67,
+          "benign_container": 8,
+          "benign_host": 59,
+          "attack_collateral": 9,
+          "attack_collateral_container": 9,
+          "attack_collateral_host": 0,
+          "unattributed": 2,
+          "unattributed_container": 0,
+          "unattributed_host": 2,
+          "infrastructure": 4,
+          "infrastructure_container": 0,
+          "infrastructure_host": 4,
+          "infrastructure_clauses": {
+            "runtime_process": 4
+          },
+          "setup": 0,
+          "ambiguous": 0,
+          "by_rule": [
+            {
+              "attribution": "benign",
+              "rule_title": "Unexpected UDP Traffic",
+              "total": 63,
+              "container": 4,
+              "host": 59
+            },
+            {
+              "attribution": "attack_collateral",
+              "rule_title": "Launch Sensitive Mount Container",
+              "total": 8,
+              "container": 8,
+              "host": 0
+            },
+            {
+              "attribution": "benign",
+              "rule_title": "Launch Package Management Process in Container",
+              "total": 4,
+              "container": 4,
+              "host": 0
+            },
+            {
+              "attribution": "infrastructure",
+              "rule_title": "BPF Program Not Profiled",
+              "total": 4,
+              "container": 0,
+              "host": 4
+            },
+            {
+              "attribution": "unattributed",
+              "rule_title": "Unexpected UDP Traffic",
+              "total": 2,
+              "container": 0,
+              "host": 2
+            },
+            {
+              "attribution": "attack_collateral",
+              "rule_title": "SentinelMesh Unauthorized Database Connection",
+              "total": 1,
+              "container": 1,
+              "host": 0
+            }
+          ]
+        },
+        {
+          "run_id": "20261129T173530Z",
+          "env": "E2",
+          "subnet": "172.18.0.0/16",
+          "total_alerts": 160,
+          "attack": 68,
+          "non_scenario_total": 92,
+          "non_scenario_container": 17,
+          "non_scenario_host": 75,
+          "benign": 77,
+          "benign_container": 8,
+          "benign_host": 69,
+          "attack_collateral": 9,
+          "attack_collateral_container": 9,
+          "attack_collateral_host": 0,
+          "unattributed": 2,
+          "unattributed_container": 0,
+          "unattributed_host": 2,
+          "infrastructure": 4,
+          "infrastructure_container": 0,
+          "infrastructure_host": 4,
+          "infrastructure_clauses": {
+            "runtime_process": 4
+          },
+          "setup": 0,
+          "ambiguous": 0,
+          "by_rule": [
+            {
+              "attribution": "benign",
+              "rule_title": "Unexpected UDP Traffic",
+              "total": 73,
+              "container": 4,
+              "host": 69
+            },
+            {
+              "attribution": "attack_collateral",
+              "rule_title": "Launch Sensitive Mount Container",
+              "total": 8,
+              "container": 8,
+              "host": 0
+            },
+            {
+              "attribution": "benign",
+              "rule_title": "Launch Package Management Process in Container",
+              "total": 4,
+              "container": 4,
+              "host": 0
+            },
+            {
+              "attribution": "infrastructure",
+              "rule_title": "BPF Program Not Profiled",
+              "total": 4,
+              "container": 0,
+              "host": 4
+            },
+            {
+              "attribution": "unattributed",
+              "rule_title": "Unexpected UDP Traffic",
+              "total": 2,
+              "container": 0,
+              "host": 2
+            },
+            {
+              "attribution": "attack_collateral",
+              "rule_title": "SentinelMesh Unauthorized Database Connection",
+              "total": 1,
+              "container": 1,
+              "host": 0
+            }
+          ]
+        },
+        {
+          "run_id": "20261129T174805Z",
+          "env": "E2",
+          "subnet": "10.40.0.0/16",
+          "total_alerts": 151,
+          "attack": 68,
+          "non_scenario_total": 83,
+          "non_scenario_container": 17,
+          "non_scenario_host": 66,
+          "benign": 68,
+          "benign_container": 8,
+          "benign_host": 60,
+          "attack_collateral": 9,
+          "attack_collateral_container": 9,
+          "attack_collateral_host": 0,
+          "unattributed": 2,
+          "unattributed_container": 0,
+          "unattributed_host": 2,
+          "infrastructure": 4,
+          "infrastructure_container": 0,
+          "infrastructure_host": 4,
+          "infrastructure_clauses": {
+            "runtime_process": 4
+          },
+          "setup": 0,
+          "ambiguous": 0,
+          "by_rule": [
+            {
+              "attribution": "benign",
+              "rule_title": "Unexpected UDP Traffic",
+              "total": 64,
+              "container": 4,
+              "host": 60
+            },
+            {
+              "attribution": "attack_collateral",
+              "rule_title": "Launch Sensitive Mount Container",
+              "total": 8,
+              "container": 8,
+              "host": 0
+            },
+            {
+              "attribution": "benign",
+              "rule_title": "Launch Package Management Process in Container",
+              "total": 4,
+              "container": 4,
+              "host": 0
+            },
+            {
+              "attribution": "infrastructure",
+              "rule_title": "BPF Program Not Profiled",
+              "total": 4,
+              "container": 0,
+              "host": 4
+            },
+            {
+              "attribution": "unattributed",
+              "rule_title": "Unexpected UDP Traffic",
+              "total": 2,
+              "container": 0,
+              "host": 2
+            },
+            {
+              "attribution": "attack_collateral",
+              "rule_title": "SentinelMesh Unauthorized Database Connection",
+              "total": 1,
+              "container": 1,
+              "host": 0
+            }
+          ]
+        },
+        {
+          "run_id": "20261129T175843Z",
+          "env": "E2",
+          "subnet": "10.40.0.0/16",
+          "total_alerts": 175,
+          "attack": 70,
+          "non_scenario_total": 105,
+          "non_scenario_container": 17,
+          "non_scenario_host": 88,
+          "benign": 75,
+          "benign_container": 8,
+          "benign_host": 67,
+          "attack_collateral": 9,
+          "attack_collateral_container": 9,
+          "attack_collateral_host": 0,
+          "unattributed": 17,
+          "unattributed_container": 0,
+          "unattributed_host": 17,
+          "infrastructure": 4,
+          "infrastructure_container": 0,
+          "infrastructure_host": 4,
+          "infrastructure_clauses": {
+            "runtime_process": 4
+          },
+          "setup": 0,
+          "ambiguous": 0,
+          "by_rule": [
+            {
+              "attribution": "benign",
+              "rule_title": "Unexpected UDP Traffic",
+              "total": 71,
+              "container": 4,
+              "host": 67
+            },
+            {
+              "attribution": "unattributed",
+              "rule_title": "Change thread namespace",
+              "total": 10,
+              "container": 0,
+              "host": 10
+            },
+            {
+              "attribution": "attack_collateral",
+              "rule_title": "Launch Sensitive Mount Container",
+              "total": 8,
+              "container": 8,
+              "host": 0
+            },
+            {
+              "attribution": "unattributed",
+              "rule_title": "BPF Program Not Profiled",
+              "total": 5,
+              "container": 0,
+              "host": 5
+            },
+            {
+              "attribution": "benign",
+              "rule_title": "Launch Package Management Process in Container",
+              "total": 4,
+              "container": 4,
+              "host": 0
+            },
+            {
+              "attribution": "infrastructure",
+              "rule_title": "BPF Program Not Profiled",
+              "total": 4,
+              "container": 0,
+              "host": 4
+            },
+            {
+              "attribution": "unattributed",
+              "rule_title": "Unexpected UDP Traffic",
+              "total": 2,
+              "container": 0,
+              "host": 2
+            },
+            {
+              "attribution": "attack_collateral",
+              "rule_title": "SentinelMesh Unauthorized Database Connection",
+              "total": 1,
+              "container": 1,
+              "host": 0
+            }
+          ]
+        },
+        {
+          "run_id": "20261129T180945Z",
+          "env": "E2",
+          "subnet": "172.28.0.0/16",
+          "total_alerts": 161,
+          "attack": 68,
+          "non_scenario_total": 93,
+          "non_scenario_container": 17,
+          "non_scenario_host": 76,
+          "benign": 77,
+          "benign_container": 8,
+          "benign_host": 69,
+          "attack_collateral": 9,
+          "attack_collateral_container": 9,
+          "attack_collateral_host": 0,
+          "unattributed": 3,
+          "unattributed_container": 0,
+          "unattributed_host": 3,
+          "infrastructure": 4,
+          "infrastructure_container": 0,
+          "infrastructure_host": 4,
+          "infrastructure_clauses": {
+            "runtime_process": 4
+          },
+          "setup": 0,
+          "ambiguous": 0,
+          "by_rule": [
+            {
+              "attribution": "benign",
+              "rule_title": "Unexpected UDP Traffic",
+              "total": 73,
+              "container": 4,
+              "host": 69
+            },
+            {
+              "attribution": "attack_collateral",
+              "rule_title": "Launch Sensitive Mount Container",
+              "total": 8,
+              "container": 8,
+              "host": 0
+            },
+            {
+              "attribution": "benign",
+              "rule_title": "Launch Package Management Process in Container",
+              "total": 4,
+              "container": 4,
+              "host": 0
+            },
+            {
+              "attribution": "infrastructure",
+              "rule_title": "BPF Program Not Profiled",
+              "total": 4,
+              "container": 0,
+              "host": 4
+            },
+            {
+              "attribution": "unattributed",
+              "rule_title": "Unexpected UDP Traffic",
+              "total": 2,
+              "container": 0,
+              "host": 2
+            },
+            {
+              "attribution": "attack_collateral",
+              "rule_title": "SentinelMesh Unauthorized Database Connection",
+              "total": 1,
+              "container": 1,
+              "host": 0
+            },
+            {
+              "attribution": "unattributed",
+              "rule_title": "Write below etc",
+              "total": 1,
+              "container": 0,
+              "host": 1
+            }
+          ]
+        },
+        {
+          "run_id": "20261129T182020Z",
+          "env": "E2",
+          "subnet": "172.28.0.0/16",
+          "total_alerts": 154,
+          "attack": 67,
+          "non_scenario_total": 87,
+          "non_scenario_container": 18,
+          "non_scenario_host": 69,
+          "benign": 71,
+          "benign_container": 8,
+          "benign_host": 63,
+          "attack_collateral": 10,
+          "attack_collateral_container": 10,
+          "attack_collateral_host": 0,
+          "unattributed": 2,
+          "unattributed_container": 0,
+          "unattributed_host": 2,
+          "infrastructure": 4,
+          "infrastructure_container": 0,
+          "infrastructure_host": 4,
+          "infrastructure_clauses": {
+            "runtime_process": 4
+          },
+          "setup": 0,
+          "ambiguous": 0,
+          "by_rule": [
+            {
+              "attribution": "benign",
+              "rule_title": "Unexpected UDP Traffic",
+              "total": 67,
+              "container": 4,
+              "host": 63
+            },
+            {
+              "attribution": "attack_collateral",
+              "rule_title": "Launch Sensitive Mount Container",
+              "total": 8,
+              "container": 8,
+              "host": 0
+            },
+            {
+              "attribution": "benign",
+              "rule_title": "Launch Package Management Process in Container",
+              "total": 4,
+              "container": 4,
+              "host": 0
+            },
+            {
+              "attribution": "infrastructure",
+              "rule_title": "BPF Program Not Profiled",
+              "total": 4,
+              "container": 0,
+              "host": 4
+            },
+            {
+              "attribution": "unattributed",
+              "rule_title": "Unexpected UDP Traffic",
+              "total": 2,
+              "container": 0,
+              "host": 2
+            },
+            {
+              "attribution": "attack_collateral",
+              "rule_title": "Launch Excessively Capable Container",
+              "total": 1,
+              "container": 1,
+              "host": 0
+            },
+            {
+              "attribution": "attack_collateral",
+              "rule_title": "SentinelMesh Unauthorized Database Connection",
+              "total": 1,
+              "container": 1,
+              "host": 0
+            }
+          ]
+        },
+        {
+          "run_id": "20261130T185926Z",
+          "env": "E3",
+          "subnet": "172.19.0.0/16",
+          "total_alerts": 3029,
+          "attack": 86,
+          "non_scenario_total": 2943,
+          "non_scenario_container": 555,
+          "non_scenario_host": 2388,
+          "benign": 58,
+          "benign_container": 8,
+          "benign_host": 50,
+          "attack_collateral": 10,
+          "attack_collateral_container": 10,
+          "attack_collateral_host": 0,
+          "unattributed": 0,
+          "unattributed_container": 0,
+          "unattributed_host": 0,
+          "infrastructure": 2875,
+          "infrastructure_container": 537,
+          "infrastructure_host": 2338,
+          "infrastructure_clauses": {
+            "gateway_dns": 123,
+            "runtime_process": 2752
+          },
+          "setup": 0,
+          "ambiguous": 0,
+          "by_rule": [
+            {
+              "attribution": "infrastructure",
+              "rule_title": "Change thread namespace",
+              "total": 2750,
+              "container": 414,
+              "host": 2336
+            },
+            {
+              "attribution": "infrastructure",
+              "rule_title": "SentinelMesh Unexpected Outbound Connection",
+              "total": 123,
+              "container": 123,
+              "host": 0
+            },
+            {
+              "attribution": "benign",
+              "rule_title": "Unexpected UDP Traffic",
+              "total": 54,
+              "container": 4,
+              "host": 50
+            },
+            {
+              "attribution": "attack_collateral",
+              "rule_title": "Launch Sensitive Mount Container",
+              "total": 8,
+              "container": 8,
+              "host": 0
+            },
+            {
+              "attribution": "benign",
+              "rule_title": "Launch Package Management Process in Container",
+              "total": 4,
+              "container": 4,
+              "host": 0
+            },
+            {
+              "attribution": "infrastructure",
+              "rule_title": "BPF Program Not Profiled",
+              "total": 2,
+              "container": 0,
+              "host": 2
+            },
+            {
+              "attribution": "attack_collateral",
+              "rule_title": "Launch Excessively Capable Container",
+              "total": 1,
+              "container": 1,
+              "host": 0
+            },
+            {
+              "attribution": "attack_collateral",
+              "rule_title": "SentinelMesh Unauthorized Database Connection",
+              "total": 1,
+              "container": 1,
+              "host": 0
+            }
+          ]
+        },
+        {
+          "run_id": "20261130T191443Z",
+          "env": "E3",
+          "subnet": "172.19.0.0/16",
+          "total_alerts": 3039,
+          "attack": 89,
+          "non_scenario_total": 2950,
+          "non_scenario_container": 527,
+          "non_scenario_host": 2423,
+          "benign": 57,
+          "benign_container": 8,
+          "benign_host": 49,
+          "attack_collateral": 9,
+          "attack_collateral_container": 9,
+          "attack_collateral_host": 0,
+          "unattributed": 0,
+          "unattributed_container": 0,
+          "unattributed_host": 0,
+          "infrastructure": 2884,
+          "infrastructure_container": 510,
+          "infrastructure_host": 2374,
+          "infrastructure_clauses": {
+            "gateway_dns": 123,
+            "runtime_process": 2761
+          },
+          "setup": 0,
+          "ambiguous": 0,
+          "by_rule": [
+            {
+              "attribution": "infrastructure",
+              "rule_title": "Change thread namespace",
+              "total": 2759,
+              "container": 387,
+              "host": 2372
+            },
+            {
+              "attribution": "infrastructure",
+              "rule_title": "SentinelMesh Unexpected Outbound Connection",
+              "total": 123,
+              "container": 123,
+              "host": 0
+            },
+            {
+              "attribution": "benign",
+              "rule_title": "Unexpected UDP Traffic",
+              "total": 53,
+              "container": 4,
+              "host": 49
+            },
+            {
+              "attribution": "attack_collateral",
+              "rule_title": "Launch Sensitive Mount Container",
+              "total": 8,
+              "container": 8,
+              "host": 0
+            },
+            {
+              "attribution": "benign",
+              "rule_title": "Launch Package Management Process in Container",
+              "total": 4,
+              "container": 4,
+              "host": 0
+            },
+            {
+              "attribution": "infrastructure",
+              "rule_title": "BPF Program Not Profiled",
+              "total": 2,
+              "container": 0,
+              "host": 2
+            },
+            {
+              "attribution": "attack_collateral",
+              "rule_title": "SentinelMesh Unauthorized Database Connection",
+              "total": 1,
+              "container": 1,
+              "host": 0
+            }
+          ]
+        },
+        {
+          "run_id": "20261130T192801Z",
+          "env": "E3",
+          "subnet": "10.50.0.0/16",
+          "total_alerts": 3039,
+          "attack": 88,
+          "non_scenario_total": 2951,
+          "non_scenario_container": 372,
+          "non_scenario_host": 2579,
+          "benign": 60,
+          "benign_container": 8,
+          "benign_host": 52,
+          "attack_collateral": 10,
+          "attack_collateral_container": 10,
+          "attack_collateral_host": 0,
+          "unattributed": 0,
+          "unattributed_container": 0,
+          "unattributed_host": 0,
+          "infrastructure": 2881,
+          "infrastructure_container": 354,
+          "infrastructure_host": 2527,
+          "infrastructure_clauses": {
+            "gateway_dns": 129,
+            "runtime_process": 2752
+          },
+          "setup": 0,
+          "ambiguous": 0,
+          "by_rule": [
+            {
+              "attribution": "infrastructure",
+              "rule_title": "Change thread namespace",
+              "total": 2750,
+              "container": 225,
+              "host": 2525
+            },
+            {
+              "attribution": "infrastructure",
+              "rule_title": "SentinelMesh Unexpected Outbound Connection",
+              "total": 129,
+              "container": 129,
+              "host": 0
+            },
+            {
+              "attribution": "benign",
+              "rule_title": "Unexpected UDP Traffic",
+              "total": 56,
+              "container": 4,
+              "host": 52
+            },
+            {
+              "attribution": "attack_collateral",
+              "rule_title": "Launch Sensitive Mount Container",
+              "total": 8,
+              "container": 8,
+              "host": 0
+            },
+            {
+              "attribution": "benign",
+              "rule_title": "Launch Package Management Process in Container",
+              "total": 4,
+              "container": 4,
+              "host": 0
+            },
+            {
+              "attribution": "infrastructure",
+              "rule_title": "BPF Program Not Profiled",
+              "total": 2,
+              "container": 0,
+              "host": 2
+            },
+            {
+              "attribution": "attack_collateral",
+              "rule_title": "Launch Excessively Capable Container",
+              "total": 1,
+              "container": 1,
+              "host": 0
+            },
+            {
+              "attribution": "attack_collateral",
+              "rule_title": "SentinelMesh Unauthorized Database Connection",
+              "total": 1,
+              "container": 1,
+              "host": 0
+            }
+          ]
+        },
+        {
+          "run_id": "20261130T194049Z",
+          "env": "E3",
+          "subnet": "10.50.0.0/16",
+          "total_alerts": 3009,
+          "attack": 86,
+          "non_scenario_total": 2923,
+          "non_scenario_container": 413,
+          "non_scenario_host": 2510,
+          "benign": 72,
+          "benign_container": 8,
+          "benign_host": 64,
+          "attack_collateral": 10,
+          "attack_collateral_container": 10,
+          "attack_collateral_host": 0,
+          "unattributed": 0,
+          "unattributed_container": 0,
+          "unattributed_host": 0,
+          "infrastructure": 2841,
+          "infrastructure_container": 395,
+          "infrastructure_host": 2446,
+          "infrastructure_clauses": {
+            "gateway_dns": 125,
+            "runtime_process": 2716
+          },
+          "setup": 0,
+          "ambiguous": 0,
+          "by_rule": [
+            {
+              "attribution": "infrastructure",
+              "rule_title": "Change thread namespace",
+              "total": 2714,
+              "container": 270,
+              "host": 2444
+            },
+            {
+              "attribution": "infrastructure",
+              "rule_title": "SentinelMesh Unexpected Outbound Connection",
+              "total": 125,
+              "container": 125,
+              "host": 0
+            },
+            {
+              "attribution": "benign",
+              "rule_title": "Unexpected UDP Traffic",
+              "total": 68,
+              "container": 4,
+              "host": 64
+            },
+            {
+              "attribution": "attack_collateral",
+              "rule_title": "Launch Sensitive Mount Container",
+              "total": 8,
+              "container": 8,
+              "host": 0
+            },
+            {
+              "attribution": "benign",
+              "rule_title": "Launch Package Management Process in Container",
+              "total": 4,
+              "container": 4,
+              "host": 0
+            },
+            {
+              "attribution": "infrastructure",
+              "rule_title": "BPF Program Not Profiled",
+              "total": 2,
+              "container": 0,
+              "host": 2
+            },
+            {
+              "attribution": "attack_collateral",
+              "rule_title": "Launch Excessively Capable Container",
+              "total": 1,
+              "container": 1,
+              "host": 0
+            },
+            {
+              "attribution": "attack_collateral",
+              "rule_title": "SentinelMesh Unauthorized Database Connection",
+              "total": 1,
+              "container": 1,
+              "host": 0
+            }
+          ]
+        },
+        {
+          "run_id": "20261130T195343Z",
+          "env": "E3",
+          "subnet": "172.29.0.0/16",
+          "total_alerts": 3035,
+          "attack": 86,
+          "non_scenario_total": 2949,
+          "non_scenario_container": 378,
+          "non_scenario_host": 2571,
+          "benign": 61,
+          "benign_container": 8,
+          "benign_host": 53,
+          "attack_collateral": 10,
+          "attack_collateral_container": 10,
+          "attack_collateral_host": 0,
+          "unattributed": 0,
+          "unattributed_container": 0,
+          "unattributed_host": 0,
+          "infrastructure": 2878,
+          "infrastructure_container": 360,
+          "infrastructure_host": 2518,
+          "infrastructure_clauses": {
+            "gateway_dns": 126,
+            "runtime_process": 2752
+          },
+          "setup": 0,
+          "ambiguous": 0,
+          "by_rule": [
+            {
+              "attribution": "infrastructure",
+              "rule_title": "Change thread namespace",
+              "total": 2750,
+              "container": 234,
+              "host": 2516
+            },
+            {
+              "attribution": "infrastructure",
+              "rule_title": "SentinelMesh Unexpected Outbound Connection",
+              "total": 126,
+              "container": 126,
+              "host": 0
+            },
+            {
+              "attribution": "benign",
+              "rule_title": "Unexpected UDP Traffic",
+              "total": 57,
+              "container": 4,
+              "host": 53
+            },
+            {
+              "attribution": "attack_collateral",
+              "rule_title": "Launch Sensitive Mount Container",
+              "total": 8,
+              "container": 8,
+              "host": 0
+            },
+            {
+              "attribution": "benign",
+              "rule_title": "Launch Package Management Process in Container",
+              "total": 4,
+              "container": 4,
+              "host": 0
+            },
+            {
+              "attribution": "infrastructure",
+              "rule_title": "BPF Program Not Profiled",
+              "total": 2,
+              "container": 0,
+              "host": 2
+            },
+            {
+              "attribution": "attack_collateral",
+              "rule_title": "Launch Excessively Capable Container",
+              "total": 1,
+              "container": 1,
+              "host": 0
+            },
+            {
+              "attribution": "attack_collateral",
+              "rule_title": "SentinelMesh Unauthorized Database Connection",
+              "total": 1,
+              "container": 1,
+              "host": 0
+            }
+          ]
+        },
+        {
+          "run_id": "20261130T200636Z",
+          "env": "E3",
+          "subnet": "172.29.0.0/16",
+          "total_alerts": 3033,
+          "attack": 86,
+          "non_scenario_total": 2947,
+          "non_scenario_container": 260,
+          "non_scenario_host": 2687,
+          "benign": 69,
+          "benign_container": 8,
+          "benign_host": 61,
+          "attack_collateral": 10,
+          "attack_collateral_container": 10,
+          "attack_collateral_host": 0,
+          "unattributed": 0,
+          "unattributed_container": 0,
+          "unattributed_host": 0,
+          "infrastructure": 2868,
+          "infrastructure_container": 242,
+          "infrastructure_host": 2626,
+          "infrastructure_clauses": {
+            "gateway_dns": 125,
+            "runtime_process": 2743
+          },
+          "setup": 0,
+          "ambiguous": 0,
+          "by_rule": [
+            {
+              "attribution": "infrastructure",
+              "rule_title": "Change thread namespace",
+              "total": 2741,
+              "container": 117,
+              "host": 2624
+            },
+            {
+              "attribution": "infrastructure",
+              "rule_title": "SentinelMesh Unexpected Outbound Connection",
+              "total": 125,
+              "container": 125,
+              "host": 0
+            },
+            {
+              "attribution": "benign",
+              "rule_title": "Unexpected UDP Traffic",
+              "total": 65,
+              "container": 4,
+              "host": 61
+            },
+            {
+              "attribution": "attack_collateral",
+              "rule_title": "Launch Sensitive Mount Container",
+              "total": 8,
+              "container": 8,
+              "host": 0
+            },
+            {
+              "attribution": "benign",
+              "rule_title": "Launch Package Management Process in Container",
+              "total": 4,
+              "container": 4,
+              "host": 0
+            },
+            {
+              "attribution": "infrastructure",
+              "rule_title": "BPF Program Not Profiled",
+              "total": 2,
+              "container": 0,
+              "host": 2
+            },
+            {
+              "attribution": "attack_collateral",
+              "rule_title": "Launch Excessively Capable Container",
+              "total": 1,
+              "container": 1,
+              "host": 0
+            },
+            {
+              "attribution": "attack_collateral",
+              "rule_title": "SentinelMesh Unauthorized Database Connection",
+              "total": 1,
+              "container": 1,
+              "host": 0
+            }
+          ]
+        }
+      ],
+      "by_env_totals": {
+        "E1": {
+          "run_count": 5,
+          "total_alerts": 882,
+          "attack": 414,
+          "non_scenario_total": 468,
+          "non_scenario_container": 85,
+          "non_scenario_host": 383,
+          "benign": 363,
+          "benign_container": 40,
+          "benign_host": 323,
+          "attack_collateral": 55,
+          "attack_collateral_container": 45,
+          "attack_collateral_host": 10,
+          "unattributed": 10,
+          "unattributed_container": 0,
+          "unattributed_host": 10,
+          "infrastructure": 40,
+          "infrastructure_container": 0,
+          "infrastructure_host": 40,
+          "infrastructure_clauses": {
+            "runtime_process": 40
+          },
+          "setup": 0,
+          "ambiguous": 0
+        },
+        "E2": {
+          "run_count": 6,
+          "total_alerts": 949,
+          "attack": 407,
+          "non_scenario_total": 542,
+          "non_scenario_container": 103,
+          "non_scenario_host": 439,
+          "benign": 435,
+          "benign_container": 48,
+          "benign_host": 387,
+          "attack_collateral": 55,
+          "attack_collateral_container": 55,
+          "attack_collateral_host": 0,
+          "unattributed": 28,
+          "unattributed_container": 0,
+          "unattributed_host": 28,
+          "infrastructure": 24,
+          "infrastructure_container": 0,
+          "infrastructure_host": 24,
+          "infrastructure_clauses": {
+            "runtime_process": 24
+          },
+          "setup": 0,
+          "ambiguous": 0
+        },
+        "E3": {
+          "run_count": 6,
+          "total_alerts": 18184,
+          "attack": 521,
+          "non_scenario_total": 17663,
+          "non_scenario_container": 2505,
+          "non_scenario_host": 15158,
+          "benign": 377,
+          "benign_container": 48,
+          "benign_host": 329,
+          "attack_collateral": 59,
+          "attack_collateral_container": 59,
+          "attack_collateral_host": 0,
+          "unattributed": 0,
+          "unattributed_container": 0,
+          "unattributed_host": 0,
+          "infrastructure": 17227,
+          "infrastructure_container": 2398,
+          "infrastructure_host": 14829,
+          "infrastructure_clauses": {
+            "gateway_dns": 751,
+            "runtime_process": 16476
+          },
+          "setup": 0,
+          "ambiguous": 0
+        }
+      }
+    },
+    "e1_mean_benign_per_run_full": 68.5,
+    "e1_mean_benign_per_run_sensitivity": 72.6
+  }
+}

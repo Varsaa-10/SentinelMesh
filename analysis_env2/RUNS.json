@@ -1,0 +1,378 @@
+{
+  "_meta": {
+    "description": "Inventory of all 24 committed ENV2 captures (E1, E2, E3) and excluded first-attempt/smoke runs from docs/PLAN_ENV2.md section 9.",
+    "capture_commits": {
+      "E1": "2b50188",
+      "E2": "8336af9",
+      "E3": "4bb1359"
+    },
+    "reattributed_commit": "6b2411d",
+    "sensitivity_note": "E1 run 20261119T143139Z had pkg_index_update run from 14:36:24 to 14:53:07 UTC, leaving S19-S29 and S10 (11 windows) without concurrent benign workload; kept in primary analysis and tested in sensitivity analysis without it."
+  },
+  "committed_runs": [
+    {
+      "run_id": "20261119T132542Z",
+      "env": "E1",
+      "type": "attack",
+      "subnet": "172.30.0.0/16",
+      "capture_commit": "2b50188",
+      "git_commit": "3906e500b095ec2d7538de213ccf4aa93e9a03a4",
+      "kernel": "6.12.13-amd64",
+      "checksum_manifest": "eval/runs/E1_SHA256SUMS.txt"
+    },
+    {
+      "run_id": "20261119T133905Z",
+      "env": "E1",
+      "type": "attack",
+      "subnet": "172.30.0.0/16",
+      "capture_commit": "2b50188",
+      "git_commit": "3906e500b095ec2d7538de213ccf4aa93e9a03a4",
+      "kernel": "6.12.13-amd64",
+      "checksum_manifest": "eval/runs/E1_SHA256SUMS.txt"
+    },
+    {
+      "run_id": "20261119T135142Z",
+      "env": "E1",
+      "type": "attack",
+      "subnet": "10.20.0.0/16",
+      "capture_commit": "2b50188",
+      "git_commit": "3906e500b095ec2d7538de213ccf4aa93e9a03a4",
+      "kernel": "6.12.13-amd64",
+      "checksum_manifest": "eval/runs/E1_SHA256SUMS.txt"
+    },
+    {
+      "run_id": "20261119T140512Z",
+      "env": "E1",
+      "type": "attack",
+      "subnet": "10.20.0.0/16",
+      "capture_commit": "2b50188",
+      "git_commit": "3906e500b095ec2d7538de213ccf4aa93e9a03a4",
+      "kernel": "6.12.13-amd64",
+      "checksum_manifest": "eval/runs/E1_SHA256SUMS.txt"
+    },
+    {
+      "run_id": "20261119T141841Z",
+      "env": "E1",
+      "type": "attack",
+      "subnet": "172.25.0.0/16",
+      "capture_commit": "2b50188",
+      "git_commit": "3906e500b095ec2d7538de213ccf4aa93e9a03a4",
+      "kernel": "6.12.13-amd64",
+      "checksum_manifest": "eval/runs/E1_SHA256SUMS.txt"
+    },
+    {
+      "run_id": "20261119T143139Z",
+      "env": "E1",
+      "type": "attack",
+      "subnet": "172.25.0.0/16",
+      "capture_commit": "2b50188",
+      "git_commit": "3906e500b095ec2d7538de213ccf4aa93e9a03a4",
+      "kernel": "6.12.13-amd64",
+      "checksum_manifest": "eval/runs/E1_SHA256SUMS.txt",
+      "notes": "pkg_index_update ran 14:36:24-14:53:07 UTC; S19-S29 and S10 had no concurrent benign workload (18 pauses vs 29 windows). Excluded in sensitivity check."
+    },
+    {
+      "run_id": "20261119T150140Z",
+      "env": "E1",
+      "type": "benign-only",
+      "subnet": "172.30.0.0/16",
+      "capture_commit": "2b50188",
+      "git_commit": "3906e500b095ec2d7538de213ccf4aa93e9a03a4",
+      "kernel": "6.12.13-amd64",
+      "checksum_manifest": "eval/runs/E1_SHA256SUMS.txt"
+    },
+    {
+      "run_id": "20261119T161621Z",
+      "env": "E1",
+      "type": "benign-only",
+      "subnet": "172.30.0.0/16",
+      "capture_commit": "2b50188",
+      "git_commit": "3906e500b095ec2d7538de213ccf4aa93e9a03a4",
+      "kernel": "6.12.13-amd64",
+      "checksum_manifest": "eval/runs/E1_SHA256SUMS.txt"
+    },
+    {
+      "run_id": "20261129T172449Z",
+      "env": "E2",
+      "type": "attack",
+      "subnet": "172.18.0.0/16",
+      "capture_commit": "8336af9",
+      "git_commit": "60495b89f80205ca8f4c3d8f2dc47a47a784530f",
+      "kernel": "6.14.0-27-generic",
+      "checksum_manifest": "eval/runs/E2_SHA256SUMS.txt"
+    },
+    {
+      "run_id": "20261129T173530Z",
+      "env": "E2",
+      "type": "attack",
+      "subnet": "172.18.0.0/16",
+      "capture_commit": "8336af9",
+      "git_commit": "60495b89f80205ca8f4c3d8f2dc47a47a784530f",
+      "kernel": "6.14.0-27-generic",
+      "checksum_manifest": "eval/runs/E2_SHA256SUMS.txt"
+    },
+    {
+      "run_id": "20261129T174805Z",
+      "env": "E2",
+      "type": "attack",
+      "subnet": "10.40.0.0/16",
+      "capture_commit": "8336af9",
+      "git_commit": "60495b89f80205ca8f4c3d8f2dc47a47a784530f",
+      "kernel": "6.14.0-27-generic",
+      "checksum_manifest": "eval/runs/E2_SHA256SUMS.txt"
+    },
+    {
+      "run_id": "20261129T175843Z",
+      "env": "E2",
+      "type": "attack",
+      "subnet": "10.40.0.0/16",
+      "capture_commit": "8336af9",
+      "git_commit": "60495b89f80205ca8f4c3d8f2dc47a47a784530f",
+      "kernel": "6.14.0-27-generic",
+      "checksum_manifest": "eval/runs/E2_SHA256SUMS.txt"
+    },
+    {
+      "run_id": "20261129T180945Z",
+      "env": "E2",
+      "type": "attack",
+      "subnet": "172.28.0.0/16",
+      "capture_commit": "8336af9",
+      "git_commit": "60495b89f80205ca8f4c3d8f2dc47a47a784530f",
+      "kernel": "6.14.0-27-generic",
+      "checksum_manifest": "eval/runs/E2_SHA256SUMS.txt"
+    },
+    {
+      "run_id": "20261129T182020Z",
+      "env": "E2",
+      "type": "attack",
+      "subnet": "172.28.0.0/16",
+      "capture_commit": "8336af9",
+      "git_commit": "60495b89f80205ca8f4c3d8f2dc47a47a784530f",
+      "kernel": "6.14.0-27-generic",
+      "checksum_manifest": "eval/runs/E2_SHA256SUMS.txt"
+    },
+    {
+      "run_id": "20261129T183034Z",
+      "env": "E2",
+      "type": "benign-only",
+      "subnet": "172.30.0.0/16",
+      "capture_commit": "8336af9",
+      "git_commit": "60495b89f80205ca8f4c3d8f2dc47a47a784530f",
+      "kernel": "6.14.0-27-generic",
+      "checksum_manifest": "eval/runs/E2_SHA256SUMS.txt"
+    },
+    {
+      "run_id": "20261129T193303Z",
+      "env": "E2",
+      "type": "benign-only",
+      "subnet": "172.30.0.0/16",
+      "capture_commit": "8336af9",
+      "git_commit": "60495b89f80205ca8f4c3d8f2dc47a47a784530f",
+      "kernel": "6.14.0-27-generic",
+      "checksum_manifest": "eval/runs/E2_SHA256SUMS.txt"
+    },
+    {
+      "run_id": "20261130T185926Z",
+      "env": "E3",
+      "type": "attack",
+      "subnet": "172.19.0.0/16",
+      "capture_commit": "4bb1359",
+      "git_commit": "ce61504621244e562d358790609eaaca5cc0be4f",
+      "kernel": "6.17.1-300.fc43.x86_64",
+      "checksum_manifest": "eval/runs/E3_SHA256SUMS.txt"
+    },
+    {
+      "run_id": "20261130T191443Z",
+      "env": "E3",
+      "type": "attack",
+      "subnet": "172.19.0.0/16",
+      "capture_commit": "4bb1359",
+      "git_commit": "ce61504621244e562d358790609eaaca5cc0be4f",
+      "kernel": "6.17.1-300.fc43.x86_64",
+      "checksum_manifest": "eval/runs/E3_SHA256SUMS.txt"
+    },
+    {
+      "run_id": "20261130T192801Z",
+      "env": "E3",
+      "type": "attack",
+      "subnet": "10.50.0.0/16",
+      "capture_commit": "4bb1359",
+      "git_commit": "ce61504621244e562d358790609eaaca5cc0be4f",
+      "kernel": "6.17.1-300.fc43.x86_64",
+      "checksum_manifest": "eval/runs/E3_SHA256SUMS.txt"
+    },
+    {
+      "run_id": "20261130T194049Z",
+      "env": "E3",
+      "type": "attack",
+      "subnet": "10.50.0.0/16",
+      "capture_commit": "4bb1359",
+      "git_commit": "ce61504621244e562d358790609eaaca5cc0be4f",
+      "kernel": "6.17.1-300.fc43.x86_64",
+      "checksum_manifest": "eval/runs/E3_SHA256SUMS.txt"
+    },
+    {
+      "run_id": "20261130T195343Z",
+      "env": "E3",
+      "type": "attack",
+      "subnet": "172.29.0.0/16",
+      "capture_commit": "4bb1359",
+      "git_commit": "ce61504621244e562d358790609eaaca5cc0be4f",
+      "kernel": "6.17.1-300.fc43.x86_64",
+      "checksum_manifest": "eval/runs/E3_SHA256SUMS.txt"
+    },
+    {
+      "run_id": "20261130T200636Z",
+      "env": "E3",
+      "type": "attack",
+      "subnet": "172.29.0.0/16",
+      "capture_commit": "4bb1359",
+      "git_commit": "ce61504621244e562d358790609eaaca5cc0be4f",
+      "kernel": "6.17.1-300.fc43.x86_64",
+      "checksum_manifest": "eval/runs/E3_SHA256SUMS.txt"
+    },
+    {
+      "run_id": "20261130T201906Z",
+      "env": "E3",
+      "type": "benign-only",
+      "subnet": "172.30.0.0/16",
+      "capture_commit": "4bb1359",
+      "git_commit": "ce61504621244e562d358790609eaaca5cc0be4f",
+      "kernel": "6.17.1-300.fc43.x86_64",
+      "checksum_manifest": "eval/runs/E3_SHA256SUMS.txt"
+    },
+    {
+      "run_id": "20261130T212449Z",
+      "env": "E3",
+      "type": "benign-only",
+      "subnet": "172.30.0.0/16",
+      "capture_commit": "4bb1359",
+      "git_commit": "ce61504621244e562d358790609eaaca5cc0be4f",
+      "kernel": "6.17.1-300.fc43.x86_64",
+      "checksum_manifest": "eval/runs/E3_SHA256SUMS.txt"
+    }
+  ],
+  "excluded_runs": [
+    {
+      "run_id": "20261116T042649Z",
+      "env": "E1",
+      "category": "smoke",
+      "log_date": "2026-11-16",
+      "reason": "Initial E1 smoke run prior to F1-F7 fixes; kept locally, not committed, not analysed (PLAN_ENV2.md section 9)."
+    },
+    {
+      "run_id": "20261116T044115Z",
+      "env": "E1",
+      "category": "smoke",
+      "log_date": "2026-11-16",
+      "reason": "Initial E1 smoke run prior to F1-F7 fixes; kept locally, not committed, not analysed (PLAN_ENV2.md section 9)."
+    },
+    {
+      "run_id": "20261116T060830Z",
+      "env": "E1",
+      "category": "smoke",
+      "log_date": "2026-11-16",
+      "reason": "E1 smoke run with 16 alerts marked ambiguous by benign actions ending 1 s before window start; fixed by F8 quiet margin (PLAN_ENV2.md section 9)."
+    },
+    {
+      "run_id": "20261116T062058Z",
+      "env": "E1",
+      "category": "smoke",
+      "log_date": "2026-11-16",
+      "reason": "E1 benign-only smoke run with 10 host alerts from xfce4-screensaver before desktop screen locker was disabled (PLAN_ENV2.md section 9)."
+    },
+    {
+      "run_id": "20261119T104620Z",
+      "env": "E1",
+      "category": "first_attempt",
+      "log_date": "2026-11-19",
+      "reason": "First E1 capture attempt aborted when Windows host C: disk filled and crashed the VM; partial folders moved out of eval/runs, none kept or analysed (PLAN_ENV2.md section 9)."
+    },
+    {
+      "run_id": "20261121T140409Z",
+      "env": "E2",
+      "category": "smoke",
+      "log_date": "2026-11-21",
+      "reason": "E2 smoke run where apk update hung up to 372 s, 6 attack windows overlapped benign actions, and fwupd emitted 3 host alerts; fixed by F14-F16 and masking fwupd (PLAN_ENV2.md section 9)."
+    },
+    {
+      "run_id": "20261127T193535Z",
+      "env": "E2",
+      "category": "smoke",
+      "log_date": "2026-11-28",
+      "commit": "fa2abcb",
+      "reason": "E2 smoke run where S5 pulled postgres:15-alpine mid-window and failed to fire, S5 failure was not propagated, and shutdown killed benign_workload mid-apk update; fixed by F17-F19 (PLAN_ENV2.md section 9)."
+    },
+    {
+      "run_id": "20261127T202338Z",
+      "env": "E2",
+      "category": "smoke",
+      "log_date": "2026-11-29",
+      "commit": "0ce6a67",
+      "reason": "E2 smoke run where every scenario fired but S10 exceeded the 30 s script timeout (rc=124) due to S8 outbound latency; fixed by F20 raising timeout to 90 s (PLAN_ENV2.md section 9)."
+    },
+    {
+      "run_id": "20261129T162428Z",
+      "env": "E2",
+      "category": "first_attempt",
+      "log_date": "2026-11-30",
+      "reason": "E2 first capture attempt produced 5 attack runs and stopped before the sixth (cause unrecorded); kept outside repository and not analysed, replaced by complete uninterrupted second run (PLAN_ENV2.md section 9)."
+    },
+    {
+      "run_id": "20261129T163515Z",
+      "env": "E2",
+      "category": "first_attempt",
+      "log_date": "2026-11-30",
+      "reason": "E2 first capture attempt (run 2 of 5 before premature stop); kept outside repository and not analysed (PLAN_ENV2.md section 9)."
+    },
+    {
+      "run_id": "20261129T164609Z",
+      "env": "E2",
+      "category": "first_attempt",
+      "log_date": "2026-11-30",
+      "reason": "E2 first capture attempt (run 3 of 5 before premature stop); kept outside repository and not analysed (PLAN_ENV2.md section 9)."
+    },
+    {
+      "run_id": "20261129T165646Z",
+      "env": "E2",
+      "category": "first_attempt",
+      "log_date": "2026-11-30",
+      "reason": "E2 first capture attempt (run 4 of 5 before premature stop); kept outside repository and not analysed (PLAN_ENV2.md section 9)."
+    },
+    {
+      "run_id": "20261129T170726Z",
+      "env": "E2",
+      "category": "first_attempt",
+      "log_date": "2026-11-30",
+      "reason": "E2 first capture attempt (run 5 of 5 before premature stop); kept outside repository and not analysed (PLAN_ENV2.md section 9)."
+    },
+    {
+      "run_id": "20261130T175127Z",
+      "env": "E3",
+      "category": "first_attempt",
+      "log_date": "2026-12-01",
+      "reason": "E3 first capture attempt stopped at start of run 5 when host internet dropped ~18:40-18:50 UTC; archived in E3_first_attempt.zip outside repository and not analysed (PLAN_ENV2.md section 9)."
+    },
+    {
+      "run_id": "20261130T180623Z",
+      "env": "E3",
+      "category": "first_attempt",
+      "log_date": "2026-12-01",
+      "reason": "E3 first capture attempt (run 2 before internet outage at start of run 5); archived in E3_first_attempt.zip outside repository and not analysed (PLAN_ENV2.md section 9)."
+    },
+    {
+      "run_id": "20261130T182317Z",
+      "env": "E3",
+      "category": "first_attempt",
+      "log_date": "2026-12-01",
+      "reason": "E3 first capture attempt (run 3 before internet outage at start of run 5); archived in E3_first_attempt.zip outside repository and not analysed (PLAN_ENV2.md section 9)."
+    },
+    {
+      "run_id": "20261130T183805Z",
+      "env": "E3",
+      "category": "first_attempt",
+      "log_date": "2026-12-01",
+      "reason": "E3 first capture attempt (run 4 before internet outage at start of run 5); archived in E3_first_attempt.zip outside repository and not analysed (PLAN_ENV2.md section 9)."
+    }
+  ]
+}
