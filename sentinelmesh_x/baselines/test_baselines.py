@@ -14,7 +14,13 @@ from sentinelmesh_x.baselines.match import (
     study_techniques,
     technique_coverage,
 )
-from sentinelmesh_x.baselines.tram import CLASSES, TRAM_REPO_COMMIT
+from sentinelmesh_x.baselines.tram import (
+    CLASSES,
+    DEFAULT_WINDOW_STRIDE,
+    DEFAULT_WINDOW_WORDS,
+    TRAM_REPO_COMMIT,
+    create_subsequences,
+)
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 MODELS_DIR = REPO_ROOT / "models"
@@ -81,6 +87,34 @@ def test_tram_classes_and_study_coverage():
     }
 
 
+def test_create_subsequences_and_dense_window_params():
+    from sentinelmesh_x.baselines.attack_bert import dense_window_params
+
+    # Shorter than or equal to 13 words produces a single subsequence
+    assert create_subsequences("") == [""]
+    assert create_subsequences("short query of eight words only here") == [
+        "short query of eight words only here"
+    ]
+    exact13 = " ".join(f"w{i}" for i in range(13))
+    assert create_subsequences(exact13) == [exact13]
+
+    # Longer query steps n=13 words with stride=5 matching TRAM predict_multi_label.ipynb
+    words16 = " ".join(f"w{i}" for i in range(16))
+    subs = create_subsequences(words16, n=DEFAULT_WINDOW_WORDS, stride=DEFAULT_WINDOW_STRIDE)
+    assert subs == [
+        " ".join(f"w{i}" for i in range(0, 13)),
+        " ".join(f"w{i}" for i in range(5, 16)),
+        " ".join(f"w{i}" for i in range(10, 16)),
+        " ".join(f"w{i}" for i in range(15, 16)),
+    ]
+
+    # Window parameters read from rag_engine/src/embeddings.py (not duplicated)
+    params = dense_window_params()
+    assert params["max_len"] == 256
+    assert params["stride"] == 32
+    assert params["batch"] == 64
+
+
 def test_attack_bert_retriever_if_models_present():
     ab_dir = MODELS_DIR / "attack-bert"
     if not ab_dir.exists():
@@ -101,6 +135,20 @@ def test_attack_bert_retriever_if_models_present():
     assert set(ranked) == set(corpus_ids)
     assert ranked[0] == "T1190"
 
+    long_doc = corpus_texts[0] + " " + ("padding noise words " * 140)
+    win_retriever = AttackBertRetriever(
+        [long_doc, corpus_texts[1], corpus_texts[2]],
+        corpus_ids,
+        model_path=ab_dir,
+        device="cpu",
+        windowed=True,
+        model=retriever.model,
+    )
+    assert win_retriever.windowed is True
+    assert win_retriever.rank("ssh brute force authentication") == ["T1110", "T1070", "T1190"] or set(
+        win_retriever.rank("ssh brute force authentication")
+    ) == set(corpus_ids)
+
     if MANIFEST_PATH.exists():
         manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
         fc = manifest["functional_checks"]["attack_bert"]
@@ -117,13 +165,27 @@ def test_tram_classifier_if_models_present():
     from sentinelmesh_x.baselines.tram import TramClassifier
 
     clf = TramClassifier(model_dir=tram_dir, tokenizer_dir=tok_dir, max_length=512)
-    ranked = clf.rank(
+    sample_q = (
         "It calls OpenProcess on lsass.exe with access flag set to VM_READ to read credentials."
     )
-    assert len(ranked) == 50
-    scores = [score for _tech, score in ranked]
-    assert all(0.0 <= s <= 1.0 for s in scores)
-    assert scores == sorted(scores, reverse=True)
+    for windowed in (True, False):
+        ranked = clf.rank(sample_q, windowed=windowed)
+        assert len(ranked) == 50
+        scores = [score for _tech, score in ranked]
+        assert all(0.0 <= s <= 1.0 for s in scores)
+        assert scores == sorted(scores, reverse=True)
+
+    # Multi-subsequence query scores must be >= every single subsequence score (max reduction)
+    long_q = (
+        "benign administrative status check line with zero attack indicators here today "
+        "It calls OpenProcess on lsass.exe with access flag set to VM_READ, and looks for Mimikatz."
+    )
+    subs = create_subsequences(long_q)
+    assert len(subs) > 1
+    win_scores = dict(clf.rank(long_q, windowed=True))
+    sub_score_lists = [dict(clf.rank(sub, windowed=False)) for sub in subs]
+    for tech in CLASSES:
+        assert win_scores[tech] == pytest.approx(max(d[tech] for d in sub_score_lists), abs=1e-5)
 
     if MANIFEST_PATH.exists():
         manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))

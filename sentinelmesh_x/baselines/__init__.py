@@ -1,6 +1,6 @@
 """Secondary external comparison baselines (ATTACK-BERT and CTID TRAM)."""
 
-from sentinelmesh_x.baselines.attack_bert import AttackBertRetriever
+from sentinelmesh_x.baselines.attack_bert import AttackBertRetriever, dense_window_params
 from sentinelmesh_x.baselines.match import (
     match_rank,
     matches_technique,
@@ -13,6 +13,7 @@ from sentinelmesh_x.baselines.tram import (
     TRAM_REPO,
     TRAM_REPO_COMMIT,
     TramClassifier,
+    create_subsequences,
 )
 
 __all__ = [
@@ -21,6 +22,8 @@ __all__ = [
     "TRAM_REPO",
     "TRAM_REPO_COMMIT",
     "TramClassifier",
+    "create_subsequences",
+    "dense_window_params",
     "match_rank",
     "matches_technique",
     "parent_technique",

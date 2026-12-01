@@ -4,6 +4,11 @@
    "repo": "basel/ATTACK-BERT",
    "revision": "81e30f983a822c606825507b63ae318a6830a8a2",
    "max_seq_length": 384,
+   "window_params": {
+    "max_len": 256,
+    "stride": 32,
+    "batch": 64
+   },
    "functional_check_cosine": 0.719877,
    "pytorch_model_sha256": "4060a0bfecefa4b7afe028f7e4318d6f522e77f53b2842edc81e29f657acafa0"
   },
@@ -14,6 +19,8 @@
    "tokenizer_repo": "allenai/scibert_scivocab_uncased",
    "tokenizer_revision": "24f92d32b1bfb0bcaf9ab193ff3ad01e87732fc1",
    "max_length": 512,
+   "window_n": 13,
+   "window_stride": 5,
    "num_classes": 50,
    "pytorch_model_sha256": "e8c7d42ddb712c4d2bcc0337420b3447d85ac3d78cfba8112e42db82eb683fbe"
   }
@@ -202,7 +209,27 @@
     0.0,
     0.42857142857142855
    ],
-   "median_query_ms": 108.40819997247308
+   "median_query_ms": 111.53415008448064
+  },
+  {
+   "track": "A",
+   "form": "raw",
+   "kb": "auto",
+   "method": "attack_bert_windowed",
+   "match_level": "exact",
+   "scope": "all",
+   "n": 140,
+   "P@1": 0.21428571428571427,
+   "R@3": 0.37142857142857144,
+   "R@5": 0.5071428571428571,
+   "MRR": 0.34190868599159197,
+   "nDCG@5": 0.3662540333196957,
+   "macroF1": 0.25,
+   "P@1_ci95_cluster": [
+    0.0,
+    0.5333333333333333
+   ],
+   "median_query_ms": 106.50355007965118
   },
   {
    "track": "A",
@@ -223,7 +250,7 @@
     0.0,
     0.0
    ],
-   "median_query_ms": 102.77555009815842
+   "median_query_ms": 722.4612000863999
   },
   {
    "track": "A",
@@ -244,7 +271,7 @@
     0.0,
     0.0
    ],
-   "median_query_ms": 104.88644998986274
+   "median_query_ms": 729.9918001517653
   },
   {
    "track": "A",
@@ -265,7 +292,7 @@
     0.0,
     0.0
    ],
-   "median_query_ms": 102.77555009815842
+   "median_query_ms": 722.4612000863999
   },
   {
    "track": "A",
@@ -286,7 +313,91 @@
     0.0,
     0.0
    ],
-   "median_query_ms": 100.01389996614307
+   "median_query_ms": 723.6137001309544
+  },
+  {
+   "track": "A",
+   "form": "raw",
+   "kb": "auto",
+   "method": "tram_whole_input_exact_all",
+   "base_method": "tram_whole_input",
+   "match_level": "exact",
+   "scope": "all",
+   "n": 140,
+   "P@1": 0.0,
+   "R@3": 0.21428571428571427,
+   "R@5": 0.35714285714285715,
+   "MRR": 0.1580324158648967,
+   "nDCG@5": 0.19046391965596113,
+   "macroF1": 0.0,
+   "P@1_ci95_cluster": [
+    0.0,
+    0.0
+   ],
+   "median_query_ms": 105.40664999280125
+  },
+  {
+   "track": "A",
+   "form": "raw",
+   "kb": "auto",
+   "method": "tram_whole_input_exact_covered",
+   "base_method": "tram_whole_input",
+   "match_level": "exact",
+   "scope": "covered",
+   "n": 80,
+   "P@1": 0.0,
+   "R@3": 0.375,
+   "R@5": 0.625,
+   "MRR": 0.261850845410628,
+   "nDCG@5": 0.333311859397932,
+   "macroF1": 0.0,
+   "P@1_ci95_cluster": [
+    0.0,
+    0.0
+   ],
+   "median_query_ms": 109.37780002132058
+  },
+  {
+   "track": "A",
+   "form": "raw",
+   "kb": "auto",
+   "method": "tram_whole_input_parent_all",
+   "base_method": "tram_whole_input",
+   "match_level": "parent",
+   "scope": "all",
+   "n": 140,
+   "P@1": 0.0,
+   "R@3": 0.21428571428571427,
+   "R@5": 0.35714285714285715,
+   "MRR": 0.17332964586800906,
+   "nDCG@5": 0.19046391965596113,
+   "macroF1": 0.0,
+   "P@1_ci95_cluster": [
+    0.0,
+    0.0
+   ],
+   "median_query_ms": 105.40664999280125
+  },
+  {
+   "track": "A",
+   "form": "raw",
+   "kb": "auto",
+   "method": "tram_whole_input_parent_covered",
+   "base_method": "tram_whole_input",
+   "match_level": "parent",
+   "scope": "covered",
+   "n": 120,
+   "P@1": 0.0,
+   "R@3": 0.25,
+   "R@5": 0.4166666666666667,
+   "MRR": 0.19894994632313473,
+   "nDCG@5": 0.22220790626528805,
+   "macroF1": 0.0,
+   "P@1_ci95_cluster": [
+    0.0,
+    0.0
+   ],
+   "median_query_ms": 104.09400006756186
   },
   {
    "track": "A",
@@ -306,7 +417,27 @@
     0.0,
     0.5008333333333326
    ],
-   "median_query_ms": 120.0391500024125
+   "median_query_ms": 121.6329000890255
+  },
+  {
+   "track": "A",
+   "form": "title_raw",
+   "kb": "auto",
+   "method": "attack_bert_windowed",
+   "match_level": "exact",
+   "scope": "all",
+   "n": 140,
+   "P@1": 0.21428571428571427,
+   "R@3": 0.42857142857142855,
+   "R@5": 0.42857142857142855,
+   "MRR": 0.3360400818007703,
+   "nDCG@5": 0.3494849471938838,
+   "macroF1": 0.25,
+   "P@1_ci95_cluster": [
+    0.0,
+    0.5333333333333333
+   ],
+   "median_query_ms": 119.53065008856356
   },
   {
    "track": "A",
@@ -314,6 +445,90 @@
    "kb": "auto",
    "method": "tram_exact_all",
    "base_method": "tram",
+   "match_level": "exact",
+   "scope": "all",
+   "n": 140,
+   "P@1": 0.07142857142857142,
+   "R@3": 0.21428571428571427,
+   "R@5": 0.35714285714285715,
+   "MRR": 0.19598839535814325,
+   "nDCG@5": 0.21682608011514273,
+   "macroF1": 0.0625,
+   "P@1_ci95_cluster": [
+    0.0,
+    0.25
+   ],
+   "median_query_ms": 735.3791000787169
+  },
+  {
+   "track": "A",
+   "form": "title_raw",
+   "kb": "auto",
+   "method": "tram_exact_covered",
+   "base_method": "tram",
+   "match_level": "exact",
+   "scope": "covered",
+   "n": 80,
+   "P@1": 0.125,
+   "R@3": 0.375,
+   "R@5": 0.625,
+   "MRR": 0.32827380952380947,
+   "nDCG@5": 0.37944564020149985,
+   "macroF1": 0.125,
+   "P@1_ci95_cluster": [
+    0.0,
+    0.5
+   ],
+   "median_query_ms": 2015.4022998176515
+  },
+  {
+   "track": "A",
+   "form": "title_raw",
+   "kb": "auto",
+   "method": "tram_parent_all",
+   "base_method": "tram",
+   "match_level": "parent",
+   "scope": "all",
+   "n": 140,
+   "P@1": 0.07142857142857142,
+   "R@3": 0.21428571428571427,
+   "R@5": 0.35714285714285715,
+   "MRR": 0.20839962247525273,
+   "nDCG@5": 0.21682608011514273,
+   "macroF1": 0.0625,
+   "P@1_ci95_cluster": [
+    0.0,
+    0.25
+   ],
+   "median_query_ms": 735.3791000787169
+  },
+  {
+   "track": "A",
+   "form": "title_raw",
+   "kb": "auto",
+   "method": "tram_parent_covered",
+   "base_method": "tram",
+   "match_level": "parent",
+   "scope": "covered",
+   "n": 120,
+   "P@1": 0.08333333333333333,
+   "R@3": 0.25,
+   "R@5": 0.4166666666666667,
+   "MRR": 0.23986491903158572,
+   "nDCG@5": 0.25296376013433325,
+   "macroF1": 0.07142857142857142,
+   "P@1_ci95_cluster": [
+    0.0,
+    0.3
+   ],
+   "median_query_ms": 741.6722001507878
+  },
+  {
+   "track": "A",
+   "form": "title_raw",
+   "kb": "auto",
+   "method": "tram_whole_input_exact_all",
+   "base_method": "tram_whole_input",
    "match_level": "exact",
    "scope": "all",
    "n": 140,
@@ -327,14 +542,14 @@
     0.0,
     0.0
    ],
-   "median_query_ms": 112.81449999660254
+   "median_query_ms": 115.18790014088154
   },
   {
    "track": "A",
    "form": "title_raw",
    "kb": "auto",
-   "method": "tram_exact_covered",
-   "base_method": "tram",
+   "method": "tram_whole_input_exact_covered",
+   "base_method": "tram_whole_input",
    "match_level": "exact",
    "scope": "covered",
    "n": 80,
@@ -348,14 +563,14 @@
     0.0,
     0.0
    ],
-   "median_query_ms": 120.30674994457513
+   "median_query_ms": 125.91139995492995
   },
   {
    "track": "A",
    "form": "title_raw",
    "kb": "auto",
-   "method": "tram_parent_all",
-   "base_method": "tram",
+   "method": "tram_whole_input_parent_all",
+   "base_method": "tram_whole_input",
    "match_level": "parent",
    "scope": "all",
    "n": 140,
@@ -369,14 +584,14 @@
     0.0,
     0.0
    ],
-   "median_query_ms": 112.81449999660254
+   "median_query_ms": 115.18790014088154
   },
   {
    "track": "A",
    "form": "title_raw",
    "kb": "auto",
-   "method": "tram_parent_covered",
-   "base_method": "tram",
+   "method": "tram_whole_input_parent_covered",
+   "base_method": "tram_whole_input",
    "match_level": "parent",
    "scope": "covered",
    "n": 120,
@@ -390,7 +605,7 @@
     0.0,
     0.0
    ],
-   "median_query_ms": 109.43900002166629
+   "median_query_ms": 109.17430010158569
   },
   {
    "track": "A",
@@ -410,7 +625,27 @@
     0.0,
     0.6876201923076922
    ],
-   "median_query_ms": 87.85000001080334
+   "median_query_ms": 82.2126999264583
+  },
+  {
+   "track": "A",
+   "form": "rewrite",
+   "kb": "auto",
+   "method": "attack_bert_windowed",
+   "match_level": "exact",
+   "scope": "all",
+   "n": 140,
+   "P@1": 0.2857142857142857,
+   "R@3": 0.35714285714285715,
+   "R@5": 0.6428571428571429,
+   "MRR": 0.39427686864219375,
+   "nDCG@5": 0.44757060601338056,
+   "macroF1": 0.25,
+   "P@1_ci95_cluster": [
+    0.0,
+    0.5882352941176471
+   ],
+   "median_query_ms": 84.82394996099174
   },
   {
    "track": "A",
@@ -418,6 +653,90 @@
    "kb": "auto",
    "method": "tram_exact_all",
    "base_method": "tram",
+   "match_level": "exact",
+   "scope": "all",
+   "n": 140,
+   "P@1": 0.2857142857142857,
+   "R@3": 0.35714285714285715,
+   "R@5": 0.35714285714285715,
+   "MRR": 0.35463352007469656,
+   "nDCG@5": 0.33078069668367555,
+   "macroF1": 0.17045454545454547,
+   "P@1_ci95_cluster": [
+    0.0,
+    0.5882352941176471
+   ],
+   "median_query_ms": 2561.601649969816
+  },
+  {
+   "track": "A",
+   "form": "rewrite",
+   "kb": "auto",
+   "method": "tram_exact_covered",
+   "base_method": "tram",
+   "match_level": "exact",
+   "scope": "covered",
+   "n": 80,
+   "P@1": 0.5,
+   "R@3": 0.625,
+   "R@5": 0.625,
+   "MRR": 0.6059027777777778,
+   "nDCG@5": 0.5788662191964322,
+   "macroF1": 0.39285714285714285,
+   "P@1_ci95_cluster": [
+    0.0,
+    0.8888888888888888
+   ],
+   "median_query_ms": 2532.587750116363
+  },
+  {
+   "track": "A",
+   "form": "rewrite",
+   "kb": "auto",
+   "method": "tram_parent_all",
+   "base_method": "tram",
+   "match_level": "parent",
+   "scope": "all",
+   "n": 140,
+   "P@1": 0.2857142857142857,
+   "R@3": 0.5714285714285714,
+   "R@5": 0.5714285714285714,
+   "MRR": 0.4587251567293584,
+   "nDCG@5": 0.4659799295918451,
+   "macroF1": 0.17045454545454547,
+   "P@1_ci95_cluster": [
+    0.0,
+    0.5882352941176471
+   ],
+   "median_query_ms": 2561.601649969816
+  },
+  {
+   "track": "A",
+   "form": "rewrite",
+   "kb": "auto",
+   "method": "tram_parent_covered",
+   "base_method": "tram",
+   "match_level": "parent",
+   "scope": "covered",
+   "n": 120,
+   "P@1": 0.3333333333333333,
+   "R@3": 0.6666666666666666,
+   "R@5": 0.6666666666666666,
+   "MRR": 0.5319113756613756,
+   "nDCG@5": 0.543643251190486,
+   "macroF1": 0.20634920634920634,
+   "P@1_ci95_cluster": [
+    0.0,
+    0.6666666666666666
+   ],
+   "median_query_ms": 2573.1209500227123
+  },
+  {
+   "track": "A",
+   "form": "rewrite",
+   "kb": "auto",
+   "method": "tram_whole_input_exact_all",
+   "base_method": "tram_whole_input",
    "match_level": "exact",
    "scope": "all",
    "n": 140,
@@ -431,14 +750,14 @@
     0.0,
     0.42857142857142855
    ],
-   "median_query_ms": 85.33805003389716
+   "median_query_ms": 76.42119994852692
   },
   {
    "track": "A",
    "form": "rewrite",
    "kb": "auto",
-   "method": "tram_exact_covered",
-   "base_method": "tram",
+   "method": "tram_whole_input_exact_covered",
+   "base_method": "tram_whole_input",
    "match_level": "exact",
    "scope": "covered",
    "n": 80,
@@ -452,14 +771,14 @@
     0.0,
     0.6666666666666666
    ],
-   "median_query_ms": 83.70235003530979
+   "median_query_ms": 73.34254996385425
   },
   {
    "track": "A",
    "form": "rewrite",
    "kb": "auto",
-   "method": "tram_parent_all",
-   "base_method": "tram",
+   "method": "tram_whole_input_parent_all",
+   "base_method": "tram_whole_input",
    "match_level": "parent",
    "scope": "all",
    "n": 140,
@@ -473,14 +792,14 @@
     0.0,
     0.42857142857142855
    ],
-   "median_query_ms": 85.33805003389716
+   "median_query_ms": 76.42119994852692
   },
   {
    "track": "A",
    "form": "rewrite",
    "kb": "auto",
-   "method": "tram_parent_covered",
-   "base_method": "tram",
+   "method": "tram_whole_input_parent_covered",
+   "base_method": "tram_whole_input",
    "match_level": "parent",
    "scope": "covered",
    "n": 120,
@@ -494,7 +813,7 @@
     0.0,
     0.5
    ],
-   "median_query_ms": 84.98569985385984
+   "median_query_ms": 78.54894991032779
   },
   {
    "track": "B",
@@ -514,7 +833,27 @@
     0.0,
     0.0
    ],
-   "median_query_ms": 116.26485001761466
+   "median_query_ms": 113.63040003925562
+  },
+  {
+   "track": "B",
+   "form": "indep",
+   "kb": "mitre",
+   "method": "attack_bert_windowed",
+   "match_level": "exact",
+   "scope": "all",
+   "n": 140,
+   "P@1": 0.0,
+   "R@3": 0.0,
+   "R@5": 0.0,
+   "MRR": 0.03365434036817452,
+   "nDCG@5": 0.0,
+   "macroF1": 0.0,
+   "P@1_ci95_cluster": [
+    0.0,
+    0.0
+   ],
+   "median_query_ms": 114.20165002346039
   },
   {
    "track": "B",
@@ -535,7 +874,7 @@
     0.0,
     0.0
    ],
-   "median_query_ms": 106.9349501049146
+   "median_query_ms": 708.682700060308
   },
   {
    "track": "B",
@@ -556,7 +895,7 @@
     0.0,
     0.0
    ],
-   "median_query_ms": 111.10630014445633
+   "median_query_ms": 704.0716500487179
   },
   {
    "track": "B",
@@ -577,7 +916,7 @@
     0.0,
     0.0
    ],
-   "median_query_ms": 106.9349501049146
+   "median_query_ms": 708.682700060308
   },
   {
    "track": "B",
@@ -598,7 +937,91 @@
     0.0,
     0.0
    ],
-   "median_query_ms": 103.98184997029603
+   "median_query_ms": 708.682700060308
+  },
+  {
+   "track": "B",
+   "form": "indep",
+   "kb": "mitre",
+   "method": "tram_whole_input_exact_all",
+   "base_method": "tram_whole_input",
+   "match_level": "exact",
+   "scope": "all",
+   "n": 140,
+   "P@1": 0.0,
+   "R@3": 0.21428571428571427,
+   "R@5": 0.35714285714285715,
+   "MRR": 0.15860177404295048,
+   "nDCG@5": 0.19046391965596113,
+   "macroF1": 0.0,
+   "P@1_ci95_cluster": [
+    0.0,
+    0.0
+   ],
+   "median_query_ms": 106.75120004452765
+  },
+  {
+   "track": "B",
+   "form": "indep",
+   "kb": "mitre",
+   "method": "tram_whole_input_exact_covered",
+   "base_method": "tram_whole_input",
+   "match_level": "exact",
+   "scope": "covered",
+   "n": 80,
+   "P@1": 0.0,
+   "R@3": 0.375,
+   "R@5": 0.625,
+   "MRR": 0.26284722222222223,
+   "nDCG@5": 0.333311859397932,
+   "macroF1": 0.0,
+   "P@1_ci95_cluster": [
+    0.0,
+    0.0
+   ],
+   "median_query_ms": 109.39969995524734
+  },
+  {
+   "track": "B",
+   "form": "indep",
+   "kb": "mitre",
+   "method": "tram_whole_input_parent_all",
+   "base_method": "tram_whole_input",
+   "match_level": "parent",
+   "scope": "all",
+   "n": 140,
+   "P@1": 0.0,
+   "R@3": 0.21428571428571427,
+   "R@5": 0.35714285714285715,
+   "MRR": 0.1698362678404695,
+   "nDCG@5": 0.19046391965596113,
+   "macroF1": 0.0,
+   "P@1_ci95_cluster": [
+    0.0,
+    0.0
+   ],
+   "median_query_ms": 106.75120004452765
+  },
+  {
+   "track": "B",
+   "form": "indep",
+   "kb": "mitre",
+   "method": "tram_whole_input_parent_covered",
+   "base_method": "tram_whole_input",
+   "match_level": "parent",
+   "scope": "covered",
+   "n": 120,
+   "P@1": 0.0,
+   "R@3": 0.25,
+   "R@5": 0.4166666666666667,
+   "MRR": 0.19487433862433862,
+   "nDCG@5": 0.22220790626528805,
+   "macroF1": 0.0,
+   "P@1_ci95_cluster": [
+    0.0,
+    0.0
+   ],
+   "median_query_ms": 103.89204986859113
   }
  ],
  "paired_vs_bm25": [
@@ -628,6 +1051,29 @@
   {
    "track": "A",
    "form": "raw",
+   "A": "attack_bert_windowed",
+   "B": "bm25",
+   "match_level": "exact",
+   "acc_A": 0.21428571428571427,
+   "acc_A_ci95": [
+    0.0,
+    0.5334615384615389
+   ],
+   "acc_B": 1.0,
+   "diff": -0.7857142857142857,
+   "diff_ci95_cluster": [
+    -1.0,
+    -0.46653846153846107
+   ],
+   "n_A_only": 0,
+   "n_B_only": 110,
+   "p_mcnemar_exact": 1.5407439555097887e-33,
+   "cohens_h": -2.178978660149284,
+   "n": 140
+  },
+  {
+   "track": "A",
+   "form": "raw",
    "A": "tram_exact_all",
    "B": "bm25",
    "match_level": "exact",
@@ -652,6 +1098,52 @@
    "track": "A",
    "form": "raw",
    "A": "tram_parent_all",
+   "B": "bm25",
+   "match_level": "parent",
+   "acc_A": 0.0,
+   "acc_A_ci95": [
+    0.0,
+    0.0
+   ],
+   "acc_B": 1.0,
+   "diff": -1.0,
+   "diff_ci95_cluster": [
+    -1.0,
+    -1.0
+   ],
+   "n_A_only": 0,
+   "n_B_only": 140,
+   "p_mcnemar_exact": 1.4349296274686127e-42,
+   "cohens_h": -3.141466162480757,
+   "n": 140
+  },
+  {
+   "track": "A",
+   "form": "raw",
+   "A": "tram_whole_input_exact_all",
+   "B": "bm25",
+   "match_level": "exact",
+   "acc_A": 0.0,
+   "acc_A_ci95": [
+    0.0,
+    0.0
+   ],
+   "acc_B": 1.0,
+   "diff": -1.0,
+   "diff_ci95_cluster": [
+    -1.0,
+    -1.0
+   ],
+   "n_A_only": 0,
+   "n_B_only": 140,
+   "p_mcnemar_exact": 1.4349296274686127e-42,
+   "cohens_h": -3.141466162480757,
+   "n": 140
+  },
+  {
+   "track": "A",
+   "form": "raw",
+   "A": "tram_whole_input_parent_all",
    "B": "bm25",
    "match_level": "parent",
    "acc_A": 0.0,
@@ -697,7 +1189,76 @@
   {
    "track": "A",
    "form": "title_raw",
+   "A": "attack_bert_windowed",
+   "B": "bm25",
+   "match_level": "exact",
+   "acc_A": 0.21428571428571427,
+   "acc_A_ci95": [
+    0.0,
+    0.5334615384615389
+   ],
+   "acc_B": 0.7857142857142857,
+   "diff": -0.5714285714285714,
+   "diff_ci95_cluster": [
+    -0.875,
+    -0.23076923076923078
+   ],
+   "n_A_only": 0,
+   "n_B_only": 80,
+   "p_mcnemar_exact": 1.6543612251060553e-24,
+   "cohens_h": -1.2164911578204194,
+   "n": 140
+  },
+  {
+   "track": "A",
+   "form": "title_raw",
    "A": "tram_exact_all",
+   "B": "bm25",
+   "match_level": "exact",
+   "acc_A": 0.07142857142857142,
+   "acc_A_ci95": [
+    0.0,
+    0.25
+   ],
+   "acc_B": 0.7857142857142857,
+   "diff": -0.7142857142857143,
+   "diff_ci95_cluster": [
+    -1.0,
+    -0.38461538461538464
+   ],
+   "n_A_only": 0,
+   "n_B_only": 100,
+   "p_mcnemar_exact": 1.5777218104420236e-30,
+   "cohens_h": -1.6379423797479604,
+   "n": 140
+  },
+  {
+   "track": "A",
+   "form": "title_raw",
+   "A": "tram_parent_all",
+   "B": "bm25",
+   "match_level": "parent",
+   "acc_A": 0.07142857142857142,
+   "acc_A_ci95": [
+    0.0,
+    0.25
+   ],
+   "acc_B": 0.7857142857142857,
+   "diff": -0.7142857142857143,
+   "diff_ci95_cluster": [
+    -1.0,
+    -0.38461538461538464
+   ],
+   "n_A_only": 0,
+   "n_B_only": 100,
+   "p_mcnemar_exact": 1.5777218104420236e-30,
+   "cohens_h": -1.6379423797479604,
+   "n": 140
+  },
+  {
+   "track": "A",
+   "form": "title_raw",
+   "A": "tram_whole_input_exact_all",
    "B": "bm25",
    "match_level": "exact",
    "acc_A": 0.0,
@@ -720,7 +1281,7 @@
   {
    "track": "A",
    "form": "title_raw",
-   "A": "tram_parent_all",
+   "A": "tram_whole_input_parent_all",
    "B": "bm25",
    "match_level": "parent",
    "acc_A": 0.0,
@@ -766,7 +1327,76 @@
   {
    "track": "A",
    "form": "rewrite",
+   "A": "attack_bert_windowed",
+   "B": "bm25",
+   "match_level": "exact",
+   "acc_A": 0.2857142857142857,
+   "acc_A_ci95": [
+    0.0,
+    0.6153846153846154
+   ],
+   "acc_B": 0.7142857142857143,
+   "diff": -0.42857142857142855,
+   "diff_ci95_cluster": [
+    -0.7692307692307693,
+    -0.125
+   ],
+   "n_A_only": 0,
+   "n_B_only": 60,
+   "p_mcnemar_exact": 1.734723475976807e-18,
+   "cohens_h": -0.8858220881472778,
+   "n": 140
+  },
+  {
+   "track": "A",
+   "form": "rewrite",
    "A": "tram_exact_all",
+   "B": "bm25",
+   "match_level": "exact",
+   "acc_A": 0.2857142857142857,
+   "acc_A_ci95": [
+    0.0,
+    0.6153846153846154
+   ],
+   "acc_B": 0.7142857142857143,
+   "diff": -0.42857142857142855,
+   "diff_ci95_cluster": [
+    -0.8823529411764706,
+    0.14285714285714285
+   ],
+   "n_A_only": 20,
+   "n_B_only": 80,
+   "p_mcnemar_exact": 1.1159089057251951e-09,
+   "cohens_h": -0.8858220881472778,
+   "n": 140
+  },
+  {
+   "track": "A",
+   "form": "rewrite",
+   "A": "tram_parent_all",
+   "B": "bm25",
+   "match_level": "parent",
+   "acc_A": 0.2857142857142857,
+   "acc_A_ci95": [
+    0.0,
+    0.6153846153846154
+   ],
+   "acc_B": 0.7142857142857143,
+   "diff": -0.42857142857142855,
+   "diff_ci95_cluster": [
+    -0.8823529411764706,
+    0.14285714285714285
+   ],
+   "n_A_only": 20,
+   "n_B_only": 80,
+   "p_mcnemar_exact": 1.1159089057251951e-09,
+   "cohens_h": -0.8858220881472778,
+   "n": 140
+  },
+  {
+   "track": "A",
+   "form": "rewrite",
+   "A": "tram_whole_input_exact_all",
    "B": "bm25",
    "match_level": "exact",
    "acc_A": 0.14285714285714285,
@@ -789,7 +1419,7 @@
   {
    "track": "A",
    "form": "rewrite",
-   "A": "tram_parent_all",
+   "A": "tram_whole_input_parent_all",
    "B": "bm25",
    "match_level": "parent",
    "acc_A": 0.14285714285714285,
@@ -835,6 +1465,29 @@
   {
    "track": "B",
    "form": "indep",
+   "A": "attack_bert_windowed",
+   "B": "bm25",
+   "match_level": "exact",
+   "acc_A": 0.0,
+   "acc_A_ci95": [
+    0.0,
+    0.0
+   ],
+   "acc_B": 0.0,
+   "diff": 0.0,
+   "diff_ci95_cluster": [
+    0.0,
+    0.0
+   ],
+   "n_A_only": 0,
+   "n_B_only": 0,
+   "p_mcnemar_exact": 1.0,
+   "cohens_h": 0.0,
+   "n": 140
+  },
+  {
+   "track": "B",
+   "form": "indep",
    "A": "tram_exact_all",
    "B": "bm25",
    "match_level": "exact",
@@ -877,6 +1530,622 @@
    "p_mcnemar_exact": 1.0,
    "cohens_h": 0.0,
    "n": 140
+  },
+  {
+   "track": "B",
+   "form": "indep",
+   "A": "tram_whole_input_exact_all",
+   "B": "bm25",
+   "match_level": "exact",
+   "acc_A": 0.0,
+   "acc_A_ci95": [
+    0.0,
+    0.0
+   ],
+   "acc_B": 0.0,
+   "diff": 0.0,
+   "diff_ci95_cluster": [
+    0.0,
+    0.0
+   ],
+   "n_A_only": 0,
+   "n_B_only": 0,
+   "p_mcnemar_exact": 1.0,
+   "cohens_h": 0.0,
+   "n": 140
+  },
+  {
+   "track": "B",
+   "form": "indep",
+   "A": "tram_whole_input_parent_all",
+   "B": "bm25",
+   "match_level": "parent",
+   "acc_A": 0.0,
+   "acc_A_ci95": [
+    0.0,
+    0.0
+   ],
+   "acc_B": 0.0,
+   "diff": 0.0,
+   "diff_ci95_cluster": [
+    0.0,
+    0.0
+   ],
+   "n_A_only": 0,
+   "n_B_only": 0,
+   "p_mcnemar_exact": 1.0,
+   "cohens_h": 0.0,
+   "n": 140
+  }
+ ],
+ "diagnostics": [
+  {
+   "version": "tram",
+   "track": "A",
+   "form": "raw",
+   "distinct_top5_over_140": 5,
+   "examples": {
+    "T1110": {
+     "run": "20261014T104641Z",
+     "slot": "S2",
+     "scenario": "S2",
+     "truth": "T1110",
+     "query": "login_attempt event_type, result=failure, identifier=admin, client_ip=172.30.0.1, failure_count=5, window_seconds=30",
+     "top3": [
+      {
+       "technique": "T1027",
+       "score": 0.001861
+      },
+      {
+       "technique": "T1078",
+       "score": 0.000852
+      },
+      {
+       "technique": "T1059.003",
+       "score": 0.00083
+      }
+     ]
+    },
+    "T1190": {
+     "run": "20261014T104641Z",
+     "slot": "S1",
+     "scenario": "S1",
+     "truth": "T1190",
+     "query": "login_attempt event_type, result=success, identifier=\"' OR '1'='1' -- \", client_ip=172.30.0.1, details.authenticated_user_id=1, details.role=user",
+     "top3": [
+      {
+       "technique": "T1027",
+       "score": 0.001851
+      },
+      {
+       "technique": "T1078",
+       "score": 0.000866
+      },
+      {
+       "technique": "T1059.003",
+       "score": 0.000824
+      }
+     ]
+    },
+    "T1070": {
+     "run": "20261014T104641Z",
+     "slot": "S6",
+     "scenario": "S6",
+     "truth": "T1070",
+     "query": "Write to SentinelMesh log directory (file=/var/log/sentinelmesh/test.log process=sh user=fluent container=sentinelmesh-logcollector)",
+     "top3": [
+      {
+       "technique": "T1027",
+       "score": 0.001952
+      },
+      {
+       "technique": "T1059.003",
+       "score": 0.000865
+      },
+      {
+       "technique": "T1078",
+       "score": 0.000827
+      }
+     ]
+    }
+   }
+  },
+  {
+   "version": "tram_whole_input",
+   "track": "A",
+   "form": "raw",
+   "distinct_top5_over_140": 5,
+   "examples": {
+    "T1110": {
+     "run": "20261014T104641Z",
+     "slot": "S2",
+     "scenario": "S2",
+     "truth": "T1110",
+     "query": "login_attempt event_type, result=failure, identifier=admin, client_ip=172.30.0.1, failure_count=5, window_seconds=30",
+     "top3": [
+      {
+       "technique": "T1027",
+       "score": 0.001861
+      },
+      {
+       "technique": "T1078",
+       "score": 0.000852
+      },
+      {
+       "technique": "T1059.003",
+       "score": 0.00083
+      }
+     ]
+    },
+    "T1190": {
+     "run": "20261014T104641Z",
+     "slot": "S1",
+     "scenario": "S1",
+     "truth": "T1190",
+     "query": "login_attempt event_type, result=success, identifier=\"' OR '1'='1' -- \", client_ip=172.30.0.1, details.authenticated_user_id=1, details.role=user",
+     "top3": [
+      {
+       "technique": "T1027",
+       "score": 0.001851
+      },
+      {
+       "technique": "T1078",
+       "score": 0.000866
+      },
+      {
+       "technique": "T1059.003",
+       "score": 0.000824
+      }
+     ]
+    },
+    "T1070": {
+     "run": "20261014T104641Z",
+     "slot": "S6",
+     "scenario": "S6",
+     "truth": "T1070",
+     "query": "Write to SentinelMesh log directory (file=/var/log/sentinelmesh/test.log process=sh user=fluent container=sentinelmesh-logcollector)",
+     "top3": [
+      {
+       "technique": "T1027",
+       "score": 0.001952
+      },
+      {
+       "technique": "T1059.003",
+       "score": 0.000865
+      },
+      {
+       "technique": "T1078",
+       "score": 0.000827
+      }
+     ]
+    }
+   }
+  },
+  {
+   "version": "tram",
+   "track": "A",
+   "form": "title_raw",
+   "distinct_top5_over_140": 5,
+   "examples": {
+    "T1110": {
+     "run": "20261014T104641Z",
+     "slot": "S2",
+     "scenario": "S2",
+     "truth": "T1110",
+     "query": "Brute-Force Login Attempt. login_attempt event_type, result=failure, identifier=admin, client_ip=172.30.0.1, failure_count=5, window_seconds=30",
+     "top3": [
+      {
+       "technique": "T1027",
+       "score": 0.001891
+      },
+      {
+       "technique": "T1078",
+       "score": 0.000856
+      },
+      {
+       "technique": "T1059.003",
+       "score": 0.000847
+      }
+     ]
+    },
+    "T1190": {
+     "run": "20261014T104641Z",
+     "slot": "S1",
+     "scenario": "S1",
+     "truth": "T1190",
+     "query": "SQL Injection Authentication Bypass. login_attempt event_type, result=success, identifier=\"' OR '1'='1' -- \", client_ip=172.30.0.1, details.authenticated_user_id=1, details.role=user",
+     "top3": [
+      {
+       "technique": "T1027",
+       "score": 0.001867
+      },
+      {
+       "technique": "T1078",
+       "score": 0.000878
+      },
+      {
+       "technique": "T1059.003",
+       "score": 0.00083
+      }
+     ]
+    },
+    "T1070": {
+     "run": "20261014T104641Z",
+     "slot": "S6",
+     "scenario": "S6",
+     "truth": "T1070",
+     "query": "SentinelMesh Log Directory Tampering. Write to SentinelMesh log directory (file=/var/log/sentinelmesh/test.log process=sh user=fluent container=sentinelmesh-logcollector)",
+     "top3": [
+      {
+       "technique": "T1027",
+       "score": 0.001888
+      },
+      {
+       "technique": "T1059.003",
+       "score": 0.000872
+      },
+      {
+       "technique": "T1078",
+       "score": 0.000829
+      }
+     ]
+    }
+   }
+  },
+  {
+   "version": "tram_whole_input",
+   "track": "A",
+   "form": "title_raw",
+   "distinct_top5_over_140": 4,
+   "examples": {
+    "T1110": {
+     "run": "20261014T104641Z",
+     "slot": "S2",
+     "scenario": "S2",
+     "truth": "T1110",
+     "query": "Brute-Force Login Attempt. login_attempt event_type, result=failure, identifier=admin, client_ip=172.30.0.1, failure_count=5, window_seconds=30",
+     "top3": [
+      {
+       "technique": "T1027",
+       "score": 0.001891
+      },
+      {
+       "technique": "T1078",
+       "score": 0.000856
+      },
+      {
+       "technique": "T1059.003",
+       "score": 0.000847
+      }
+     ]
+    },
+    "T1190": {
+     "run": "20261014T104641Z",
+     "slot": "S1",
+     "scenario": "S1",
+     "truth": "T1190",
+     "query": "SQL Injection Authentication Bypass. login_attempt event_type, result=success, identifier=\"' OR '1'='1' -- \", client_ip=172.30.0.1, details.authenticated_user_id=1, details.role=user",
+     "top3": [
+      {
+       "technique": "T1027",
+       "score": 0.001797
+      },
+      {
+       "technique": "T1078",
+       "score": 0.000885
+      },
+      {
+       "technique": "T1059.003",
+       "score": 0.000815
+      }
+     ]
+    },
+    "T1070": {
+     "run": "20261014T104641Z",
+     "slot": "S6",
+     "scenario": "S6",
+     "truth": "T1070",
+     "query": "SentinelMesh Log Directory Tampering. Write to SentinelMesh log directory (file=/var/log/sentinelmesh/test.log process=sh user=fluent container=sentinelmesh-logcollector)",
+     "top3": [
+      {
+       "technique": "T1027",
+       "score": 0.001888
+      },
+      {
+       "technique": "T1059.003",
+       "score": 0.000872
+      },
+      {
+       "technique": "T1078",
+       "score": 0.000829
+      }
+     ]
+    }
+   }
+  },
+  {
+   "version": "tram",
+   "track": "A",
+   "form": "rewrite",
+   "distinct_top5_over_140": 9,
+   "examples": {
+    "T1110": {
+     "run": "20261014T104641Z",
+     "slot": "S2",
+     "scenario": "S2",
+     "truth": "T1110",
+     "query": "login_attempt event, repeated failed authentication attempts against the same identifier within a short window, brute force pattern",
+     "top3": [
+      {
+       "technique": "T1566.001",
+       "score": 0.009069
+      },
+      {
+       "technique": "T1027",
+       "score": 0.008349
+      },
+      {
+       "technique": "T1059.003",
+       "score": 0.007045
+      }
+     ]
+    },
+    "T1190": {
+     "run": "20261014T104641Z",
+     "slot": "S1",
+     "scenario": "S1",
+     "truth": "T1190",
+     "query": "login_attempt event, authentication bypassed via SQL injection syntax in the identifier field, result success despite no valid credential",
+     "top3": [
+      {
+       "technique": "T1078",
+       "score": 0.00434
+      },
+      {
+       "technique": "T1562.001",
+       "score": 0.004194
+      },
+      {
+       "technique": "T1090",
+       "score": 0.003227
+      }
+     ]
+    },
+    "T1070": {
+     "run": "20261014T104641Z",
+     "slot": "S6",
+     "scenario": "S6",
+     "truth": "T1070",
+     "query": "unexpected write to the security log directory by a process other than the log service itself, indicator removal, log tampering",
+     "top3": [
+      {
+       "technique": "T1562.001",
+       "score": 0.040965
+      },
+      {
+       "technique": "T1070.004",
+       "score": 0.025012
+      },
+      {
+       "technique": "T1083",
+       "score": 0.015691
+      }
+     ]
+    }
+   }
+  },
+  {
+   "version": "tram_whole_input",
+   "track": "A",
+   "form": "rewrite",
+   "distinct_top5_over_140": 8,
+   "examples": {
+    "T1110": {
+     "run": "20261014T104641Z",
+     "slot": "S2",
+     "scenario": "S2",
+     "truth": "T1110",
+     "query": "login_attempt event, repeated failed authentication attempts against the same identifier within a short window, brute force pattern",
+     "top3": [
+      {
+       "technique": "T1078",
+       "score": 0.023265
+      },
+      {
+       "technique": "T1566.001",
+       "score": 0.013352
+      },
+      {
+       "technique": "T1110",
+       "score": 0.011783
+      }
+     ]
+    },
+    "T1190": {
+     "run": "20261014T104641Z",
+     "slot": "S1",
+     "scenario": "S1",
+     "truth": "T1190",
+     "query": "login_attempt event, authentication bypassed via SQL injection syntax in the identifier field, result success despite no valid credential",
+     "top3": [
+      {
+       "technique": "T1078",
+       "score": 0.007374
+      },
+      {
+       "technique": "T1110",
+       "score": 0.002128
+      },
+      {
+       "technique": "T1090",
+       "score": 0.002037
+      }
+     ]
+    },
+    "T1070": {
+     "run": "20261014T104641Z",
+     "slot": "S6",
+     "scenario": "S6",
+     "truth": "T1070",
+     "query": "unexpected write to the security log directory by a process other than the log service itself, indicator removal, log tampering",
+     "top3": [
+      {
+       "technique": "T1027",
+       "score": 0.006393
+      },
+      {
+       "technique": "T1562.001",
+       "score": 0.005251
+      },
+      {
+       "technique": "T1082",
+       "score": 0.002995
+      }
+     ]
+    }
+   }
+  },
+  {
+   "version": "tram",
+   "track": "B",
+   "form": "indep",
+   "distinct_top5_over_140": 3,
+   "examples": {
+    "T1110": {
+     "run": "20261014T104641Z",
+     "slot": "S2",
+     "scenario": "S2",
+     "truth": "T1110",
+     "query": "service=webapp, event_type=login_attempt, result=failure, identifier=admin, client_ip=172.30.0.1",
+     "top3": [
+      {
+       "technique": "T1027",
+       "score": 0.001757
+      },
+      {
+       "technique": "T1078",
+       "score": 0.000903
+      },
+      {
+       "technique": "T1090",
+       "score": 0.000862
+      }
+     ]
+    },
+    "T1190": {
+     "run": "20261014T104641Z",
+     "slot": "S1",
+     "scenario": "S1",
+     "truth": "T1190",
+     "query": "service=webapp, event_type=login_attempt, result=success, identifier=' OR '1'='1' -- , client_ip=172.30.0.1, details.authenticated_user_id=1, details.role=user",
+     "top3": [
+      {
+       "technique": "T1027",
+       "score": 0.001782
+      },
+      {
+       "technique": "T1078",
+       "score": 0.000895
+      },
+      {
+       "technique": "T1090",
+       "score": 0.00084
+      }
+     ]
+    },
+    "T1070": {
+     "run": "20261014T104641Z",
+     "slot": "S6",
+     "scenario": "S6",
+     "truth": "T1070",
+     "query": "container.name=sentinelmesh-logcollector, fd.name=/var/log/sentinelmesh/test.log, proc.name=sh, user.name=fluent",
+     "top3": [
+      {
+       "technique": "T1027",
+       "score": 0.001851
+      },
+      {
+       "technique": "T1059.003",
+       "score": 0.0009
+      },
+      {
+       "technique": "T1078",
+       "score": 0.000866
+      }
+     ]
+    }
+   }
+  },
+  {
+   "version": "tram_whole_input",
+   "track": "B",
+   "form": "indep",
+   "distinct_top5_over_140": 3,
+   "examples": {
+    "T1110": {
+     "run": "20261014T104641Z",
+     "slot": "S2",
+     "scenario": "S2",
+     "truth": "T1110",
+     "query": "service=webapp, event_type=login_attempt, result=failure, identifier=admin, client_ip=172.30.0.1",
+     "top3": [
+      {
+       "technique": "T1027",
+       "score": 0.001757
+      },
+      {
+       "technique": "T1078",
+       "score": 0.000903
+      },
+      {
+       "technique": "T1090",
+       "score": 0.000862
+      }
+     ]
+    },
+    "T1190": {
+     "run": "20261014T104641Z",
+     "slot": "S1",
+     "scenario": "S1",
+     "truth": "T1190",
+     "query": "service=webapp, event_type=login_attempt, result=success, identifier=' OR '1'='1' -- , client_ip=172.30.0.1, details.authenticated_user_id=1, details.role=user",
+     "top3": [
+      {
+       "technique": "T1027",
+       "score": 0.001782
+      },
+      {
+       "technique": "T1078",
+       "score": 0.000895
+      },
+      {
+       "technique": "T1090",
+       "score": 0.00084
+      }
+     ]
+    },
+    "T1070": {
+     "run": "20261014T104641Z",
+     "slot": "S6",
+     "scenario": "S6",
+     "truth": "T1070",
+     "query": "container.name=sentinelmesh-logcollector, fd.name=/var/log/sentinelmesh/test.log, proc.name=sh, user.name=fluent",
+     "top3": [
+      {
+       "technique": "T1027",
+       "score": 0.001851
+      },
+      {
+       "technique": "T1059.003",
+       "score": 0.0009
+      },
+      {
+       "technique": "T1078",
+       "score": 0.000866
+      }
+     ]
+    }
+   }
   }
  ]
 }
