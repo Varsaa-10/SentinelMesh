@@ -1,0 +1,246 @@
+"""M9: Secondary comparison baselines (ATTACK-BERT and CTID TRAM) on the 140 lab test alerts.
+
+Follows sentinelmesh_x/experiments/m8_dense_and_external.py on Track A (raw, title_raw, rewrite;
+auto KB) and Track B (indep; mitre KB) using the same 140 lab test alerts, technique corpus
+(corpus_full), metrics, and 2-way cluster bootstrap intervals. Does NOT touch E1-E3 captures.
+
+Output: results_x_v4/m9_attackbert_tram_lab.json
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+import time
+from pathlib import Path
+from typing import Any, Dict, List, Sequence, Tuple
+
+import numpy as np
+
+_EXP_DIR = Path(__file__).resolve().parent
+_REPO_ROOT = _EXP_DIR.parents[1]
+for _path in (str(_EXP_DIR), str(_REPO_ROOT)):
+    if _path not in sys.path:
+        sys.path.insert(0, _path)
+
+from m1_common import *  # noqa: E402
+from sentinelmesh_x.baselines.attack_bert import AttackBertRetriever  # noqa: E402
+from sentinelmesh_x.baselines.match import (  # noqa: E402
+    match_rank,
+    parent_technique,
+    study_techniques,
+    technique_coverage,
+)
+from sentinelmesh_x.baselines.tram import CLASSES, TramClassifier  # noqa: E402
+from stats import cluster_bootstrap, paired_report  # noqa: E402
+from tools.fetch_baseline_models import MANIFEST_PATH, verify_manifest  # noqa: E402
+
+
+def _eval_tram_view(
+    ranked_lists: Sequence[Sequence[str]],
+    latencies: Sequence[float],
+    eval_indices: Sequence[int],
+    all_rows: Sequence[Dict[str, Any]],
+    level: str,
+) -> Tuple[Dict[str, Any], np.ndarray]:
+    eval_rows = [all_rows[i] for i in eval_indices]
+    ranks: List[int] = []
+    preds: List[str] = []
+    truths: List[str] = []
+    for i in eval_indices:
+        ranked = ranked_lists[i]
+        truth = all_rows[i]["truth"]
+        ranks.append(match_rank(ranked, truth, level=level))
+        if level == "parent":
+            preds.append(parent_technique(ranked[0]))
+            truths.append(parent_technique(truth))
+        else:
+            preds.append(ranked[0])
+            truths.append(truth)
+    hits = np.array([k == 1 for k in ranks], float)
+    lo, hi = cluster_bootstrap(hits, eval_rows, b=1000)
+    med_ms = 1000.0 * float(np.median([latencies[i] for i in eval_indices]))
+    metrics = metrics_from_ranks(ranks, preds, truths)
+    return (
+        {
+            **metrics,
+            "P@1_ci95_cluster": [lo, hi],
+            "median_query_ms": med_ms,
+        },
+        hits.astype(int),
+    )
+
+
+def main() -> int:
+    t0 = time.time()
+    out_dir = ROOT / "results_x_v4"
+    out_dir.mkdir(exist_ok=True)
+
+    manifest = verify_manifest(MANIFEST_PATH)
+
+    S = alert_sets()
+    [attach_trackb(S[k]) for k in S]
+    test = S["test"]
+    runs = sorted({r["run"] for r in test})
+
+    study_cov = technique_coverage(study_techniques(), CLASSES)
+    lab_cov = technique_coverage(sorted({r["truth"] for r in test}), CLASSES)
+
+    exact_set = set(CLASSES)
+    parent_set = {parent_technique(c) for c in CLASSES}
+    exact_cov_idx = [i for i, r in enumerate(test) if r["truth"] in exact_set]
+    parent_cov_idx = [i for i, r in enumerate(test) if parent_technique(r["truth"]) in parent_set]
+    all_idx = list(range(len(test)))
+
+    tram = TramClassifier(max_length=512)
+    ab_by_cond: Dict[str, AttackBertRetriever] = {}
+    corpus_ids_by_cond: Dict[str, List[str]] = {}
+    for cond in ("auto", "mitre"):
+        recs = make_records(build_raw_condition("corpus_full", cond), use_mitre_sigs=True)
+        ids = [r.id for r in recs]
+        corpus_ids_by_cond[cond] = ids
+        ab_by_cond[cond] = AttackBertRetriever([r.text for r in recs], ids, device="cpu")
+
+    ab_fc = manifest["functional_checks"]["attack_bert"]
+    ab_probe_cos = ab_by_cond["auto"].cosine(ab_fc["sentence_a"], ab_fc["sentence_b"])
+    assert abs(ab_probe_cos - ab_fc["cosine"]) < 1e-4, (ab_probe_cos, ab_fc["cosine"])
+
+    results: Dict[str, Any] = {
+        "models_manifest": {
+            "attack_bert": {
+                "repo": manifest["models"]["attack-bert"]["repo"],
+                "revision": manifest["models"]["attack-bert"]["revision"],
+                "max_seq_length": ab_by_cond["auto"].max_seq_length,
+                "functional_check_cosine": round(ab_probe_cos, 6),
+                "pytorch_model_sha256": manifest["models"]["attack-bert"]["files"]["pytorch_model.bin"]["sha256"],
+            },
+            "tram": {
+                "source_url": manifest["models"]["tram-multi-label"]["source_url"],
+                "revision": manifest["models"]["tram-multi-label"]["revision"],
+                "classes_source_commit": manifest["models"]["tram-multi-label"]["classes_source_commit"],
+                "tokenizer_repo": manifest["models"]["scibert-tokenizer"]["repo"],
+                "tokenizer_revision": manifest["models"]["scibert-tokenizer"]["revision"],
+                "max_length": tram.max_length,
+                "num_classes": len(CLASSES),
+                "pytorch_model_sha256": manifest["models"]["tram-multi-label"]["files"]["pytorch_model.bin"]["sha256"],
+            },
+        },
+        "tram_coverage_25_study_techniques": study_cov,
+        "tram_coverage_8_lab_test_techniques": lab_cov,
+        "n_test_alerts": len(test),
+        "n_captures": len(runs),
+        "n_tram_covered_exact": len(exact_cov_idx),
+        "n_tram_covered_parent": len(parent_cov_idx),
+        "rows": [],
+        "paired_vs_bm25": [],
+    }
+
+    settings = [
+        ("A", "raw", "auto"),
+        ("A", "title_raw", "auto"),
+        ("A", "rewrite", "auto"),
+        ("B", "indep", "mitre"),
+    ]
+
+    for track, form, cond in settings:
+        ids = corpus_ids_by_cond[cond]
+        ab = ab_by_cond[cond]
+        if track == "B":
+            ix = make_index_B("corpus_full")
+            qs = [r["qB"] for r in test]
+        else:
+            ix = make_index("corpus_full", cond)
+            qs = [r["queries"][form] for r in test]
+
+        # Recompute BM25 ranks for paired comparison (exact match to m8_dense_lab.json)
+        bm_ranks = [
+            rank_of_truth([ids[i] for i in np.argsort(-ix.bm.scores(q))], r["truth"], "corpus_full")
+            for q, r in zip(qs, test)
+        ]
+        bm_hits = np.array([k == 1 for k in bm_ranks], int)
+
+        # 1. ATTACK-BERT
+        ab_lat, ab_rk, ab_pr = [], [], []
+        for q, r in zip(qs, test):
+            t = time.perf_counter()
+            order = ab.rank(q)
+            ab_lat.append(time.perf_counter() - t)
+            ab_rk.append(rank_of_truth(order, r["truth"], "corpus_full"))
+            ab_pr.append(order[0])
+        ab_hits = np.array([k == 1 for k in ab_rk], float)
+        ab_lo, ab_hi = cluster_bootstrap(ab_hits, test, b=1000)
+        results["rows"].append(
+            {
+                "track": track,
+                "form": form,
+                "kb": cond,
+                "method": "attack_bert",
+                "match_level": "exact",
+                "scope": "all",
+                **metrics_from_ranks(ab_rk, ab_pr, [r["truth"] for r in test]),
+                "P@1_ci95_cluster": [ab_lo, ab_hi],
+                "median_query_ms": 1000.0 * float(np.median(ab_lat)),
+            }
+        )
+        results["paired_vs_bm25"].append(
+            {
+                "track": track,
+                "form": form,
+                "A": "attack_bert",
+                "B": "bm25",
+                "match_level": "exact",
+                **paired_report(ab_hits.astype(int), bm_hits, test),
+            }
+        )
+
+        # 2. TRAM (run inference once per query, score exact/parent x all/covered)
+        tram_ranked: List[List[str]] = []
+        tram_lat: List[float] = []
+        for q in qs:
+            t = time.perf_counter()
+            ranked_pairs = tram.rank(q)
+            tram_lat.append(time.perf_counter() - t)
+            tram_ranked.append([tech for tech, _score in ranked_pairs])
+
+        for level, cov_idx in (("exact", exact_cov_idx), ("parent", parent_cov_idx)):
+            for scope, idx_list in (("all", all_idx), ("covered", cov_idx)):
+                metrics, tram_hits = _eval_tram_view(tram_ranked, tram_lat, idx_list, test, level)
+                results["rows"].append(
+                    {
+                        "track": track,
+                        "form": form,
+                        "kb": cond,
+                        "method": f"tram_{level}_{scope}",
+                        "base_method": "tram",
+                        "match_level": level,
+                        "scope": scope,
+                        **metrics,
+                    }
+                )
+                if scope == "all":
+                    results["paired_vs_bm25"].append(
+                        {
+                            "track": track,
+                            "form": form,
+                            "A": f"tram_{level}_all",
+                            "B": "bm25",
+                            "match_level": level,
+                            **paired_report(tram_hits, bm_hits, test),
+                        }
+                    )
+
+        summary = {
+            r["method"]: round(r["P@1"], 3)
+            for r in results["rows"]
+            if r["track"] == track and r["form"] == form
+        }
+        print(track, form, summary, round(time.time() - t0, 1), "s", flush=True)
+
+    out_path = out_dir / "m9_attackbert_tram_lab.json"
+    out_path.write_text(json.dumps(results, indent=1, default=str) + "\n", encoding="utf-8")
+    print(f"Wrote {out_path} ({len(results['rows'])} rows) in {time.time() - t0:.1f}s")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

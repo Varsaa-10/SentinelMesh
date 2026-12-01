@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "models": {
+    "attack-bert": {
+      "source_type": "huggingface",
+      "repo": "basel/ATTACK-BERT",
+      "url": "https://huggingface.co/basel/ATTACK-BERT",
+      "revision": "81e30f983a822c606825507b63ae318a6830a8a2",
+      "license": "Apache-2.0",
+      "local_dir": "models/attack-bert",
+      "max_seq_length": 384,
+      "files": {
+        "1_Pooling/config.json": {
+          "sha256": "a37f83ada23e7887be6b88f4998927dbeac0038af301553c7cd5461413bf1a56",
+          "size_bytes": 190
+        },
+        "config.json": {
+          "sha256": "2f3102e59df47ad04db089cb3e2e4c45890cfbd97ee0fed6fb820fccfa2c83e3",
+          "size_bytes": 655
+        },
+        "config_sentence_transformers.json": {
+          "sha256": "061ca9d39661d6c6d6de5ba27f79a1cd5770ea247f8d46412a68a498dc5ac9f3",
+          "size_bytes": 116
+        },
+        "modules.json": {
+          "sha256": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf",
+          "size_bytes": 349
+        },
+        "pytorch_model.bin": {
+          "sha256": "4060a0bfecefa4b7afe028f7e4318d6f522e77f53b2842edc81e29f657acafa0",
+          "size_bytes": 438016493
+        },
+        "README.md": {
+          "sha256": "0d778b6273200d2f511976a471029e53339713ff23e06a1d87ddb9b6b2e4fd0b",
+          "size_bytes": 1196
+        },
+        "sentence_bert_config.json": {
+          "sha256": "cabfacded9272091a06ff595a46ef027a76ddf4ac9e77d0fcf11c605748f1667",
+          "size_bytes": 53
+        },
+        "special_tokens_map.json": {
+          "sha256": "15a9b70f6a5defe4feac823a82e6412e5d5bfd8eab09d8dbcf5ac241f14a7756",
+          "size_bytes": 280
+        },
+        "tokenizer.json": {
+          "sha256": "46fb1f735006f52c1f9744bb05f7bc1544ec8475955af30396212c7737558d1e",
+          "size_bytes": 710932
+        },
+        "tokenizer_config.json": {
+          "sha256": "d7f8e5287fa58c9e93a1a8e2deee1846df44cc2b2ffafc9c8a386c6b91ee3e77",
+          "size_bytes": 455
+        },
+        "vocab.txt": {
+          "sha256": "dbd90cb94e2247bd4d4ccaecbf616d2290e66691d7d5e5bb81f063c2d0649ada",
+          "size_bytes": 231536
+        }
+      }
+    },
+    "tram-multi-label": {
+      "source_type": "url",
+      "source_url": "https://ctidtram.blob.core.windows.net/tram-models/multi-label-20230803/",
+      "revision": "multi-label-20230803",
+      "classes_source_repo": "https://github.com/center-for-threat-informed-defense/tram",
+      "classes_source_commit": "f29793d8d665f7f552898696e00065ef24a29a20",
+      "classes_source_notebook": "https://raw.githubusercontent.com/center-for-threat-informed-defense/tram/f29793d8d665f7f552898696e00065ef24a29a20/user_notebooks/predict_multi_label.ipynb",
+      "license": "Apache-2.0",
+      "local_dir": "models/tram-multi-label",
+      "max_length": 512,
+      "num_classes": 50,
+      "files": {
+        "config.json": {
+          "sha256": "52c38862e0f764635bde40a00e285ebb943ab8853d972d8c371212293fb2d4cd",
+          "size_bytes": 2806
+        },
+        "pytorch_model.bin": {
+          "sha256": "e8c7d42ddb712c4d2bcc0337420b3447d85ac3d78cfba8112e42db82eb683fbe",
+          "size_bytes": 439900469
+        }
+      }
+    },
+    "scibert-tokenizer": {
+      "source_type": "huggingface",
+      "repo": "allenai/scibert_scivocab_uncased",
+      "url": "https://huggingface.co/allenai/scibert_scivocab_uncased",
+      "revision": "24f92d32b1bfb0bcaf9ab193ff3ad01e87732fc1",
+      "local_dir": "models/scibert-tokenizer",
+      "files": {
+        "config.json": {
+          "sha256": "488e7dbd68e27a38337ecb16358810da6df4226ac3b8880a0fde44bfdc37ccf0",
+          "size_bytes": 385
+        },
+        "vocab.txt": {
+          "sha256": "f0a650346e51ede8996710f79ba65d83fdb8da05b159f17037b74ba4e3a36c6f",
+          "size_bytes": 227845
+        }
+      }
+    }
+  },
+  "functional_checks": {
+    "attack_bert": {
+      "sentence_a": "Execute SQL injection payload against web login form to extract user credentials.",
+      "sentence_b": "Exploit public-facing web application SQL vulnerability to dump authentication database.",
+      "cosine": 0.719877
+    },
+    "tram": {
+      "source_dataset": "https://raw.githubusercontent.com/center-for-threat-informed-defense/tram/f29793d8d665f7f552898696e00065ef24a29a20/data/tram2-data/multi_label.json",
+      "hits": 3,
+      "total": 3,
+      "examples": [
+        {
+          "sentence": "The malware is a DLL that is launched using rundll32.exe: \u201cC:\\Windows\\perfc.dat\u201d,#1 18",
+          "labels": [
+            "T1218.011"
+          ],
+          "top1_prediction": "T1218.011",
+          "top1_score": 0.57424,
+          "top3_predictions": [
+            {
+              "technique": "T1218.011",
+              "score": 0.57424
+            },
+            {
+              "technique": "T1055",
+              "score": 0.120574
+            },
+            {
+              "technique": "T1574.002",
+              "score": 0.073056
+            }
+          ],
+          "top1_in_labels": true
+        },
+        {
+          "sentence": "Server service, which both enforces security policies and acts as the security package manager for the LSA This file extracts credentials from LSASS similar to Mimikatz.",
+          "labels": [
+            "T1003.001"
+          ],
+          "top1_prediction": "T1003.001",
+          "top1_score": 0.772256,
+          "top3_predictions": [
+            {
+              "technique": "T1003.001",
+              "score": 0.772256
+            },
+            {
+              "technique": "T1078",
+              "score": 0.073724
+            },
+            {
+              "technique": "T1552.001",
+              "score": 0.062637
+            }
+          ],
+          "top1_in_labels": true
+        },
+        {
+          "sentence": "The following command will execute on the remote as the specified user: C:\\Windows\\system32\\wbem\\wmic.exe /node:\u201d<server name>\u201d /user:\u201d<username>\u201d",
+          "labels": [
+            "T1047"
+          ],
+          "top1_prediction": "T1047",
+          "top1_score": 0.513736,
+          "top3_predictions": [
+            {
+              "technique": "T1047",
+              "score": 0.513736
+            },
+            {
+              "technique": "T1053.005",
+              "score": 0.050676
+            },
+            {
+              "technique": "T1082",
+              "score": 0.047416
+            }
+          ],
+          "top1_in_labels": true
+        }
+      ]
+    }
+  }
+}
