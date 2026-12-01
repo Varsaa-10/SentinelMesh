@@ -54,36 +54,38 @@ Firing criterion: `>= 1` alert inside scenario window with `attribution == "atta
 
 ## 2. P2 — Benign-Only False Alarms
 
-- **Benign duration field**: `baseline1_results.json:benign_minutes` (`60.0 min = 1.00 h` per benign-only run, `2.00 h` per environment).
+- **Primary rate denominator**: `baseline1_results.json:benign_minutes` (`60.0 min = 1.00 h` per benign-only capture, `2.00 h` per environment).
+- **Secondary per-1,000-benign-action denominator**: Count entries in benign_actions.jsonl whose 'action' field is not in {'pause', 'resume'}.
+- **Unit and intervals**: unit is `captures` (`n = 2` benign-only captures per environment). Each capture's rate and the **range across the two captures** are reported as the main figures; the pooled Poisson interval is kept alongside and labelled **within-capture Poisson interval (ignores capture-to-capture variation)**.
 - Every alert in benign-only captures counts in **Total**, with **Container**, **Host**, **Infrastructure** (clause breakdown), and **Non-Infrastructure** reported alongside.
 
 ### 2.1 Per-Capture Benign-Only Summary
 
-| Env | Run ID | Duration (min) | Action span (min) | Total alerts | Rate (/h) | Container | Host | Infrastructure | Non-Infra |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| E1 | 20261119T150140Z | 60.0 | 58.17 | 286 | 286.0 | 28 | 258 | 0 | 286 |
-| E1 | 20261119T161621Z | 60.0 | 56.68 | 434 | 434.0 | 46 | 388 | 0 | 434 |
-| E2 | 20261129T183034Z | 60.0 | 59.88 | 568 | 568.0 | 60 | 508 | 0 | 568 |
-| E2 | 20261129T193303Z | 60.0 | 59.88 | 570 | 570.0 | 59 | 511 | 0 | 570 |
-| E3 | 20261130T201906Z | 60.0 | 59.95 | 21043 | 21043.0 | 1884 | 19159 | 20590 | 453 |
-| E3 | 20261130T212449Z | 60.0 | 59.98 | 21117 | 21117.0 | 2014 | 19103 | 20620 | 497 |
+| Env | Run ID | Duration (min) | Benign actions | Action span (min) | Total alerts | Rate (/h) | Rate (/1k actions) | Container | Host | Infrastructure | Non-Infra |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| E1 | 20261119T150140Z | 60.0 | 817 | 58.17 | 286 | 286.0 | 350.1 | 28 | 258 | 0 | 286 |
+| E1 | 20261119T161621Z | 60.0 | 1235 | 56.68 | 434 | 434.0 | 351.4 | 46 | 388 | 0 | 434 |
+| E2 | 20261129T183034Z | 60.0 | 1686 | 59.88 | 568 | 568.0 | 336.9 | 60 | 508 | 0 | 568 |
+| E2 | 20261129T193303Z | 60.0 | 1680 | 59.88 | 570 | 570.0 | 339.3 | 59 | 511 | 0 | 570 |
+| E3 | 20261130T201906Z | 60.0 | 1669 | 59.95 | 21043 | 21043.0 | 12608.1 | 1884 | 19159 | 20590 | 453 |
+| E3 | 20261130T212449Z | 60.0 | 1676 | 59.98 | 21117 | 21117.0 | 12599.6 | 2014 | 19103 | 20620 | 497 |
 
 ### 2.2 Per-Rule & Environment Benign-Only Breakdown (2.0 h per env)
 
-| Env | Rule (`title`) | Total | Rate (/h) [95% Poisson CI] | Action-span rate (/h) | Container | Host | Infra total (cont / host) | Clauses | Non-Infra |
-|---|---|---:|---|---:|---:|---:|---|---|---:|
-| E1 | Unexpected UDP Traffic | 683 | 341.5 [316.4, 368.1] | 356.8 | 37 | 646 | 0 (0 / 0) | - | 683 |
-| E1 | Launch Package Management Process in Container | 37 | 18.5 [13.0, 25.5] | 19.3 | 37 | 0 | 0 (0 / 0) | - | 37 |
-| E1 | **TOTAL** | 720 | 360.0 [334.2, 387.3] | 376.1 | 74 | 646 | 0 (0 / 0) | - | 720 |
-| E2 | Unexpected UDP Traffic | 1075 | 537.5 [505.8, 570.6] | 538.5 | 59 | 1016 | 0 (0 / 0) | - | 1075 |
-| E2 | Launch Package Management Process in Container | 60 | 30.0 [22.9, 38.6] | 30.1 | 60 | 0 | 0 (0 / 0) | - | 60 |
-| E2 | Write below etc | 3 | 1.5 [0.3, 4.4] | 1.5 | 0 | 3 | 0 (0 / 0) | - | 3 |
-| E2 | **TOTAL** | 1138 | 569.0 [536.4, 603.0] | 570.1 | 119 | 1019 | 0 (0 / 0) | - | 1138 |
-| E3 | Change thread namespace | 39375 | 19687.5 [19493.5, 19882.9] | 19698.4 | 1944 | 37431 | 39375 (1944 / 37431) | runtime_process:39375 | 0 |
-| E3 | SentinelMesh Unexpected Outbound Connection | 1835 | 917.5 [876.0, 960.5] | 918.0 | 1835 | 0 | 1835 (1835 / 0) | gateway_dns:1835 | 0 |
-| E3 | Unexpected UDP Traffic | 890 | 445.0 [416.2, 475.2] | 445.2 | 59 | 831 | 0 (0 / 0) | - | 890 |
-| E3 | Launch Package Management Process in Container | 60 | 30.0 [22.9, 38.6] | 30.0 | 60 | 0 | 0 (0 / 0) | - | 60 |
-| E3 | **TOTAL** | 42160 | 21080.0 [20879.3, 21282.2] | 21091.7 | 3898 | 38262 | 41210 (3779 / 37431) | gateway_dns:1835, runtime_process:39375 | 950 |
+| Env | Rule (`title`) | Total | Pooled (/h) | Per-capture (/h) [capture range] | Within-capture Poisson 95% CI (/h; ignores capture-to-capture variation) | Pooled (/1k act) | Per-capture (/1k act) [capture range] | Container | Host | Infra total (cont/host; clauses) | Non-Infra |
+|---|---|---:|---:|---|---|---:|---|---:|---:|---|---:|
+| E1 | Unexpected UDP Traffic | 683 | 341.5 | 272.0, 411.0 [272.0–411.0] | [316.4, 368.1] | 332.8 | 332.9, 332.8 [332.8–332.9] | 37 | 646 | 0 (0/0; -) | 683 |
+| E1 | Launch Package Management Process in Container | 37 | 18.5 | 14.0, 23.0 [14.0–23.0] | [13.0, 25.5] | 18.0 | 17.1, 18.6 [17.1–18.6] | 37 | 0 | 0 (0/0; -) | 37 |
+| E1 | **TOTAL** | 720 | 360.0 | 286.0, 434.0 [286.0–434.0] | [334.2, 387.3] | 350.9 | 350.1, 351.4 [350.1–351.4] | 74 | 646 | 0 (0/0; -) | 720 |
+| E2 | Unexpected UDP Traffic | 1075 | 537.5 | 536.0, 539.0 [536.0–539.0] | [505.8, 570.6] | 319.4 | 317.9, 320.8 [317.9–320.8] | 59 | 1016 | 0 (0/0; -) | 1075 |
+| E2 | Launch Package Management Process in Container | 60 | 30.0 | 30.0, 30.0 [30.0–30.0] | [22.9, 38.6] | 17.8 | 17.8, 17.9 [17.8–17.9] | 60 | 0 | 0 (0/0; -) | 60 |
+| E2 | Write below etc | 3 | 1.5 | 2.0, 1.0 [1.0–2.0] | [0.3, 4.4] | 0.9 | 1.2, 0.6 [0.6–1.2] | 0 | 3 | 0 (0/0; -) | 3 |
+| E2 | **TOTAL** | 1138 | 569.0 | 568.0, 570.0 [568.0–570.0] | [536.4, 603.0] | 338.1 | 336.9, 339.3 [336.9–339.3] | 119 | 1019 | 0 (0/0; -) | 1138 |
+| E3 | Change thread namespace | 39375 | 19687.5 | 19674.0, 19701.0 [19674.0–19701.0] | [19493.5, 19882.9] | 11771.3 | 11787.9, 11754.8 [11754.8–11787.9] | 1944 | 37431 | 39375 (1944/37431; runtime_process:39375) | 0 |
+| E3 | SentinelMesh Unexpected Outbound Connection | 1835 | 917.5 | 916.0, 919.0 [916.0–919.0] | [876.0, 960.5] | 548.6 | 548.8, 548.3 [548.3–548.8] | 1835 | 0 | 1835 (1835/0; gateway_dns:1835) | 0 |
+| E3 | Unexpected UDP Traffic | 890 | 445.0 | 423.0, 467.0 [423.0–467.0] | [416.2, 475.2] | 266.1 | 253.4, 278.6 [253.4–278.6] | 59 | 831 | 0 (0/0; -) | 890 |
+| E3 | Launch Package Management Process in Container | 60 | 30.0 | 30.0, 30.0 [30.0–30.0] | [22.9, 38.6] | 17.9 | 18.0, 17.9 [17.9–18.0] | 60 | 0 | 0 (0/0; -) | 60 |
+| E3 | **TOTAL** | 42160 | 21080.0 | 21043.0, 21117.0 [21043.0–21117.0] | [20879.3, 21282.2] | 12603.9 | 12608.1, 12599.6 [12599.6–12608.1] | 3898 | 38262 | 41210 (3779/37431; gateway_dns:1835, runtime_process:39375) | 950 |
 
 ### 2.3 Non-Scenario Alerts in Attack Captures (18 runs)
 

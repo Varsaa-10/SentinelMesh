@@ -253,23 +253,38 @@ def test_p2_counts_all_alerts_and_splits_host_container_infra() -> None:
                 "event": {"container.name": "host"},
             },
         ]
-        b_runs.append(
-            _synthetic_run(
-                f"b_{env}",
-                env,
-                "172.30.0.0/16",
-                alerts=alerts,
-                windows={},
-                run_type="benign-only",
-                benign_minutes=30.0,
-            )
+        b_run = _synthetic_run(
+            f"b_{env}",
+            env,
+            "172.30.0.0/16",
+            alerts=alerts,
+            windows={},
+            run_type="benign-only",
+            benign_minutes=30.0,
         )
+        # 500 real benign actions + 2 pause/resume control markers (must be excluded -> 500).
+        b_run = LoadedRun(
+            **{
+                **b_run.__dict__,
+                "benign_actions": (
+                    [{"action": "correct_login"}] * 500
+                    + [{"action": "pause"}, {"action": "resume"}]
+                ),
+            }
+        )
+        b_runs.append(b_run)
     ds = LoadedDataset(runs=b_runs, excluded_runs=[], ground_truth=gt, checksum_verified_count=0)
     p2 = compute_p2(ds)
     tot_e1 = p2["by_env"]["E1"]["total"]
     assert tot_e1["hours"] == 0.5
+    assert tot_e1["benign_actions"] == 500
     assert tot_e1["total"] == 3
     assert tot_e1["rate_per_hour"] == 6.0
+    assert tot_e1["rate_per_1k_actions"] == 6.0
+    assert tot_e1["rate_per_hour_capture_range"] == [6.0, 6.0]
+    assert tot_e1["rate_per_1k_actions_capture_range"] == [6.0, 6.0]
+    assert "within-capture Poisson interval" in tot_e1["within_capture_poisson_ci95_label"]
+    assert len(tot_e1["within_capture_poisson_ci95"]) == 2
     assert tot_e1["container"] == 1
     assert tot_e1["host"] == 2
     assert tot_e1["infrastructure_total"] == 1
@@ -277,3 +292,56 @@ def test_p2_counts_all_alerts_and_splits_host_container_infra() -> None:
     assert tot_e1["non_infrastructure_total"] == 2
     assert is_host_alert({"service": "host", "event": {}}) is True
     assert is_host_alert({"service": "webapp", "event": {"container.name": "smx-webapp"}}) is False
+
+
+def test_p2_capture_ranges_and_per_1k_actions_across_two_captures() -> None:
+    gt = {"scenarios": {}}
+    runs: List[LoadedRun] = []
+    # E1 has 2 captures with different volumes: 4 alerts/1h/400 actions and 6 alerts/1h/600 actions.
+    configs = [
+        ("E1", "c1", 4, 400),
+        ("E1", "c2", 6, 600),
+        ("E2", "c3", 2, 500),
+        ("E3", "c4", 2, 500),
+    ]
+    for env, rid, n_alerts, n_actions in configs:
+        base = _synthetic_run(
+            rid,
+            env,
+            "172.30.0.0/16",
+            alerts=[
+                {
+                    "title": "Unexpected UDP Traffic",
+                    "attribution": "benign",
+                    "service": "host",
+                    "event": {"container.name": "host"},
+                }
+            ]
+            * n_alerts,
+            windows={},
+            run_type="benign-only",
+            benign_minutes=60.0,
+        )
+        runs.append(
+            LoadedRun(
+                **{
+                    **base.__dict__,
+                    "benign_actions": (
+                        [{"action": "correct_login"}] * n_actions
+                        + [{"action": "pause"}, {"action": "resume"}] * 3
+                    ),
+                }
+            )
+        )
+    ds = LoadedDataset(runs=runs, excluded_runs=[], ground_truth=gt, checksum_verified_count=0)
+    p2 = compute_p2(ds)
+    e1 = p2["by_env"]["E1"]["total"]
+    assert e1["hours"] == 2.0
+    assert e1["benign_actions"] == 1000
+    assert e1["total"] == 10
+    assert e1["rate_per_hour"] == 5.0
+    assert e1["capture_rates_per_hour"] == [4.0, 6.0]
+    assert e1["rate_per_hour_capture_range"] == [4.0, 6.0]
+    assert e1["rate_per_1k_actions"] == 10.0
+    assert e1["capture_rates_per_1k_actions"] == [10.0, 10.0]
+    assert e1["rate_per_1k_actions_capture_range"] == [10.0, 10.0]

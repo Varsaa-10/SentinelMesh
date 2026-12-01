@@ -207,7 +207,18 @@ def _render_summary_md(
     # P2 Benign-Only
     lines.append("## 2. P2 — Benign-Only False Alarms")
     lines.append("")
-    lines.append(f"- **Benign duration field**: `{p2['duration_source_field']}` (`60.0 min = 1.00 h` per benign-only run, `2.00 h` per environment).")
+    lines.append(
+        f"- **Primary rate denominator**: `{p2['duration_source_field']}` "
+        "(`60.0 min = 1.00 h` per benign-only capture, `2.00 h` per environment)."
+    )
+    lines.append(
+        f"- **Secondary per-1,000-benign-action denominator**: {p2['benign_action_count_rule']}"
+    )
+    lines.append(
+        "- **Unit and intervals**: unit is `captures` (`n = 2` benign-only captures per environment). "
+        "Each capture's rate and the **range across the two captures** are reported as the main figures; "
+        f"the pooled Poisson interval is kept alongside and labelled **{p2['poisson_interval_label']}**."
+    )
     lines.append(
         "- Every alert in benign-only captures counts in **Total**, with **Container**, **Host**, "
         "**Infrastructure** (clause breakdown), and **Non-Infrastructure** reported alongside."
@@ -216,13 +227,15 @@ def _render_summary_md(
     lines.append("### 2.1 Per-Capture Benign-Only Summary")
     lines.append("")
     lines.append(
-        "| Env | Run ID | Duration (min) | Action span (min) | Total alerts | Rate (/h) | Container | Host | Infrastructure | Non-Infra |"
+        "| Env | Run ID | Duration (min) | Benign actions | Action span (min) | Total alerts | "
+        "Rate (/h) | Rate (/1k actions) | Container | Host | Infrastructure | Non-Infra |"
     )
-    lines.append("|---|---|---:|---:|---:|---:|---:|---:|---:|---:|")
+    lines.append("|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
     for c in p2["benign_only_captures"]:
         lines.append(
-            f"| {c['env']} | {c['run_id']} | {c['benign_minutes']:.1f} | {c['action_span_minutes']:.2f} | "
-            f"{c['total']} | {c['rate_per_hour']:.1f} | {c['container']} | {c['host']} | "
+            f"| {c['env']} | {c['run_id']} | {c['benign_minutes']:.1f} | {c['benign_actions']} | "
+            f"{c['action_span_minutes']:.2f} | {c['total']} | {c['rate_per_hour']:.1f} | "
+            f"{c['rate_per_1k_actions']:.1f} | {c['container']} | {c['host']} | "
             f"{c['infrastructure_total']} | {c['non_infrastructure_total']} |"
         )
     lines.append("")
@@ -230,20 +243,28 @@ def _render_summary_md(
     lines.append("### 2.2 Per-Rule & Environment Benign-Only Breakdown (2.0 h per env)")
     lines.append("")
     lines.append(
-        "| Env | Rule (`title`) | Total | Rate (/h) [95% Poisson CI] | Action-span rate (/h) | "
-        "Container | Host | Infra total (cont / host) | Clauses | Non-Infra |"
+        "| Env | Rule (`title`) | Total | Pooled (/h) | Per-capture (/h) [capture range] | "
+        "Within-capture Poisson 95% CI (/h; ignores capture-to-capture variation) | "
+        "Pooled (/1k act) | Per-capture (/1k act) [capture range] | "
+        "Container | Host | Infra total (cont/host; clauses) | Non-Infra |"
     )
-    lines.append("|---|---|---:|---|---:|---:|---:|---|---|---:|")
+    lines.append("|---|---|---:|---:|---|---|---:|---|---:|---:|---|---:|")
     for r in p2["rule_rows"]:
         clauses_s = ", ".join(f"{k}:{v}" for k, v in r["infrastructure_clauses"].items()) or "-"
         title_fmt = f"**{r['rule_title']}**" if r["rule_title"] == "TOTAL" else r["rule_title"]
-        ci_s = f"{r['rate_per_hour']:.1f} [{r['rate_ci95'][0]:.1f}, {r['rate_ci95'][1]:.1f}]"
-        span_r = f"{r['rate_per_hour_action_span']:.1f}" if r["rate_per_hour_action_span"] is not None else "-"
+        rates_h_s = ", ".join(f"{x:.1f}" for x in r["capture_rates_per_hour"])
+        rng_h = r["rate_per_hour_capture_range"]
+        cap_h_s = f"{rates_h_s} [{rng_h[0]:.1f}–{rng_h[1]:.1f}]"
+        poi_s = f"[{r['within_capture_poisson_ci95'][0]:.1f}, {r['within_capture_poisson_ci95'][1]:.1f}]"
+        rates_1k_s = ", ".join(f"{x:.1f}" for x in r["capture_rates_per_1k_actions"])
+        rng_1k = r["rate_per_1k_actions_capture_range"]
+        cap_1k_s = f"{rates_1k_s} [{rng_1k[0]:.1f}–{rng_1k[1]:.1f}]"
         lines.append(
-            f"| {r['env']} | {title_fmt} | {r['total']} | {ci_s} | {span_r} | "
+            f"| {r['env']} | {title_fmt} | {r['total']} | {r['rate_per_hour']:.1f} | "
+            f"{cap_h_s} | {poi_s} | {r['rate_per_1k_actions']:.1f} | {cap_1k_s} | "
             f"{r['container']} | {r['host']} | "
-            f"{r['infrastructure_total']} ({r['infrastructure_container']} / {r['infrastructure_host']}) | "
-            f"{clauses_s} | {r['non_infrastructure_total']} |"
+            f"{r['infrastructure_total']} ({r['infrastructure_container']}/{r['infrastructure_host']}; {clauses_s}) | "
+            f"{r['non_infrastructure_total']} |"
         )
     lines.append("")
 

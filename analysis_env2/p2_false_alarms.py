@@ -12,6 +12,11 @@ from analysis_env2.stats_utils import exact_poisson_rate_ci
 
 ENVS: Tuple[str, ...] = ("E1", "E2", "E3")
 DURATION_SOURCE_FIELD = "baseline1_results.json:benign_minutes"
+EXCLUDED_BENIGN_ACTIONS: Tuple[str, ...] = ("pause", "resume")
+BENIGN_ACTION_COUNT_RULE = (
+    "Count entries in benign_actions.jsonl whose 'action' field is not in {'pause', 'resume'}."
+)
+POISSON_INTERVAL_LABEL = "within-capture Poisson interval (ignores capture-to-capture variation)"
 
 ATTACK_NON_SCENARIO_ATTRIBUTIONS: Tuple[str, ...] = (
     "benign",
@@ -40,22 +45,30 @@ def _parse_ts(ts: str) -> datetime:
     return datetime.fromisoformat(ts)
 
 
+def count_benign_actions(run: LoadedRun) -> int:
+    """Count benign actions from benign_actions.jsonl excluding pause/resume entries."""
+    return sum(
+        1 for entry in run.benign_actions if entry.get("action") not in EXCLUDED_BENIGN_ACTIONS
+    )
+
+
 def _benign_duration_records(run: LoadedRun) -> Dict[str, float]:
     benign_minutes = float(run.baseline1_results["benign_minutes"])
     if benign_minutes <= 0.0:
         raise ValueError(f"{run.run_id}: invalid benign_minutes={benign_minutes}")
     hours = benign_minutes / 60.0
+    benign_actions = count_benign_actions(run)
+    if benign_actions <= 0:
+        raise ValueError(f"{run.run_id}: expected > 0 non-pause/resume benign actions, got {benign_actions}")
 
     # Cross-check: observed elapsed time from first action start to last action end in benign_actions.jsonl.
-    if run.benign_actions:
-        starts = [_parse_ts(a["start"]) for a in run.benign_actions if a.get("start")]
-        ends = [_parse_ts(a["end"]) for a in run.benign_actions if a.get("end")]
-        span_min = (max(ends) - min(starts)).total_seconds() / 60.0
-    else:
-        span_min = 0.0
+    starts = [_parse_ts(a["start"]) for a in run.benign_actions if a.get("start")]
+    ends = [_parse_ts(a["end"]) for a in run.benign_actions if a.get("end")]
+    span_min = (max(ends) - min(starts)).total_seconds() / 60.0 if (starts and ends) else 0.0
     return {
         "benign_minutes": benign_minutes,
         "benign_hours": hours,
+        "benign_actions": float(benign_actions),
         "action_span_minutes": span_min,
         "action_span_hours": span_min / 60.0,
     }
@@ -99,22 +112,29 @@ def _summarize_rule_bucket(
     per_run_alerts: List[Tuple[LoadedRun, Dict[str, float], List[Mapping[str, Any]]]],
 ) -> Dict[str, Any]:
     total_hours = sum(dur["benign_hours"] for _, dur, _ in per_run_alerts)
+    total_actions = int(sum(dur["benign_actions"] for _, dur, _ in per_run_alerts))
     total_span_hours = sum(dur["action_span_hours"] for _, dur, _ in per_run_alerts)
     merged_alerts: List[Mapping[str, Any]] = [a for _, _, al in per_run_alerts for a in al]
     counts = _count_bucket(merged_alerts)
 
     per_capture: List[Dict[str, Any]] = []
-    cap_rates: List[float] = []
+    cap_rates_hour: List[float] = []
+    cap_rates_1k: List[float] = []
     for run, dur, al in per_run_alerts:
         c = _count_bucket(al)
-        rate = c["total"] / dur["benign_hours"]
-        cap_rates.append(rate)
+        n_act = int(dur["benign_actions"])
+        rate_h = c["total"] / dur["benign_hours"]
+        rate_1k = 1000.0 * c["total"] / n_act
+        cap_rates_hour.append(rate_h)
+        cap_rates_1k.append(rate_1k)
         per_capture.append(
             {
                 "run_id": run.run_id,
                 "benign_hours": dur["benign_hours"],
+                "benign_actions": n_act,
                 "total": c["total"],
-                "rate_per_hour": rate,
+                "rate_per_hour": rate_h,
+                "rate_per_1k_actions": rate_1k,
                 "container": c["container"],
                 "host": c["host"],
                 "infrastructure_total": c["infrastructure_total"],
@@ -130,26 +150,43 @@ def _summarize_rule_bucket(
         "env": env,
         "rule_title": rule_title,
         "hours": total_hours,
+        "benign_actions": total_actions,
         "action_span_hours": total_span_hours,
         "total": counts["total"],
         "rate_per_hour": counts["total"] / total_hours,
-        "rate_ci95": [ci_low, ci_high],
+        "capture_rates_per_hour": cap_rates_hour,
+        "rate_per_hour_capture_range": [min(cap_rates_hour), max(cap_rates_hour)],
+        "within_capture_poisson_ci95_label": POISSON_INTERVAL_LABEL,
+        "within_capture_poisson_ci95": [ci_low, ci_high],
+        "rate_per_1k_actions": 1000.0 * counts["total"] / total_actions,
+        "capture_rates_per_1k_actions": cap_rates_1k,
+        "rate_per_1k_actions_capture_range": [min(cap_rates_1k), max(cap_rates_1k)],
         "rate_per_hour_action_span": (
             counts["total"] / total_span_hours if total_span_hours > 0 else None
         ),
-        "capture_mean_rate_per_hour": sum(cap_rates) / len(cap_rates),
-        "capture_sd_rate_per_hour": _sample_sd(cap_rates),
+        "capture_mean_rate_per_hour": sum(cap_rates_hour) / len(cap_rates_hour),
+        "capture_sd_rate_per_hour": _sample_sd(cap_rates_hour),
+        "capture_mean_rate_per_1k_actions": sum(cap_rates_1k) / len(cap_rates_1k),
+        "capture_sd_rate_per_1k_actions": _sample_sd(cap_rates_1k),
         "container": counts["container"],
         "container_rate_per_hour": counts["container"] / total_hours,
+        "container_rate_per_1k_actions": 1000.0 * counts["container"] / total_actions,
         "host": counts["host"],
         "host_rate_per_hour": counts["host"] / total_hours,
+        "host_rate_per_1k_actions": 1000.0 * counts["host"] / total_actions,
         "infrastructure_total": counts["infrastructure_total"],
         "infrastructure_rate_per_hour": counts["infrastructure_total"] / total_hours,
+        "infrastructure_rate_per_1k_actions": (
+            1000.0 * counts["infrastructure_total"] / total_actions
+        ),
         "infrastructure_container": counts["infrastructure_container"],
         "infrastructure_host": counts["infrastructure_host"],
         "infrastructure_clauses": counts["infrastructure_clauses"],
         "non_infrastructure_total": counts["non_infrastructure_total"],
         "non_infrastructure_rate_per_hour": counts["non_infrastructure_total"] / total_hours,
+        "non_infrastructure_rate_per_1k_actions": (
+            1000.0 * counts["non_infrastructure_total"] / total_actions
+        ),
         "non_infrastructure_container": counts["non_infrastructure_container"],
         "non_infrastructure_host": counts["non_infrastructure_host"],
         "per_capture": per_capture,
@@ -286,6 +323,7 @@ def compute_p2(dataset: LoadedDataset) -> Dict[str, Any]:
 
         for r, dur, al in run_durs:
             c = _count_bucket(al)
+            n_act = int(dur["benign_actions"])
             benign_captures.append(
                 {
                     "run_id": r.run_id,
@@ -293,8 +331,10 @@ def compute_p2(dataset: LoadedDataset) -> Dict[str, Any]:
                     "subnet": r.subnet,
                     "benign_minutes": dur["benign_minutes"],
                     "benign_hours": dur["benign_hours"],
+                    "benign_actions": n_act,
                     "action_span_minutes": dur["action_span_minutes"],
                     "rate_per_hour": c["total"] / dur["benign_hours"],
+                    "rate_per_1k_actions": 1000.0 * c["total"] / n_act,
                     **c,
                 }
             )
@@ -326,10 +366,18 @@ def compute_p2(dataset: LoadedDataset) -> Dict[str, Any]:
         "analysis": "P2_false_alarms",
         "unit": "captures",
         "duration_source_field": DURATION_SOURCE_FIELD,
+        "benign_action_count_rule": BENIGN_ACTION_COUNT_RULE,
+        "poisson_interval_label": POISSON_INTERVAL_LABEL,
         "duration_note": (
-            "Each benign-only capture's duration is read from baseline1_results.json['benign_minutes'] "
-            "(60.0 min = 1.0 h per capture, 2.0 h per environment). The observed elapsed span between "
-            "first and last entries in benign_actions.jsonl is also recorded for transparency."
+            "Primary measure is false alarms per hour using baseline1_results.json['benign_minutes'] "
+            "(60.0 min = 1.0 h per capture, 2.0 h per environment). Observed elapsed span from "
+            "first to last entry in benign_actions.jsonl and false alarms per 1,000 benign actions "
+            "(counting benign_actions.jsonl entries excluding 'pause' and 'resume') are reported alongside."
+        ),
+        "interval_note": (
+            "The plan's unit is captures (2 benign-only captures per environment). Each capture's "
+            "rate and the range across the 2 captures are the main interval figures; the pooled "
+            "interval is retained strictly as the within-capture Poisson interval (ignores capture-to-capture variation)."
         ),
         "scoring_note": (
             "Per PLAN_ENV2.md sections 5 & 7, every alert in benign-only captures counts toward the "
@@ -357,17 +405,31 @@ def p2_to_csv_rows(p2_result: Mapping[str, Any]) -> List[Dict[str, Any]]:
     rows: List[Dict[str, Any]] = []
     for r in p2_result["rule_rows"]:
         cap_counts = "; ".join(f"{c['run_id']}:{c['total']}" for c in r["per_capture"])
+        cap_rates_h = "; ".join(
+            f"{c['run_id']}:{c['rate_per_hour']:.4f}" for c in r["per_capture"]
+        )
+        cap_rates_1k = "; ".join(
+            f"{c['run_id']}:{c['rate_per_1k_actions']:.4f}" for c in r["per_capture"]
+        )
         clauses_str = "; ".join(f"{k}:{v}" for k, v in r["infrastructure_clauses"].items())
         rows.append(
             {
                 "env": r["env"],
                 "rule_title": r["rule_title"],
                 "hours": f"{r['hours']:.2f}",
+                "benign_actions": r["benign_actions"],
                 "action_span_hours": f"{r['action_span_hours']:.4f}",
                 "total": r["total"],
                 "rate_per_hour": f"{r['rate_per_hour']:.4f}",
-                "rate_ci95_low": f"{r['rate_ci95'][0]:.4f}",
-                "rate_ci95_high": f"{r['rate_ci95'][1]:.4f}",
+                "capture_rates_per_hour": cap_rates_h,
+                "rate_per_hour_capture_min": f"{r['rate_per_hour_capture_range'][0]:.4f}",
+                "rate_per_hour_capture_max": f"{r['rate_per_hour_capture_range'][1]:.4f}",
+                "within_capture_poisson_ci95_low": f"{r['within_capture_poisson_ci95'][0]:.4f}",
+                "within_capture_poisson_ci95_high": f"{r['within_capture_poisson_ci95'][1]:.4f}",
+                "rate_per_1k_actions": f"{r['rate_per_1k_actions']:.4f}",
+                "capture_rates_per_1k_actions": cap_rates_1k,
+                "rate_per_1k_actions_capture_min": f"{r['rate_per_1k_actions_capture_range'][0]:.4f}",
+                "rate_per_1k_actions_capture_max": f"{r['rate_per_1k_actions_capture_range'][1]:.4f}",
                 "rate_per_hour_action_span": (
                     ""
                     if r["rate_per_hour_action_span"] is None
@@ -379,16 +441,27 @@ def p2_to_csv_rows(p2_result: Mapping[str, Any]) -> List[Dict[str, Any]]:
                     if r["capture_sd_rate_per_hour"] is None
                     else f"{r['capture_sd_rate_per_hour']:.4f}"
                 ),
+                "capture_mean_rate_per_1k_actions": f"{r['capture_mean_rate_per_1k_actions']:.4f}",
+                "capture_sd_rate_per_1k_actions": (
+                    ""
+                    if r["capture_sd_rate_per_1k_actions"] is None
+                    else f"{r['capture_sd_rate_per_1k_actions']:.4f}"
+                ),
                 "container": r["container"],
                 "container_rate_per_hour": f"{r['container_rate_per_hour']:.4f}",
+                "container_rate_per_1k_actions": f"{r['container_rate_per_1k_actions']:.4f}",
                 "host": r["host"],
                 "host_rate_per_hour": f"{r['host_rate_per_hour']:.4f}",
+                "host_rate_per_1k_actions": f"{r['host_rate_per_1k_actions']:.4f}",
                 "infrastructure_total": r["infrastructure_total"],
                 "infrastructure_container": r["infrastructure_container"],
                 "infrastructure_host": r["infrastructure_host"],
                 "infrastructure_clauses": clauses_str,
                 "non_infrastructure_total": r["non_infrastructure_total"],
                 "non_infrastructure_rate_per_hour": f"{r['non_infrastructure_rate_per_hour']:.4f}",
+                "non_infrastructure_rate_per_1k_actions": (
+                    f"{r['non_infrastructure_rate_per_1k_actions']:.4f}"
+                ),
                 "per_capture": cap_counts,
             }
         )

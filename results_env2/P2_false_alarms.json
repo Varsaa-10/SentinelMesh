@@ -4,7 +4,10 @@
   "analysis": "P2_false_alarms",
   "unit": "captures",
   "duration_source_field": "baseline1_results.json:benign_minutes",
-  "duration_note": "Each benign-only capture's duration is read from baseline1_results.json['benign_minutes'] (60.0 min = 1.0 h per capture, 2.0 h per environment). The observed elapsed span between first and last entries in benign_actions.jsonl is also recorded for transparency.",
+  "benign_action_count_rule": "Count entries in benign_actions.jsonl whose 'action' field is not in {'pause', 'resume'}.",
+  "poisson_interval_label": "within-capture Poisson interval (ignores capture-to-capture variation)",
+  "duration_note": "Primary measure is false alarms per hour using baseline1_results.json['benign_minutes'] (60.0 min = 1.0 h per capture, 2.0 h per environment). Observed elapsed span from first to last entry in benign_actions.jsonl and false alarms per 1,000 benign actions (counting benign_actions.jsonl entries excluding 'pause' and 'resume') are reported alongside.",
+  "interval_note": "The plan's unit is captures (2 benign-only captures per environment). Each capture's rate and the range across the 2 captures are the main interval figures; the pooled interval is retained strictly as the within-capture Poisson interval (ignores capture-to-capture variation).",
   "scoring_note": "Per PLAN_ENV2.md sections 5 & 7, every alert in benign-only captures counts toward the false-positive total (including infrastructure-labelled alerts), while container processes, host processes, and infrastructure breakdowns (clause runtime_process vs gateway_dns) are reported alongside it. Gate automatic-action share is deferred to A8c.",
   "benign_only_captures": [
     {
@@ -13,8 +16,10 @@
       "subnet": "172.30.0.0/16",
       "benign_minutes": 60.0,
       "benign_hours": 1.0,
+      "benign_actions": 817,
       "action_span_minutes": 58.166666666666664,
       "rate_per_hour": 286.0,
+      "rate_per_1k_actions": 350.0611995104039,
       "total": 286,
       "container": 28,
       "host": 258,
@@ -32,8 +37,10 @@
       "subnet": "172.30.0.0/16",
       "benign_minutes": 60.0,
       "benign_hours": 1.0,
+      "benign_actions": 1235,
       "action_span_minutes": 56.68333333333333,
       "rate_per_hour": 434.0,
+      "rate_per_1k_actions": 351.417004048583,
       "total": 434,
       "container": 46,
       "host": 388,
@@ -51,8 +58,10 @@
       "subnet": "172.30.0.0/16",
       "benign_minutes": 60.0,
       "benign_hours": 1.0,
+      "benign_actions": 1686,
       "action_span_minutes": 59.88333333333333,
       "rate_per_hour": 568.0,
+      "rate_per_1k_actions": 336.8920521945433,
       "total": 568,
       "container": 60,
       "host": 508,
@@ -70,8 +79,10 @@
       "subnet": "172.30.0.0/16",
       "benign_minutes": 60.0,
       "benign_hours": 1.0,
+      "benign_actions": 1680,
       "action_span_minutes": 59.88333333333333,
       "rate_per_hour": 570.0,
+      "rate_per_1k_actions": 339.2857142857143,
       "total": 570,
       "container": 59,
       "host": 511,
@@ -89,8 +100,10 @@
       "subnet": "172.30.0.0/16",
       "benign_minutes": 60.0,
       "benign_hours": 1.0,
+      "benign_actions": 1669,
       "action_span_minutes": 59.95,
       "rate_per_hour": 21043.0,
+      "rate_per_1k_actions": 12608.14859197124,
       "total": 21043,
       "container": 1884,
       "host": 19159,
@@ -111,8 +124,10 @@
       "subnet": "172.30.0.0/16",
       "benign_minutes": 60.0,
       "benign_hours": 1.0,
+      "benign_actions": 1676,
       "action_span_minutes": 59.983333333333334,
       "rate_per_hour": 21117.0,
+      "rate_per_1k_actions": 12599.64200477327,
       "total": 21117,
       "container": 2014,
       "host": 19103,
@@ -134,35 +149,62 @@
         "env": "E1",
         "rule_title": "TOTAL",
         "hours": 2.0,
+        "benign_actions": 2052,
         "action_span_hours": 1.9141666666666666,
         "total": 720,
         "rate_per_hour": 360.0,
-        "rate_ci95": [
+        "capture_rates_per_hour": [
+          286.0,
+          434.0
+        ],
+        "rate_per_hour_capture_range": [
+          286.0,
+          434.0
+        ],
+        "within_capture_poisson_ci95_label": "within-capture Poisson interval (ignores capture-to-capture variation)",
+        "within_capture_poisson_ci95": [
           334.1810563660984,
           387.28425878115337
+        ],
+        "rate_per_1k_actions": 350.87719298245617,
+        "capture_rates_per_1k_actions": [
+          350.0611995104039,
+          351.417004048583
+        ],
+        "rate_per_1k_actions_capture_range": [
+          350.0611995104039,
+          351.417004048583
         ],
         "rate_per_hour_action_span": 376.14279494993474,
         "capture_mean_rate_per_hour": 360.0,
         "capture_sd_rate_per_hour": 104.65180361560904,
+        "capture_mean_rate_per_1k_actions": 350.73910177949347,
+        "capture_sd_rate_per_1k_actions": 0.9586985829099273,
         "container": 74,
         "container_rate_per_hour": 37.0,
+        "container_rate_per_1k_actions": 36.06237816764133,
         "host": 646,
         "host_rate_per_hour": 323.0,
+        "host_rate_per_1k_actions": 314.81481481481484,
         "infrastructure_total": 0,
         "infrastructure_rate_per_hour": 0.0,
+        "infrastructure_rate_per_1k_actions": 0.0,
         "infrastructure_container": 0,
         "infrastructure_host": 0,
         "infrastructure_clauses": {},
         "non_infrastructure_total": 720,
         "non_infrastructure_rate_per_hour": 360.0,
+        "non_infrastructure_rate_per_1k_actions": 350.87719298245617,
         "non_infrastructure_container": 74,
         "non_infrastructure_host": 646,
         "per_capture": [
           {
             "run_id": "20261119T150140Z",
             "benign_hours": 1.0,
+            "benign_actions": 817,
             "total": 286,
             "rate_per_hour": 286.0,
+            "rate_per_1k_actions": 350.0611995104039,
             "container": 28,
             "host": 258,
             "infrastructure_total": 0,
@@ -174,8 +216,10 @@
           {
             "run_id": "20261119T161621Z",
             "benign_hours": 1.0,
+            "benign_actions": 1235,
             "total": 434,
             "rate_per_hour": 434.0,
+            "rate_per_1k_actions": 351.417004048583,
             "container": 46,
             "host": 388,
             "infrastructure_total": 0,
@@ -191,35 +235,62 @@
           "env": "E1",
           "rule_title": "Unexpected UDP Traffic",
           "hours": 2.0,
+          "benign_actions": 2052,
           "action_span_hours": 1.9141666666666666,
           "total": 683,
           "rate_per_hour": 341.5,
-          "rate_ci95": [
+          "capture_rates_per_hour": [
+            272.0,
+            411.0
+          ],
+          "rate_per_hour_capture_range": [
+            272.0,
+            411.0
+          ],
+          "within_capture_poisson_ci95_label": "within-capture Poisson interval (ignores capture-to-capture variation)",
+          "within_capture_poisson_ci95": [
             316.3657028961007,
             368.10009488868735
+          ],
+          "rate_per_1k_actions": 332.8460038986355,
+          "capture_rates_per_1k_actions": [
+            332.9253365973072,
+            332.79352226720647
+          ],
+          "rate_per_1k_actions_capture_range": [
+            332.79352226720647,
+            332.9253365973072
           ],
           "rate_per_hour_action_span": 356.8132346538964,
           "capture_mean_rate_per_hour": 341.5,
           "capture_sd_rate_per_hour": 98.2878425849301,
+          "capture_mean_rate_per_1k_actions": 332.85942943225683,
+          "capture_sd_rate_per_1k_actions": 0.09320680667178396,
           "container": 37,
           "container_rate_per_hour": 18.5,
+          "container_rate_per_1k_actions": 18.031189083820664,
           "host": 646,
           "host_rate_per_hour": 323.0,
+          "host_rate_per_1k_actions": 314.81481481481484,
           "infrastructure_total": 0,
           "infrastructure_rate_per_hour": 0.0,
+          "infrastructure_rate_per_1k_actions": 0.0,
           "infrastructure_container": 0,
           "infrastructure_host": 0,
           "infrastructure_clauses": {},
           "non_infrastructure_total": 683,
           "non_infrastructure_rate_per_hour": 341.5,
+          "non_infrastructure_rate_per_1k_actions": 332.8460038986355,
           "non_infrastructure_container": 37,
           "non_infrastructure_host": 646,
           "per_capture": [
             {
               "run_id": "20261119T150140Z",
               "benign_hours": 1.0,
+              "benign_actions": 817,
               "total": 272,
               "rate_per_hour": 272.0,
+              "rate_per_1k_actions": 332.9253365973072,
               "container": 14,
               "host": 258,
               "infrastructure_total": 0,
@@ -231,8 +302,10 @@
             {
               "run_id": "20261119T161621Z",
               "benign_hours": 1.0,
+              "benign_actions": 1235,
               "total": 411,
               "rate_per_hour": 411.0,
+              "rate_per_1k_actions": 332.79352226720647,
               "container": 23,
               "host": 388,
               "infrastructure_total": 0,
@@ -247,35 +320,62 @@
           "env": "E1",
           "rule_title": "Launch Package Management Process in Container",
           "hours": 2.0,
+          "benign_actions": 2052,
           "action_span_hours": 1.9141666666666666,
           "total": 37,
           "rate_per_hour": 18.5,
-          "rate_ci95": [
+          "capture_rates_per_hour": [
+            14.0,
+            23.0
+          ],
+          "rate_per_hour_capture_range": [
+            14.0,
+            23.0
+          ],
+          "within_capture_poisson_ci95_label": "within-capture Poisson interval (ignores capture-to-capture variation)",
+          "within_capture_poisson_ci95": [
             13.025707283553015,
             25.499813070965413
+          ],
+          "rate_per_1k_actions": 18.031189083820664,
+          "capture_rates_per_1k_actions": [
+            17.135862913096695,
+            18.62348178137652
+          ],
+          "rate_per_1k_actions_capture_range": [
+            17.135862913096695,
+            18.62348178137652
           ],
           "rate_per_hour_action_span": 19.329560296038313,
           "capture_mean_rate_per_hour": 18.5,
           "capture_sd_rate_per_hour": 6.363961030678928,
+          "capture_mean_rate_per_1k_actions": 17.879672347236607,
+          "capture_sd_rate_per_1k_actions": 1.0519053895817212,
           "container": 37,
           "container_rate_per_hour": 18.5,
+          "container_rate_per_1k_actions": 18.031189083820664,
           "host": 0,
           "host_rate_per_hour": 0.0,
+          "host_rate_per_1k_actions": 0.0,
           "infrastructure_total": 0,
           "infrastructure_rate_per_hour": 0.0,
+          "infrastructure_rate_per_1k_actions": 0.0,
           "infrastructure_container": 0,
           "infrastructure_host": 0,
           "infrastructure_clauses": {},
           "non_infrastructure_total": 37,
           "non_infrastructure_rate_per_hour": 18.5,
+          "non_infrastructure_rate_per_1k_actions": 18.031189083820664,
           "non_infrastructure_container": 37,
           "non_infrastructure_host": 0,
           "per_capture": [
             {
               "run_id": "20261119T150140Z",
               "benign_hours": 1.0,
+              "benign_actions": 817,
               "total": 14,
               "rate_per_hour": 14.0,
+              "rate_per_1k_actions": 17.135862913096695,
               "container": 14,
               "host": 0,
               "infrastructure_total": 0,
@@ -287,8 +387,10 @@
             {
               "run_id": "20261119T161621Z",
               "benign_hours": 1.0,
+              "benign_actions": 1235,
               "total": 23,
               "rate_per_hour": 23.0,
+              "rate_per_1k_actions": 18.62348178137652,
               "container": 23,
               "host": 0,
               "infrastructure_total": 0,
@@ -306,35 +408,62 @@
         "env": "E2",
         "rule_title": "TOTAL",
         "hours": 2.0,
+        "benign_actions": 3366,
         "action_span_hours": 1.9961111111111112,
         "total": 1138,
         "rate_per_hour": 569.0,
-        "rate_ci95": [
+        "capture_rates_per_hour": [
+          568.0,
+          570.0
+        ],
+        "rate_per_hour_capture_range": [
+          568.0,
+          570.0
+        ],
+        "within_capture_poisson_ci95_label": "within-capture Poisson interval (ignores capture-to-capture variation)",
+        "within_capture_poisson_ci95": [
           536.4171318655806,
           603.04448419736
+        ],
+        "rate_per_1k_actions": 338.08674985145575,
+        "capture_rates_per_1k_actions": [
+          336.8920521945433,
+          339.2857142857143
+        ],
+        "rate_per_1k_actions_capture_range": [
+          336.8920521945433,
+          339.2857142857143
         ],
         "rate_per_hour_action_span": 570.1085443918731,
         "capture_mean_rate_per_hour": 569.0,
         "capture_sd_rate_per_hour": 1.4142135623730951,
+        "capture_mean_rate_per_1k_actions": 338.0888832401288,
+        "capture_sd_rate_per_1k_actions": 1.6925746965361828,
         "container": 119,
         "container_rate_per_hour": 59.5,
+        "container_rate_per_1k_actions": 35.35353535353536,
         "host": 1019,
         "host_rate_per_hour": 509.5,
+        "host_rate_per_1k_actions": 302.73321449792036,
         "infrastructure_total": 0,
         "infrastructure_rate_per_hour": 0.0,
+        "infrastructure_rate_per_1k_actions": 0.0,
         "infrastructure_container": 0,
         "infrastructure_host": 0,
         "infrastructure_clauses": {},
         "non_infrastructure_total": 1138,
         "non_infrastructure_rate_per_hour": 569.0,
+        "non_infrastructure_rate_per_1k_actions": 338.08674985145575,
         "non_infrastructure_container": 119,
         "non_infrastructure_host": 1019,
         "per_capture": [
           {
             "run_id": "20261129T183034Z",
             "benign_hours": 1.0,
+            "benign_actions": 1686,
             "total": 568,
             "rate_per_hour": 568.0,
+            "rate_per_1k_actions": 336.8920521945433,
             "container": 60,
             "host": 508,
             "infrastructure_total": 0,
@@ -346,8 +475,10 @@
           {
             "run_id": "20261129T193303Z",
             "benign_hours": 1.0,
+            "benign_actions": 1680,
             "total": 570,
             "rate_per_hour": 570.0,
+            "rate_per_1k_actions": 339.2857142857143,
             "container": 59,
             "host": 511,
             "infrastructure_total": 0,
@@ -363,35 +494,62 @@
           "env": "E2",
           "rule_title": "Unexpected UDP Traffic",
           "hours": 2.0,
+          "benign_actions": 3366,
           "action_span_hours": 1.9961111111111112,
           "total": 1075,
           "rate_per_hour": 537.5,
-          "rate_ci95": [
+          "capture_rates_per_hour": [
+            536.0,
+            539.0
+          ],
+          "rate_per_hour_capture_range": [
+            536.0,
+            539.0
+          ],
+          "within_capture_poisson_ci95_label": "within-capture Poisson interval (ignores capture-to-capture variation)",
+          "within_capture_poisson_ci95": [
             505.8453083441778,
             570.6167235855811
+          ],
+          "rate_per_1k_actions": 319.37017231134877,
+          "capture_rates_per_1k_actions": [
+            317.91221826809016,
+            320.8333333333333
+          ],
+          "rate_per_1k_actions_capture_range": [
+            317.91221826809016,
+            320.8333333333333
           ],
           "rate_per_hour_action_span": 538.5471750626217,
           "capture_mean_rate_per_hour": 537.5,
           "capture_sd_rate_per_hour": 2.1213203435596424,
+          "capture_mean_rate_per_1k_actions": 319.37277580071174,
+          "capture_sd_rate_per_1k_actions": 2.0655402712596205,
           "container": 59,
           "container_rate_per_hour": 29.5,
+          "container_rate_per_1k_actions": 17.528223410576352,
           "host": 1016,
           "host_rate_per_hour": 508.0,
+          "host_rate_per_1k_actions": 301.8419489007724,
           "infrastructure_total": 0,
           "infrastructure_rate_per_hour": 0.0,
+          "infrastructure_rate_per_1k_actions": 0.0,
           "infrastructure_container": 0,
           "infrastructure_host": 0,
           "infrastructure_clauses": {},
           "non_infrastructure_total": 1075,
           "non_infrastructure_rate_per_hour": 537.5,
+          "non_infrastructure_rate_per_1k_actions": 319.37017231134877,
           "non_infrastructure_container": 59,
           "non_infrastructure_host": 1016,
           "per_capture": [
             {
               "run_id": "20261129T183034Z",
               "benign_hours": 1.0,
+              "benign_actions": 1686,
               "total": 536,
               "rate_per_hour": 536.0,
+              "rate_per_1k_actions": 317.91221826809016,
               "container": 30,
               "host": 506,
               "infrastructure_total": 0,
@@ -403,8 +561,10 @@
             {
               "run_id": "20261129T193303Z",
               "benign_hours": 1.0,
+              "benign_actions": 1680,
               "total": 539,
               "rate_per_hour": 539.0,
+              "rate_per_1k_actions": 320.8333333333333,
               "container": 29,
               "host": 510,
               "infrastructure_total": 0,
@@ -419,35 +579,62 @@
           "env": "E2",
           "rule_title": "Launch Package Management Process in Container",
           "hours": 2.0,
+          "benign_actions": 3366,
           "action_span_hours": 1.9961111111111112,
           "total": 60,
           "rate_per_hour": 30.0,
-          "rate_ci95": [
+          "capture_rates_per_hour": [
+            30.0,
+            30.0
+          ],
+          "rate_per_hour_capture_range": [
+            30.0,
+            30.0
+          ],
+          "within_capture_poisson_ci95_label": "within-capture Poisson interval (ignores capture-to-capture variation)",
+          "within_capture_poisson_ci95": [
             22.893160475003633,
             38.61594670332166
+          ],
+          "rate_per_1k_actions": 17.825311942959,
+          "capture_rates_per_1k_actions": [
+            17.793594306049823,
+            17.857142857142858
+          ],
+          "rate_per_1k_actions_capture_range": [
+            17.793594306049823,
+            17.857142857142858
           ],
           "rate_per_hour_action_span": 30.058446980239353,
           "capture_mean_rate_per_hour": 30.0,
           "capture_sd_rate_per_hour": 0.0,
+          "capture_mean_rate_per_1k_actions": 17.82536858159634,
+          "capture_sd_rate_per_1k_actions": 0.04493561141246494,
           "container": 60,
           "container_rate_per_hour": 30.0,
+          "container_rate_per_1k_actions": 17.825311942959,
           "host": 0,
           "host_rate_per_hour": 0.0,
+          "host_rate_per_1k_actions": 0.0,
           "infrastructure_total": 0,
           "infrastructure_rate_per_hour": 0.0,
+          "infrastructure_rate_per_1k_actions": 0.0,
           "infrastructure_container": 0,
           "infrastructure_host": 0,
           "infrastructure_clauses": {},
           "non_infrastructure_total": 60,
           "non_infrastructure_rate_per_hour": 30.0,
+          "non_infrastructure_rate_per_1k_actions": 17.825311942959,
           "non_infrastructure_container": 60,
           "non_infrastructure_host": 0,
           "per_capture": [
             {
               "run_id": "20261129T183034Z",
               "benign_hours": 1.0,
+              "benign_actions": 1686,
               "total": 30,
               "rate_per_hour": 30.0,
+              "rate_per_1k_actions": 17.793594306049823,
               "container": 30,
               "host": 0,
               "infrastructure_total": 0,
@@ -459,8 +646,10 @@
             {
               "run_id": "20261129T193303Z",
               "benign_hours": 1.0,
+              "benign_actions": 1680,
               "total": 30,
               "rate_per_hour": 30.0,
+              "rate_per_1k_actions": 17.857142857142858,
               "container": 30,
               "host": 0,
               "infrastructure_total": 0,
@@ -475,35 +664,62 @@
           "env": "E2",
           "rule_title": "Write below etc",
           "hours": 2.0,
+          "benign_actions": 3366,
           "action_span_hours": 1.9961111111111112,
           "total": 3,
           "rate_per_hour": 1.5,
-          "rate_ci95": [
+          "capture_rates_per_hour": [
+            2.0,
+            1.0
+          ],
+          "rate_per_hour_capture_range": [
+            1.0,
+            2.0
+          ],
+          "within_capture_poisson_ci95_label": "within-capture Poisson interval (ignores capture-to-capture variation)",
+          "within_capture_poisson_ci95": [
             0.3093360614478007,
             4.383636534871162
+          ],
+          "rate_per_1k_actions": 0.8912655971479501,
+          "capture_rates_per_1k_actions": [
+            1.1862396204033214,
+            0.5952380952380952
+          ],
+          "rate_per_1k_actions_capture_range": [
+            0.5952380952380952,
+            1.1862396204033214
           ],
           "rate_per_hour_action_span": 1.5029223490119676,
           "capture_mean_rate_per_hour": 1.5,
           "capture_sd_rate_per_hour": 0.7071067811865476,
+          "capture_mean_rate_per_1k_actions": 0.8907388578207083,
+          "capture_sd_rate_per_1k_actions": 0.4179011861359234,
           "container": 0,
           "container_rate_per_hour": 0.0,
+          "container_rate_per_1k_actions": 0.0,
           "host": 3,
           "host_rate_per_hour": 1.5,
+          "host_rate_per_1k_actions": 0.8912655971479501,
           "infrastructure_total": 0,
           "infrastructure_rate_per_hour": 0.0,
+          "infrastructure_rate_per_1k_actions": 0.0,
           "infrastructure_container": 0,
           "infrastructure_host": 0,
           "infrastructure_clauses": {},
           "non_infrastructure_total": 3,
           "non_infrastructure_rate_per_hour": 1.5,
+          "non_infrastructure_rate_per_1k_actions": 0.8912655971479501,
           "non_infrastructure_container": 0,
           "non_infrastructure_host": 3,
           "per_capture": [
             {
               "run_id": "20261129T183034Z",
               "benign_hours": 1.0,
+              "benign_actions": 1686,
               "total": 2,
               "rate_per_hour": 2.0,
+              "rate_per_1k_actions": 1.1862396204033214,
               "container": 0,
               "host": 2,
               "infrastructure_total": 0,
@@ -515,8 +731,10 @@
             {
               "run_id": "20261129T193303Z",
               "benign_hours": 1.0,
+              "benign_actions": 1680,
               "total": 1,
               "rate_per_hour": 1.0,
+              "rate_per_1k_actions": 0.5952380952380952,
               "container": 0,
               "host": 1,
               "infrastructure_total": 0,
@@ -534,22 +752,46 @@
         "env": "E3",
         "rule_title": "TOTAL",
         "hours": 2.0,
+        "benign_actions": 3345,
         "action_span_hours": 1.9988888888888892,
         "total": 42160,
         "rate_per_hour": 21080.0,
-        "rate_ci95": [
+        "capture_rates_per_hour": [
+          21043.0,
+          21117.0
+        ],
+        "rate_per_hour_capture_range": [
+          21043.0,
+          21117.0
+        ],
+        "within_capture_poisson_ci95_label": "within-capture Poisson interval (ignores capture-to-capture variation)",
+        "within_capture_poisson_ci95": [
           20879.255267719174,
           21282.194269966712
+        ],
+        "rate_per_1k_actions": 12603.88639760837,
+        "capture_rates_per_1k_actions": [
+          12608.14859197124,
+          12599.64200477327
+        ],
+        "rate_per_1k_actions_capture_range": [
+          12599.64200477327,
+          12608.14859197124
         ],
         "rate_per_hour_action_span": 21091.717620900497,
         "capture_mean_rate_per_hour": 21080.0,
         "capture_sd_rate_per_hour": 52.32590180780452,
+        "capture_mean_rate_per_1k_actions": 12603.895298372256,
+        "capture_sd_rate_per_1k_actions": 6.015065492438952,
         "container": 3898,
         "container_rate_per_hour": 1949.0,
+        "container_rate_per_1k_actions": 1165.3213751868461,
         "host": 38262,
         "host_rate_per_hour": 19131.0,
+        "host_rate_per_1k_actions": 11438.565022421524,
         "infrastructure_total": 41210,
         "infrastructure_rate_per_hour": 20605.0,
+        "infrastructure_rate_per_1k_actions": 12319.880418535127,
         "infrastructure_container": 3779,
         "infrastructure_host": 37431,
         "infrastructure_clauses": {
@@ -558,14 +800,17 @@
         },
         "non_infrastructure_total": 950,
         "non_infrastructure_rate_per_hour": 475.0,
+        "non_infrastructure_rate_per_1k_actions": 284.0059790732436,
         "non_infrastructure_container": 119,
         "non_infrastructure_host": 831,
         "per_capture": [
           {
             "run_id": "20261130T201906Z",
             "benign_hours": 1.0,
+            "benign_actions": 1669,
             "total": 21043,
             "rate_per_hour": 21043.0,
+            "rate_per_1k_actions": 12608.14859197124,
             "container": 1884,
             "host": 19159,
             "infrastructure_total": 20590,
@@ -580,8 +825,10 @@
           {
             "run_id": "20261130T212449Z",
             "benign_hours": 1.0,
+            "benign_actions": 1676,
             "total": 21117,
             "rate_per_hour": 21117.0,
+            "rate_per_1k_actions": 12599.64200477327,
             "container": 2014,
             "host": 19103,
             "infrastructure_total": 20620,
@@ -600,22 +847,46 @@
           "env": "E3",
           "rule_title": "Change thread namespace",
           "hours": 2.0,
+          "benign_actions": 3345,
           "action_span_hours": 1.9988888888888892,
           "total": 39375,
           "rate_per_hour": 19687.5,
-          "rate_ci95": [
+          "capture_rates_per_hour": [
+            19674.0,
+            19701.0
+          ],
+          "rate_per_hour_capture_range": [
+            19674.0,
+            19701.0
+          ],
+          "within_capture_poisson_ci95_label": "within-capture Poisson interval (ignores capture-to-capture variation)",
+          "within_capture_poisson_ci95": [
             19493.5148608412,
             19882.934759681866
+          ],
+          "rate_per_1k_actions": 11771.300448430493,
+          "capture_rates_per_1k_actions": [
+            11787.89694427801,
+            11754.773269689738
+          ],
+          "rate_per_1k_actions_capture_range": [
+            11754.773269689738,
+            11787.89694427801
           ],
           "rate_per_hour_action_span": 19698.443579766536,
           "capture_mean_rate_per_hour": 19687.5,
           "capture_sd_rate_per_hour": 19.091883092036785,
+          "capture_mean_rate_per_1k_actions": 11771.335106983875,
+          "capture_sd_rate_per_1k_actions": 23.42197491918399,
           "container": 1944,
           "container_rate_per_hour": 972.0,
+          "container_rate_per_1k_actions": 581.1659192825113,
           "host": 37431,
           "host_rate_per_hour": 18715.5,
+          "host_rate_per_1k_actions": 11190.134529147983,
           "infrastructure_total": 39375,
           "infrastructure_rate_per_hour": 19687.5,
+          "infrastructure_rate_per_1k_actions": 11771.300448430493,
           "infrastructure_container": 1944,
           "infrastructure_host": 37431,
           "infrastructure_clauses": {
@@ -623,14 +894,17 @@
           },
           "non_infrastructure_total": 0,
           "non_infrastructure_rate_per_hour": 0.0,
+          "non_infrastructure_rate_per_1k_actions": 0.0,
           "non_infrastructure_container": 0,
           "non_infrastructure_host": 0,
           "per_capture": [
             {
               "run_id": "20261130T201906Z",
               "benign_hours": 1.0,
+              "benign_actions": 1669,
               "total": 19674,
               "rate_per_hour": 19674.0,
+              "rate_per_1k_actions": 11787.89694427801,
               "container": 909,
               "host": 18765,
               "infrastructure_total": 19674,
@@ -644,8 +918,10 @@
             {
               "run_id": "20261130T212449Z",
               "benign_hours": 1.0,
+              "benign_actions": 1676,
               "total": 19701,
               "rate_per_hour": 19701.0,
+              "rate_per_1k_actions": 11754.773269689738,
               "container": 1035,
               "host": 18666,
               "infrastructure_total": 19701,
@@ -662,22 +938,46 @@
           "env": "E3",
           "rule_title": "SentinelMesh Unexpected Outbound Connection",
           "hours": 2.0,
+          "benign_actions": 3345,
           "action_span_hours": 1.9988888888888892,
           "total": 1835,
           "rate_per_hour": 917.5,
-          "rate_ci95": [
+          "capture_rates_per_hour": [
+            916.0,
+            919.0
+          ],
+          "rate_per_hour_capture_range": [
+            916.0,
+            919.0
+          ],
+          "within_capture_poisson_ci95_label": "within-capture Poisson interval (ignores capture-to-capture variation)",
+          "within_capture_poisson_ci95": [
             875.9961742751248,
             960.4623790711025
+          ],
+          "rate_per_1k_actions": 548.5799701046337,
+          "capture_rates_per_1k_actions": [
+            548.831635710006,
+            548.3293556085919
+          ],
+          "rate_per_1k_actions_capture_range": [
+            548.3293556085919,
+            548.831635710006
           ],
           "rate_per_hour_action_span": 918.0100055586436,
           "capture_mean_rate_per_hour": 917.5,
           "capture_sd_rate_per_hour": 2.1213203435596424,
+          "capture_mean_rate_per_1k_actions": 548.580495659299,
+          "capture_sd_rate_per_1k_actions": 0.3551656657650178,
           "container": 1835,
           "container_rate_per_hour": 917.5,
+          "container_rate_per_1k_actions": 548.5799701046337,
           "host": 0,
           "host_rate_per_hour": 0.0,
+          "host_rate_per_1k_actions": 0.0,
           "infrastructure_total": 1835,
           "infrastructure_rate_per_hour": 917.5,
+          "infrastructure_rate_per_1k_actions": 548.5799701046337,
           "infrastructure_container": 1835,
           "infrastructure_host": 0,
           "infrastructure_clauses": {
@@ -685,14 +985,17 @@
           },
           "non_infrastructure_total": 0,
           "non_infrastructure_rate_per_hour": 0.0,
+          "non_infrastructure_rate_per_1k_actions": 0.0,
           "non_infrastructure_container": 0,
           "non_infrastructure_host": 0,
           "per_capture": [
             {
               "run_id": "20261130T201906Z",
               "benign_hours": 1.0,
+              "benign_actions": 1669,
               "total": 916,
               "rate_per_hour": 916.0,
+              "rate_per_1k_actions": 548.831635710006,
               "container": 916,
               "host": 0,
               "infrastructure_total": 916,
@@ -706,8 +1009,10 @@
             {
               "run_id": "20261130T212449Z",
               "benign_hours": 1.0,
+              "benign_actions": 1676,
               "total": 919,
               "rate_per_hour": 919.0,
+              "rate_per_1k_actions": 548.3293556085919,
               "container": 919,
               "host": 0,
               "infrastructure_total": 919,
@@ -724,35 +1029,62 @@
           "env": "E3",
           "rule_title": "Unexpected UDP Traffic",
           "hours": 2.0,
+          "benign_actions": 3345,
           "action_span_hours": 1.9988888888888892,
           "total": 890,
           "rate_per_hour": 445.0,
-          "rate_ci95": [
+          "capture_rates_per_hour": [
+            423.0,
+            467.0
+          ],
+          "rate_per_hour_capture_range": [
+            423.0,
+            467.0
+          ],
+          "within_capture_poisson_ci95_label": "within-capture Poisson interval (ignores capture-to-capture variation)",
+          "within_capture_poisson_ci95": [
             416.2407464324386,
             475.2227515447825
+          ],
+          "rate_per_1k_actions": 266.0687593423019,
+          "capture_rates_per_1k_actions": [
+            253.44517675254644,
+            278.6396181384248
+          ],
+          "rate_per_1k_actions_capture_range": [
+            253.44517675254644,
+            278.6396181384248
           ],
           "rate_per_hour_action_span": 445.2473596442467,
           "capture_mean_rate_per_hour": 445.0,
           "capture_sd_rate_per_hour": 31.11269837220809,
+          "capture_mean_rate_per_1k_actions": 266.0423974454856,
+          "capture_sd_rate_per_1k_actions": 17.81516035216158,
           "container": 59,
           "container_rate_per_hour": 29.5,
+          "container_rate_per_1k_actions": 17.638266068759343,
           "host": 831,
           "host_rate_per_hour": 415.5,
+          "host_rate_per_1k_actions": 248.4304932735426,
           "infrastructure_total": 0,
           "infrastructure_rate_per_hour": 0.0,
+          "infrastructure_rate_per_1k_actions": 0.0,
           "infrastructure_container": 0,
           "infrastructure_host": 0,
           "infrastructure_clauses": {},
           "non_infrastructure_total": 890,
           "non_infrastructure_rate_per_hour": 445.0,
+          "non_infrastructure_rate_per_1k_actions": 266.0687593423019,
           "non_infrastructure_container": 59,
           "non_infrastructure_host": 831,
           "per_capture": [
             {
               "run_id": "20261130T201906Z",
               "benign_hours": 1.0,
+              "benign_actions": 1669,
               "total": 423,
               "rate_per_hour": 423.0,
+              "rate_per_1k_actions": 253.44517675254644,
               "container": 29,
               "host": 394,
               "infrastructure_total": 0,
@@ -764,8 +1096,10 @@
             {
               "run_id": "20261130T212449Z",
               "benign_hours": 1.0,
+              "benign_actions": 1676,
               "total": 467,
               "rate_per_hour": 467.0,
+              "rate_per_1k_actions": 278.6396181384248,
               "container": 30,
               "host": 437,
               "infrastructure_total": 0,
@@ -780,35 +1114,62 @@
           "env": "E3",
           "rule_title": "Launch Package Management Process in Container",
           "hours": 2.0,
+          "benign_actions": 3345,
           "action_span_hours": 1.9988888888888892,
           "total": 60,
           "rate_per_hour": 30.0,
-          "rate_ci95": [
+          "capture_rates_per_hour": [
+            30.0,
+            30.0
+          ],
+          "rate_per_hour_capture_range": [
+            30.0,
+            30.0
+          ],
+          "within_capture_poisson_ci95_label": "within-capture Poisson interval (ignores capture-to-capture variation)",
+          "within_capture_poisson_ci95": [
             22.893160475003633,
             38.61594670332166
+          ],
+          "rate_per_1k_actions": 17.937219730941703,
+          "capture_rates_per_1k_actions": [
+            17.97483523067705,
+            17.899761336515514
+          ],
+          "rate_per_1k_actions_capture_range": [
+            17.899761336515514,
+            17.97483523067705
           ],
           "rate_per_hour_action_span": 30.016675931072815,
           "capture_mean_rate_per_hour": 30.0,
           "capture_sd_rate_per_hour": 0.0,
+          "capture_mean_rate_per_1k_actions": 17.937298283596284,
+          "capture_sd_rate_per_1k_actions": 0.05308525965170428,
           "container": 60,
           "container_rate_per_hour": 30.0,
+          "container_rate_per_1k_actions": 17.937219730941703,
           "host": 0,
           "host_rate_per_hour": 0.0,
+          "host_rate_per_1k_actions": 0.0,
           "infrastructure_total": 0,
           "infrastructure_rate_per_hour": 0.0,
+          "infrastructure_rate_per_1k_actions": 0.0,
           "infrastructure_container": 0,
           "infrastructure_host": 0,
           "infrastructure_clauses": {},
           "non_infrastructure_total": 60,
           "non_infrastructure_rate_per_hour": 30.0,
+          "non_infrastructure_rate_per_1k_actions": 17.937219730941703,
           "non_infrastructure_container": 60,
           "non_infrastructure_host": 0,
           "per_capture": [
             {
               "run_id": "20261130T201906Z",
               "benign_hours": 1.0,
+              "benign_actions": 1669,
               "total": 30,
               "rate_per_hour": 30.0,
+              "rate_per_1k_actions": 17.97483523067705,
               "container": 30,
               "host": 0,
               "infrastructure_total": 0,
@@ -820,8 +1181,10 @@
             {
               "run_id": "20261130T212449Z",
               "benign_hours": 1.0,
+              "benign_actions": 1676,
               "total": 30,
               "rate_per_hour": 30.0,
+              "rate_per_1k_actions": 17.899761336515514,
               "container": 30,
               "host": 0,
               "infrastructure_total": 0,
@@ -840,35 +1203,62 @@
       "env": "E1",
       "rule_title": "Unexpected UDP Traffic",
       "hours": 2.0,
+      "benign_actions": 2052,
       "action_span_hours": 1.9141666666666666,
       "total": 683,
       "rate_per_hour": 341.5,
-      "rate_ci95": [
+      "capture_rates_per_hour": [
+        272.0,
+        411.0
+      ],
+      "rate_per_hour_capture_range": [
+        272.0,
+        411.0
+      ],
+      "within_capture_poisson_ci95_label": "within-capture Poisson interval (ignores capture-to-capture variation)",
+      "within_capture_poisson_ci95": [
         316.3657028961007,
         368.10009488868735
+      ],
+      "rate_per_1k_actions": 332.8460038986355,
+      "capture_rates_per_1k_actions": [
+        332.9253365973072,
+        332.79352226720647
+      ],
+      "rate_per_1k_actions_capture_range": [
+        332.79352226720647,
+        332.9253365973072
       ],
       "rate_per_hour_action_span": 356.8132346538964,
       "capture_mean_rate_per_hour": 341.5,
       "capture_sd_rate_per_hour": 98.2878425849301,
+      "capture_mean_rate_per_1k_actions": 332.85942943225683,
+      "capture_sd_rate_per_1k_actions": 0.09320680667178396,
       "container": 37,
       "container_rate_per_hour": 18.5,
+      "container_rate_per_1k_actions": 18.031189083820664,
       "host": 646,
       "host_rate_per_hour": 323.0,
+      "host_rate_per_1k_actions": 314.81481481481484,
       "infrastructure_total": 0,
       "infrastructure_rate_per_hour": 0.0,
+      "infrastructure_rate_per_1k_actions": 0.0,
       "infrastructure_container": 0,
       "infrastructure_host": 0,
       "infrastructure_clauses": {},
       "non_infrastructure_total": 683,
       "non_infrastructure_rate_per_hour": 341.5,
+      "non_infrastructure_rate_per_1k_actions": 332.8460038986355,
       "non_infrastructure_container": 37,
       "non_infrastructure_host": 646,
       "per_capture": [
         {
           "run_id": "20261119T150140Z",
           "benign_hours": 1.0,
+          "benign_actions": 817,
           "total": 272,
           "rate_per_hour": 272.0,
+          "rate_per_1k_actions": 332.9253365973072,
           "container": 14,
           "host": 258,
           "infrastructure_total": 0,
@@ -880,8 +1270,10 @@
         {
           "run_id": "20261119T161621Z",
           "benign_hours": 1.0,
+          "benign_actions": 1235,
           "total": 411,
           "rate_per_hour": 411.0,
+          "rate_per_1k_actions": 332.79352226720647,
           "container": 23,
           "host": 388,
           "infrastructure_total": 0,
@@ -896,35 +1288,62 @@
       "env": "E1",
       "rule_title": "Launch Package Management Process in Container",
       "hours": 2.0,
+      "benign_actions": 2052,
       "action_span_hours": 1.9141666666666666,
       "total": 37,
       "rate_per_hour": 18.5,
-      "rate_ci95": [
+      "capture_rates_per_hour": [
+        14.0,
+        23.0
+      ],
+      "rate_per_hour_capture_range": [
+        14.0,
+        23.0
+      ],
+      "within_capture_poisson_ci95_label": "within-capture Poisson interval (ignores capture-to-capture variation)",
+      "within_capture_poisson_ci95": [
         13.025707283553015,
         25.499813070965413
+      ],
+      "rate_per_1k_actions": 18.031189083820664,
+      "capture_rates_per_1k_actions": [
+        17.135862913096695,
+        18.62348178137652
+      ],
+      "rate_per_1k_actions_capture_range": [
+        17.135862913096695,
+        18.62348178137652
       ],
       "rate_per_hour_action_span": 19.329560296038313,
       "capture_mean_rate_per_hour": 18.5,
       "capture_sd_rate_per_hour": 6.363961030678928,
+      "capture_mean_rate_per_1k_actions": 17.879672347236607,
+      "capture_sd_rate_per_1k_actions": 1.0519053895817212,
       "container": 37,
       "container_rate_per_hour": 18.5,
+      "container_rate_per_1k_actions": 18.031189083820664,
       "host": 0,
       "host_rate_per_hour": 0.0,
+      "host_rate_per_1k_actions": 0.0,
       "infrastructure_total": 0,
       "infrastructure_rate_per_hour": 0.0,
+      "infrastructure_rate_per_1k_actions": 0.0,
       "infrastructure_container": 0,
       "infrastructure_host": 0,
       "infrastructure_clauses": {},
       "non_infrastructure_total": 37,
       "non_infrastructure_rate_per_hour": 18.5,
+      "non_infrastructure_rate_per_1k_actions": 18.031189083820664,
       "non_infrastructure_container": 37,
       "non_infrastructure_host": 0,
       "per_capture": [
         {
           "run_id": "20261119T150140Z",
           "benign_hours": 1.0,
+          "benign_actions": 817,
           "total": 14,
           "rate_per_hour": 14.0,
+          "rate_per_1k_actions": 17.135862913096695,
           "container": 14,
           "host": 0,
           "infrastructure_total": 0,
@@ -936,8 +1355,10 @@
         {
           "run_id": "20261119T161621Z",
           "benign_hours": 1.0,
+          "benign_actions": 1235,
           "total": 23,
           "rate_per_hour": 23.0,
+          "rate_per_1k_actions": 18.62348178137652,
           "container": 23,
           "host": 0,
           "infrastructure_total": 0,
@@ -952,35 +1373,62 @@
       "env": "E1",
       "rule_title": "TOTAL",
       "hours": 2.0,
+      "benign_actions": 2052,
       "action_span_hours": 1.9141666666666666,
       "total": 720,
       "rate_per_hour": 360.0,
-      "rate_ci95": [
+      "capture_rates_per_hour": [
+        286.0,
+        434.0
+      ],
+      "rate_per_hour_capture_range": [
+        286.0,
+        434.0
+      ],
+      "within_capture_poisson_ci95_label": "within-capture Poisson interval (ignores capture-to-capture variation)",
+      "within_capture_poisson_ci95": [
         334.1810563660984,
         387.28425878115337
+      ],
+      "rate_per_1k_actions": 350.87719298245617,
+      "capture_rates_per_1k_actions": [
+        350.0611995104039,
+        351.417004048583
+      ],
+      "rate_per_1k_actions_capture_range": [
+        350.0611995104039,
+        351.417004048583
       ],
       "rate_per_hour_action_span": 376.14279494993474,
       "capture_mean_rate_per_hour": 360.0,
       "capture_sd_rate_per_hour": 104.65180361560904,
+      "capture_mean_rate_per_1k_actions": 350.73910177949347,
+      "capture_sd_rate_per_1k_actions": 0.9586985829099273,
       "container": 74,
       "container_rate_per_hour": 37.0,
+      "container_rate_per_1k_actions": 36.06237816764133,
       "host": 646,
       "host_rate_per_hour": 323.0,
+      "host_rate_per_1k_actions": 314.81481481481484,
       "infrastructure_total": 0,
       "infrastructure_rate_per_hour": 0.0,
+      "infrastructure_rate_per_1k_actions": 0.0,
       "infrastructure_container": 0,
       "infrastructure_host": 0,
       "infrastructure_clauses": {},
       "non_infrastructure_total": 720,
       "non_infrastructure_rate_per_hour": 360.0,
+      "non_infrastructure_rate_per_1k_actions": 350.87719298245617,
       "non_infrastructure_container": 74,
       "non_infrastructure_host": 646,
       "per_capture": [
         {
           "run_id": "20261119T150140Z",
           "benign_hours": 1.0,
+          "benign_actions": 817,
           "total": 286,
           "rate_per_hour": 286.0,
+          "rate_per_1k_actions": 350.0611995104039,
           "container": 28,
           "host": 258,
           "infrastructure_total": 0,
@@ -992,8 +1440,10 @@
         {
           "run_id": "20261119T161621Z",
           "benign_hours": 1.0,
+          "benign_actions": 1235,
           "total": 434,
           "rate_per_hour": 434.0,
+          "rate_per_1k_actions": 351.417004048583,
           "container": 46,
           "host": 388,
           "infrastructure_total": 0,
@@ -1008,35 +1458,62 @@
       "env": "E2",
       "rule_title": "Unexpected UDP Traffic",
       "hours": 2.0,
+      "benign_actions": 3366,
       "action_span_hours": 1.9961111111111112,
       "total": 1075,
       "rate_per_hour": 537.5,
-      "rate_ci95": [
+      "capture_rates_per_hour": [
+        536.0,
+        539.0
+      ],
+      "rate_per_hour_capture_range": [
+        536.0,
+        539.0
+      ],
+      "within_capture_poisson_ci95_label": "within-capture Poisson interval (ignores capture-to-capture variation)",
+      "within_capture_poisson_ci95": [
         505.8453083441778,
         570.6167235855811
+      ],
+      "rate_per_1k_actions": 319.37017231134877,
+      "capture_rates_per_1k_actions": [
+        317.91221826809016,
+        320.8333333333333
+      ],
+      "rate_per_1k_actions_capture_range": [
+        317.91221826809016,
+        320.8333333333333
       ],
       "rate_per_hour_action_span": 538.5471750626217,
       "capture_mean_rate_per_hour": 537.5,
       "capture_sd_rate_per_hour": 2.1213203435596424,
+      "capture_mean_rate_per_1k_actions": 319.37277580071174,
+      "capture_sd_rate_per_1k_actions": 2.0655402712596205,
       "container": 59,
       "container_rate_per_hour": 29.5,
+      "container_rate_per_1k_actions": 17.528223410576352,
       "host": 1016,
       "host_rate_per_hour": 508.0,
+      "host_rate_per_1k_actions": 301.8419489007724,
       "infrastructure_total": 0,
       "infrastructure_rate_per_hour": 0.0,
+      "infrastructure_rate_per_1k_actions": 0.0,
       "infrastructure_container": 0,
       "infrastructure_host": 0,
       "infrastructure_clauses": {},
       "non_infrastructure_total": 1075,
       "non_infrastructure_rate_per_hour": 537.5,
+      "non_infrastructure_rate_per_1k_actions": 319.37017231134877,
       "non_infrastructure_container": 59,
       "non_infrastructure_host": 1016,
       "per_capture": [
         {
           "run_id": "20261129T183034Z",
           "benign_hours": 1.0,
+          "benign_actions": 1686,
           "total": 536,
           "rate_per_hour": 536.0,
+          "rate_per_1k_actions": 317.91221826809016,
           "container": 30,
           "host": 506,
           "infrastructure_total": 0,
@@ -1048,8 +1525,10 @@
         {
           "run_id": "20261129T193303Z",
           "benign_hours": 1.0,
+          "benign_actions": 1680,
           "total": 539,
           "rate_per_hour": 539.0,
+          "rate_per_1k_actions": 320.8333333333333,
           "container": 29,
           "host": 510,
           "infrastructure_total": 0,
@@ -1064,35 +1543,62 @@
       "env": "E2",
       "rule_title": "Launch Package Management Process in Container",
       "hours": 2.0,
+      "benign_actions": 3366,
       "action_span_hours": 1.9961111111111112,
       "total": 60,
       "rate_per_hour": 30.0,
-      "rate_ci95": [
+      "capture_rates_per_hour": [
+        30.0,
+        30.0
+      ],
+      "rate_per_hour_capture_range": [
+        30.0,
+        30.0
+      ],
+      "within_capture_poisson_ci95_label": "within-capture Poisson interval (ignores capture-to-capture variation)",
+      "within_capture_poisson_ci95": [
         22.893160475003633,
         38.61594670332166
+      ],
+      "rate_per_1k_actions": 17.825311942959,
+      "capture_rates_per_1k_actions": [
+        17.793594306049823,
+        17.857142857142858
+      ],
+      "rate_per_1k_actions_capture_range": [
+        17.793594306049823,
+        17.857142857142858
       ],
       "rate_per_hour_action_span": 30.058446980239353,
       "capture_mean_rate_per_hour": 30.0,
       "capture_sd_rate_per_hour": 0.0,
+      "capture_mean_rate_per_1k_actions": 17.82536858159634,
+      "capture_sd_rate_per_1k_actions": 0.04493561141246494,
       "container": 60,
       "container_rate_per_hour": 30.0,
+      "container_rate_per_1k_actions": 17.825311942959,
       "host": 0,
       "host_rate_per_hour": 0.0,
+      "host_rate_per_1k_actions": 0.0,
       "infrastructure_total": 0,
       "infrastructure_rate_per_hour": 0.0,
+      "infrastructure_rate_per_1k_actions": 0.0,
       "infrastructure_container": 0,
       "infrastructure_host": 0,
       "infrastructure_clauses": {},
       "non_infrastructure_total": 60,
       "non_infrastructure_rate_per_hour": 30.0,
+      "non_infrastructure_rate_per_1k_actions": 17.825311942959,
       "non_infrastructure_container": 60,
       "non_infrastructure_host": 0,
       "per_capture": [
         {
           "run_id": "20261129T183034Z",
           "benign_hours": 1.0,
+          "benign_actions": 1686,
           "total": 30,
           "rate_per_hour": 30.0,
+          "rate_per_1k_actions": 17.793594306049823,
           "container": 30,
           "host": 0,
           "infrastructure_total": 0,
@@ -1104,8 +1610,10 @@
         {
           "run_id": "20261129T193303Z",
           "benign_hours": 1.0,
+          "benign_actions": 1680,
           "total": 30,
           "rate_per_hour": 30.0,
+          "rate_per_1k_actions": 17.857142857142858,
           "container": 30,
           "host": 0,
           "infrastructure_total": 0,
@@ -1120,35 +1628,62 @@
       "env": "E2",
       "rule_title": "Write below etc",
       "hours": 2.0,
+      "benign_actions": 3366,
       "action_span_hours": 1.9961111111111112,
       "total": 3,
       "rate_per_hour": 1.5,
-      "rate_ci95": [
+      "capture_rates_per_hour": [
+        2.0,
+        1.0
+      ],
+      "rate_per_hour_capture_range": [
+        1.0,
+        2.0
+      ],
+      "within_capture_poisson_ci95_label": "within-capture Poisson interval (ignores capture-to-capture variation)",
+      "within_capture_poisson_ci95": [
         0.3093360614478007,
         4.383636534871162
+      ],
+      "rate_per_1k_actions": 0.8912655971479501,
+      "capture_rates_per_1k_actions": [
+        1.1862396204033214,
+        0.5952380952380952
+      ],
+      "rate_per_1k_actions_capture_range": [
+        0.5952380952380952,
+        1.1862396204033214
       ],
       "rate_per_hour_action_span": 1.5029223490119676,
       "capture_mean_rate_per_hour": 1.5,
       "capture_sd_rate_per_hour": 0.7071067811865476,
+      "capture_mean_rate_per_1k_actions": 0.8907388578207083,
+      "capture_sd_rate_per_1k_actions": 0.4179011861359234,
       "container": 0,
       "container_rate_per_hour": 0.0,
+      "container_rate_per_1k_actions": 0.0,
       "host": 3,
       "host_rate_per_hour": 1.5,
+      "host_rate_per_1k_actions": 0.8912655971479501,
       "infrastructure_total": 0,
       "infrastructure_rate_per_hour": 0.0,
+      "infrastructure_rate_per_1k_actions": 0.0,
       "infrastructure_container": 0,
       "infrastructure_host": 0,
       "infrastructure_clauses": {},
       "non_infrastructure_total": 3,
       "non_infrastructure_rate_per_hour": 1.5,
+      "non_infrastructure_rate_per_1k_actions": 0.8912655971479501,
       "non_infrastructure_container": 0,
       "non_infrastructure_host": 3,
       "per_capture": [
         {
           "run_id": "20261129T183034Z",
           "benign_hours": 1.0,
+          "benign_actions": 1686,
           "total": 2,
           "rate_per_hour": 2.0,
+          "rate_per_1k_actions": 1.1862396204033214,
           "container": 0,
           "host": 2,
           "infrastructure_total": 0,
@@ -1160,8 +1695,10 @@
         {
           "run_id": "20261129T193303Z",
           "benign_hours": 1.0,
+          "benign_actions": 1680,
           "total": 1,
           "rate_per_hour": 1.0,
+          "rate_per_1k_actions": 0.5952380952380952,
           "container": 0,
           "host": 1,
           "infrastructure_total": 0,
@@ -1176,35 +1713,62 @@
       "env": "E2",
       "rule_title": "TOTAL",
       "hours": 2.0,
+      "benign_actions": 3366,
       "action_span_hours": 1.9961111111111112,
       "total": 1138,
       "rate_per_hour": 569.0,
-      "rate_ci95": [
+      "capture_rates_per_hour": [
+        568.0,
+        570.0
+      ],
+      "rate_per_hour_capture_range": [
+        568.0,
+        570.0
+      ],
+      "within_capture_poisson_ci95_label": "within-capture Poisson interval (ignores capture-to-capture variation)",
+      "within_capture_poisson_ci95": [
         536.4171318655806,
         603.04448419736
+      ],
+      "rate_per_1k_actions": 338.08674985145575,
+      "capture_rates_per_1k_actions": [
+        336.8920521945433,
+        339.2857142857143
+      ],
+      "rate_per_1k_actions_capture_range": [
+        336.8920521945433,
+        339.2857142857143
       ],
       "rate_per_hour_action_span": 570.1085443918731,
       "capture_mean_rate_per_hour": 569.0,
       "capture_sd_rate_per_hour": 1.4142135623730951,
+      "capture_mean_rate_per_1k_actions": 338.0888832401288,
+      "capture_sd_rate_per_1k_actions": 1.6925746965361828,
       "container": 119,
       "container_rate_per_hour": 59.5,
+      "container_rate_per_1k_actions": 35.35353535353536,
       "host": 1019,
       "host_rate_per_hour": 509.5,
+      "host_rate_per_1k_actions": 302.73321449792036,
       "infrastructure_total": 0,
       "infrastructure_rate_per_hour": 0.0,
+      "infrastructure_rate_per_1k_actions": 0.0,
       "infrastructure_container": 0,
       "infrastructure_host": 0,
       "infrastructure_clauses": {},
       "non_infrastructure_total": 1138,
       "non_infrastructure_rate_per_hour": 569.0,
+      "non_infrastructure_rate_per_1k_actions": 338.08674985145575,
       "non_infrastructure_container": 119,
       "non_infrastructure_host": 1019,
       "per_capture": [
         {
           "run_id": "20261129T183034Z",
           "benign_hours": 1.0,
+          "benign_actions": 1686,
           "total": 568,
           "rate_per_hour": 568.0,
+          "rate_per_1k_actions": 336.8920521945433,
           "container": 60,
           "host": 508,
           "infrastructure_total": 0,
@@ -1216,8 +1780,10 @@
         {
           "run_id": "20261129T193303Z",
           "benign_hours": 1.0,
+          "benign_actions": 1680,
           "total": 570,
           "rate_per_hour": 570.0,
+          "rate_per_1k_actions": 339.2857142857143,
           "container": 59,
           "host": 511,
           "infrastructure_total": 0,
@@ -1232,22 +1798,46 @@
       "env": "E3",
       "rule_title": "Change thread namespace",
       "hours": 2.0,
+      "benign_actions": 3345,
       "action_span_hours": 1.9988888888888892,
       "total": 39375,
       "rate_per_hour": 19687.5,
-      "rate_ci95": [
+      "capture_rates_per_hour": [
+        19674.0,
+        19701.0
+      ],
+      "rate_per_hour_capture_range": [
+        19674.0,
+        19701.0
+      ],
+      "within_capture_poisson_ci95_label": "within-capture Poisson interval (ignores capture-to-capture variation)",
+      "within_capture_poisson_ci95": [
         19493.5148608412,
         19882.934759681866
+      ],
+      "rate_per_1k_actions": 11771.300448430493,
+      "capture_rates_per_1k_actions": [
+        11787.89694427801,
+        11754.773269689738
+      ],
+      "rate_per_1k_actions_capture_range": [
+        11754.773269689738,
+        11787.89694427801
       ],
       "rate_per_hour_action_span": 19698.443579766536,
       "capture_mean_rate_per_hour": 19687.5,
       "capture_sd_rate_per_hour": 19.091883092036785,
+      "capture_mean_rate_per_1k_actions": 11771.335106983875,
+      "capture_sd_rate_per_1k_actions": 23.42197491918399,
       "container": 1944,
       "container_rate_per_hour": 972.0,
+      "container_rate_per_1k_actions": 581.1659192825113,
       "host": 37431,
       "host_rate_per_hour": 18715.5,
+      "host_rate_per_1k_actions": 11190.134529147983,
       "infrastructure_total": 39375,
       "infrastructure_rate_per_hour": 19687.5,
+      "infrastructure_rate_per_1k_actions": 11771.300448430493,
       "infrastructure_container": 1944,
       "infrastructure_host": 37431,
       "infrastructure_clauses": {
@@ -1255,14 +1845,17 @@
       },
       "non_infrastructure_total": 0,
       "non_infrastructure_rate_per_hour": 0.0,
+      "non_infrastructure_rate_per_1k_actions": 0.0,
       "non_infrastructure_container": 0,
       "non_infrastructure_host": 0,
       "per_capture": [
         {
           "run_id": "20261130T201906Z",
           "benign_hours": 1.0,
+          "benign_actions": 1669,
           "total": 19674,
           "rate_per_hour": 19674.0,
+          "rate_per_1k_actions": 11787.89694427801,
           "container": 909,
           "host": 18765,
           "infrastructure_total": 19674,
@@ -1276,8 +1869,10 @@
         {
           "run_id": "20261130T212449Z",
           "benign_hours": 1.0,
+          "benign_actions": 1676,
           "total": 19701,
           "rate_per_hour": 19701.0,
+          "rate_per_1k_actions": 11754.773269689738,
           "container": 1035,
           "host": 18666,
           "infrastructure_total": 19701,
@@ -1294,22 +1889,46 @@
       "env": "E3",
       "rule_title": "SentinelMesh Unexpected Outbound Connection",
       "hours": 2.0,
+      "benign_actions": 3345,
       "action_span_hours": 1.9988888888888892,
       "total": 1835,
       "rate_per_hour": 917.5,
-      "rate_ci95": [
+      "capture_rates_per_hour": [
+        916.0,
+        919.0
+      ],
+      "rate_per_hour_capture_range": [
+        916.0,
+        919.0
+      ],
+      "within_capture_poisson_ci95_label": "within-capture Poisson interval (ignores capture-to-capture variation)",
+      "within_capture_poisson_ci95": [
         875.9961742751248,
         960.4623790711025
+      ],
+      "rate_per_1k_actions": 548.5799701046337,
+      "capture_rates_per_1k_actions": [
+        548.831635710006,
+        548.3293556085919
+      ],
+      "rate_per_1k_actions_capture_range": [
+        548.3293556085919,
+        548.831635710006
       ],
       "rate_per_hour_action_span": 918.0100055586436,
       "capture_mean_rate_per_hour": 917.5,
       "capture_sd_rate_per_hour": 2.1213203435596424,
+      "capture_mean_rate_per_1k_actions": 548.580495659299,
+      "capture_sd_rate_per_1k_actions": 0.3551656657650178,
       "container": 1835,
       "container_rate_per_hour": 917.5,
+      "container_rate_per_1k_actions": 548.5799701046337,
       "host": 0,
       "host_rate_per_hour": 0.0,
+      "host_rate_per_1k_actions": 0.0,
       "infrastructure_total": 1835,
       "infrastructure_rate_per_hour": 917.5,
+      "infrastructure_rate_per_1k_actions": 548.5799701046337,
       "infrastructure_container": 1835,
       "infrastructure_host": 0,
       "infrastructure_clauses": {
@@ -1317,14 +1936,17 @@
       },
       "non_infrastructure_total": 0,
       "non_infrastructure_rate_per_hour": 0.0,
+      "non_infrastructure_rate_per_1k_actions": 0.0,
       "non_infrastructure_container": 0,
       "non_infrastructure_host": 0,
       "per_capture": [
         {
           "run_id": "20261130T201906Z",
           "benign_hours": 1.0,
+          "benign_actions": 1669,
           "total": 916,
           "rate_per_hour": 916.0,
+          "rate_per_1k_actions": 548.831635710006,
           "container": 916,
           "host": 0,
           "infrastructure_total": 916,
@@ -1338,8 +1960,10 @@
         {
           "run_id": "20261130T212449Z",
           "benign_hours": 1.0,
+          "benign_actions": 1676,
           "total": 919,
           "rate_per_hour": 919.0,
+          "rate_per_1k_actions": 548.3293556085919,
           "container": 919,
           "host": 0,
           "infrastructure_total": 919,
@@ -1356,35 +1980,62 @@
       "env": "E3",
       "rule_title": "Unexpected UDP Traffic",
       "hours": 2.0,
+      "benign_actions": 3345,
       "action_span_hours": 1.9988888888888892,
       "total": 890,
       "rate_per_hour": 445.0,
-      "rate_ci95": [
+      "capture_rates_per_hour": [
+        423.0,
+        467.0
+      ],
+      "rate_per_hour_capture_range": [
+        423.0,
+        467.0
+      ],
+      "within_capture_poisson_ci95_label": "within-capture Poisson interval (ignores capture-to-capture variation)",
+      "within_capture_poisson_ci95": [
         416.2407464324386,
         475.2227515447825
+      ],
+      "rate_per_1k_actions": 266.0687593423019,
+      "capture_rates_per_1k_actions": [
+        253.44517675254644,
+        278.6396181384248
+      ],
+      "rate_per_1k_actions_capture_range": [
+        253.44517675254644,
+        278.6396181384248
       ],
       "rate_per_hour_action_span": 445.2473596442467,
       "capture_mean_rate_per_hour": 445.0,
       "capture_sd_rate_per_hour": 31.11269837220809,
+      "capture_mean_rate_per_1k_actions": 266.0423974454856,
+      "capture_sd_rate_per_1k_actions": 17.81516035216158,
       "container": 59,
       "container_rate_per_hour": 29.5,
+      "container_rate_per_1k_actions": 17.638266068759343,
       "host": 831,
       "host_rate_per_hour": 415.5,
+      "host_rate_per_1k_actions": 248.4304932735426,
       "infrastructure_total": 0,
       "infrastructure_rate_per_hour": 0.0,
+      "infrastructure_rate_per_1k_actions": 0.0,
       "infrastructure_container": 0,
       "infrastructure_host": 0,
       "infrastructure_clauses": {},
       "non_infrastructure_total": 890,
       "non_infrastructure_rate_per_hour": 445.0,
+      "non_infrastructure_rate_per_1k_actions": 266.0687593423019,
       "non_infrastructure_container": 59,
       "non_infrastructure_host": 831,
       "per_capture": [
         {
           "run_id": "20261130T201906Z",
           "benign_hours": 1.0,
+          "benign_actions": 1669,
           "total": 423,
           "rate_per_hour": 423.0,
+          "rate_per_1k_actions": 253.44517675254644,
           "container": 29,
           "host": 394,
           "infrastructure_total": 0,
@@ -1396,8 +2047,10 @@
         {
           "run_id": "20261130T212449Z",
           "benign_hours": 1.0,
+          "benign_actions": 1676,
           "total": 467,
           "rate_per_hour": 467.0,
+          "rate_per_1k_actions": 278.6396181384248,
           "container": 30,
           "host": 437,
           "infrastructure_total": 0,
@@ -1412,35 +2065,62 @@
       "env": "E3",
       "rule_title": "Launch Package Management Process in Container",
       "hours": 2.0,
+      "benign_actions": 3345,
       "action_span_hours": 1.9988888888888892,
       "total": 60,
       "rate_per_hour": 30.0,
-      "rate_ci95": [
+      "capture_rates_per_hour": [
+        30.0,
+        30.0
+      ],
+      "rate_per_hour_capture_range": [
+        30.0,
+        30.0
+      ],
+      "within_capture_poisson_ci95_label": "within-capture Poisson interval (ignores capture-to-capture variation)",
+      "within_capture_poisson_ci95": [
         22.893160475003633,
         38.61594670332166
+      ],
+      "rate_per_1k_actions": 17.937219730941703,
+      "capture_rates_per_1k_actions": [
+        17.97483523067705,
+        17.899761336515514
+      ],
+      "rate_per_1k_actions_capture_range": [
+        17.899761336515514,
+        17.97483523067705
       ],
       "rate_per_hour_action_span": 30.016675931072815,
       "capture_mean_rate_per_hour": 30.0,
       "capture_sd_rate_per_hour": 0.0,
+      "capture_mean_rate_per_1k_actions": 17.937298283596284,
+      "capture_sd_rate_per_1k_actions": 0.05308525965170428,
       "container": 60,
       "container_rate_per_hour": 30.0,
+      "container_rate_per_1k_actions": 17.937219730941703,
       "host": 0,
       "host_rate_per_hour": 0.0,
+      "host_rate_per_1k_actions": 0.0,
       "infrastructure_total": 0,
       "infrastructure_rate_per_hour": 0.0,
+      "infrastructure_rate_per_1k_actions": 0.0,
       "infrastructure_container": 0,
       "infrastructure_host": 0,
       "infrastructure_clauses": {},
       "non_infrastructure_total": 60,
       "non_infrastructure_rate_per_hour": 30.0,
+      "non_infrastructure_rate_per_1k_actions": 17.937219730941703,
       "non_infrastructure_container": 60,
       "non_infrastructure_host": 0,
       "per_capture": [
         {
           "run_id": "20261130T201906Z",
           "benign_hours": 1.0,
+          "benign_actions": 1669,
           "total": 30,
           "rate_per_hour": 30.0,
+          "rate_per_1k_actions": 17.97483523067705,
           "container": 30,
           "host": 0,
           "infrastructure_total": 0,
@@ -1452,8 +2132,10 @@
         {
           "run_id": "20261130T212449Z",
           "benign_hours": 1.0,
+          "benign_actions": 1676,
           "total": 30,
           "rate_per_hour": 30.0,
+          "rate_per_1k_actions": 17.899761336515514,
           "container": 30,
           "host": 0,
           "infrastructure_total": 0,
@@ -1468,22 +2150,46 @@
       "env": "E3",
       "rule_title": "TOTAL",
       "hours": 2.0,
+      "benign_actions": 3345,
       "action_span_hours": 1.9988888888888892,
       "total": 42160,
       "rate_per_hour": 21080.0,
-      "rate_ci95": [
+      "capture_rates_per_hour": [
+        21043.0,
+        21117.0
+      ],
+      "rate_per_hour_capture_range": [
+        21043.0,
+        21117.0
+      ],
+      "within_capture_poisson_ci95_label": "within-capture Poisson interval (ignores capture-to-capture variation)",
+      "within_capture_poisson_ci95": [
         20879.255267719174,
         21282.194269966712
+      ],
+      "rate_per_1k_actions": 12603.88639760837,
+      "capture_rates_per_1k_actions": [
+        12608.14859197124,
+        12599.64200477327
+      ],
+      "rate_per_1k_actions_capture_range": [
+        12599.64200477327,
+        12608.14859197124
       ],
       "rate_per_hour_action_span": 21091.717620900497,
       "capture_mean_rate_per_hour": 21080.0,
       "capture_sd_rate_per_hour": 52.32590180780452,
+      "capture_mean_rate_per_1k_actions": 12603.895298372256,
+      "capture_sd_rate_per_1k_actions": 6.015065492438952,
       "container": 3898,
       "container_rate_per_hour": 1949.0,
+      "container_rate_per_1k_actions": 1165.3213751868461,
       "host": 38262,
       "host_rate_per_hour": 19131.0,
+      "host_rate_per_1k_actions": 11438.565022421524,
       "infrastructure_total": 41210,
       "infrastructure_rate_per_hour": 20605.0,
+      "infrastructure_rate_per_1k_actions": 12319.880418535127,
       "infrastructure_container": 3779,
       "infrastructure_host": 37431,
       "infrastructure_clauses": {
@@ -1492,14 +2198,17 @@
       },
       "non_infrastructure_total": 950,
       "non_infrastructure_rate_per_hour": 475.0,
+      "non_infrastructure_rate_per_1k_actions": 284.0059790732436,
       "non_infrastructure_container": 119,
       "non_infrastructure_host": 831,
       "per_capture": [
         {
           "run_id": "20261130T201906Z",
           "benign_hours": 1.0,
+          "benign_actions": 1669,
           "total": 21043,
           "rate_per_hour": 21043.0,
+          "rate_per_1k_actions": 12608.14859197124,
           "container": 1884,
           "host": 19159,
           "infrastructure_total": 20590,
@@ -1514,8 +2223,10 @@
         {
           "run_id": "20261130T212449Z",
           "benign_hours": 1.0,
+          "benign_actions": 1676,
           "total": 21117,
           "rate_per_hour": 21117.0,
+          "rate_per_1k_actions": 12599.64200477327,
           "container": 2014,
           "host": 19103,
           "infrastructure_total": 20620,
