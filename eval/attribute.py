@@ -14,17 +14,23 @@ Rules (docs/PLAN_ENV2.md):
   same container is marked attribution="benign" and counted as a false positive.
 - Alerts matching grafana_setup within +/-2 s on dashboard get attribution="setup"
   and are neither attack nor false positive.
+- Before window/benign/setup logic, alerts emitted by a container-runtime
+  process (proc.name in RUNTIME_PROC_NAMES or containerd-shim*) or targeting the
+  lab network's gateway (.0.1 of the run's subnet) on port 53 get
+  attribution="infrastructure" and are never attack, attack_collateral, or benign.
 - Otherwise an alert outside scenario windows is marked "unattributed".
 - An attributed alert keeps X's ground_truth_technique from
   eval/ground_truth.json alongside rule_technique (the firing rule's own
   ATT&CK technique) and designated_rule (whether the firing rule matches X's
   detection.rule_name / expected_title).
-- Every alert emitted during a benign-only capture (except setup) is marked as a
-  false positive.
+- Every alert emitted during a benign-only capture (except setup and
+  infrastructure) is marked as a false positive.
 """
 
 from __future__ import annotations
 
+import hashlib
+import ipaddress
 import re
 import sys
 from datetime import datetime, timedelta, timezone
@@ -42,14 +48,37 @@ DEFAULT_CONTAINER_PREFIX = DEFAULT_ENV["CONTAINER_PREFIX"]
 ATTCK_TAG_RE = re.compile(r"^T\d{4}(?:\.\d{3})?$")
 DEFAULT_BENIGN_TOLERANCE_SECONDS = 2.0
 NON_BENIGN_LOG_ACTIONS = frozenset({"pause", "resume"})
+RUNTIME_PROC_NAMES = frozenset({
+    "crun",
+    "runc",
+    "conmon",
+    "netavark",
+    "aardvark-dns",
+    "podman",
+})
+RUNTIME_PROC_PREFIXES = ("containerd-shim",)
 ATTRIBUTION_VALUES = (
     "attack",
     "attack_collateral",
     "ambiguous",
     "benign",
     "setup",
+    "infrastructure",
     "unattributed",
 )
+
+_MANIFEST_GATEWAY_RE = re.compile(
+    r"^(?:lab_gateway|gateway|LAB_GATEWAY|GATEWAY)\s*[:=]\s*([^\s#]+)",
+    re.IGNORECASE,
+)
+_MANIFEST_SUBNET_RE = re.compile(
+    r"^(?:lab_subnet|subnet|LAB_SUBNET|SUBNET)\s*[:=]\s*([^\s#]+)",
+    re.IGNORECASE,
+)
+_MANIFEST_SHA_RE = re.compile(r"^([0-9a-fA-F]{64})\s+(.+?)\s*$")
+_S08_NET_RE = re.compile(r'"(\d+\.\d+)\.0\.2"')
+_S08_PREF_RE = re.compile(r'container\.name\s+in\s+\("([^"]+)-webapp"')
+_SUBNET_HASH_CACHE: Dict[Tuple[str, str, Optional[str]], Optional[str]] = {}
 
 
 def parse_utc_timestamp(ts: Any) -> Optional[datetime]:
@@ -379,6 +408,173 @@ def _match_benign_actions(
     return matches
 
 
+def is_container_runtime_proc(proc_name: Any) -> bool:
+    """Return True if proc_name identifies a container-runtime helper process."""
+    if not isinstance(proc_name, str):
+        return False
+    cleaned = proc_name.strip()
+    if not cleaned or cleaned in ("<NA>", "unknown"):
+        return False
+    if cleaned in RUNTIME_PROC_NAMES:
+        return True
+    return any(cleaned.startswith(prefix) for prefix in RUNTIME_PROC_PREFIXES)
+
+
+def _alert_event_field(alert: Mapping[str, Any], field: str) -> Any:
+    event = alert.get("event")
+    if isinstance(event, Mapping) and field in event:
+        return event.get(field)
+    return alert.get(field)
+
+
+def _is_port_53(port: Any) -> bool:
+    if isinstance(port, bool) or port is None:
+        return False
+    if isinstance(port, int):
+        return port == 53
+    return str(port).strip() == "53"
+
+
+def _normalize_subnet_cidr(raw: str) -> Optional[str]:
+    cleaned = raw.strip()
+    if not cleaned:
+        return None
+    if re.fullmatch(r"\d+\.\d+", cleaned):
+        cleaned = f"{cleaned}.0.0/16"
+    elif "/" not in cleaned and re.fullmatch(r"\d+\.\d+\.\d+\.\d+", cleaned):
+        cleaned = f"{cleaned}/16"
+    try:
+        net = ipaddress.ip_network(cleaned, strict=False)
+    except ValueError:
+        return None
+    return str(net)
+
+
+def _gateway_from_subnet_cidr(subnet_cidr: str) -> Optional[str]:
+    try:
+        net = ipaddress.ip_network(subnet_cidr, strict=False)
+    except ValueError:
+        return None
+    if net.num_addresses < 2:
+        return None
+    return str(net.network_address + 1)
+
+
+def _infer_subnet_from_s08_sha256(
+    target_sha256: str,
+    manifest_prefix: str,
+    s08_path: Optional[Path] = None,
+) -> Optional[str]:
+    rule_path = s08_path or (_REPO_ROOT / "detection" / "falco-rules" / "s08_exfiltration.yaml")
+    if not rule_path.exists():
+        return None
+    base_text = rule_path.read_text(encoding="utf-8", errors="ignore").replace("\r\n", "\n")
+    template_sha = hashlib.sha256(base_text.encode("utf-8")).hexdigest()
+    cache_key = (target_sha256.lower(), manifest_prefix, template_sha)
+    if cache_key in _SUBNET_HASH_CACHE:
+        return _SUBNET_HASH_CACHE[cache_key]
+
+    pref_match = _S08_PREF_RE.search(base_text)
+    net_match = _S08_NET_RE.search(base_text)
+    if not pref_match or not net_match:
+        _SUBNET_HASH_CACHE[cache_key] = None
+        return None
+    cur_pref = pref_match.group(1)
+    cur_net = net_match.group(1)
+
+    prefixes: List[str] = []
+    for p in (manifest_prefix, DEFAULT_CONTAINER_PREFIX, "sentinelmesh", "smx", "sme3"):
+        if p and p not in prefixes:
+            prefixes.append(p)
+
+    candidate_nets = (
+        [f"172.{b}" for b in range(16, 32)]
+        + [f"10.{b}" for b in range(0, 256)]
+        + ["192.168"]
+    )
+    target_lower = target_sha256.lower()
+    pref_re = re.compile(rf"{re.escape(cur_pref)}-(webapp|authservice)")
+    net_re = re.compile(rf"{re.escape(cur_net)}\.0\.([2-6])")
+
+    found: Optional[str] = None
+    for cand_pref in prefixes:
+        swapped = pref_re.sub(rf"{cand_pref}-\1", base_text)
+        for cand_net in candidate_nets:
+            candidate_text = net_re.sub(rf"{cand_net}.0.\1", swapped)
+            digest = hashlib.sha256(candidate_text.encode("utf-8")).hexdigest()
+            if digest == target_lower:
+                found = f"{cand_net}.0.0/16"
+                break
+        if found is not None:
+            break
+
+    _SUBNET_HASH_CACHE[cache_key] = found
+    return found
+
+
+def read_subnet_from_manifest(manifest_path: Union[str, Path]) -> Optional[str]:
+    """Read the run's lab subnet CIDR from run_manifest.txt, or infer via s08 hash."""
+    path = Path(manifest_path)
+    if not path.exists():
+        return None
+    text = path.read_text(encoding="utf-8", errors="ignore")
+    s08_sha: Optional[str] = None
+    for raw_line in text.splitlines():
+        line = raw_line.strip()
+        if not line:
+            continue
+        m_sub = _MANIFEST_SUBNET_RE.match(line)
+        if m_sub:
+            norm = _normalize_subnet_cidr(m_sub.group(1))
+            if norm:
+                return norm
+        m_sha = _MANIFEST_SHA_RE.match(line)
+        if m_sha and m_sha.group(2).strip().endswith("detection/falco-rules/s08_exfiltration.yaml"):
+            s08_sha = m_sha.group(1)
+    if s08_sha:
+        manifest_prefix = read_prefix_from_manifest(path, default=DEFAULT_CONTAINER_PREFIX)
+        return _infer_subnet_from_s08_sha256(s08_sha, manifest_prefix)
+    return None
+
+
+def read_gateway_from_manifest(manifest_path: Union[str, Path]) -> Optional[str]:
+    """Return the lab network gateway IP (.0.1 of the run's subnet) from run_manifest.txt."""
+    path = Path(manifest_path)
+    if not path.exists():
+        return None
+    for raw_line in path.read_text(encoding="utf-8", errors="ignore").splitlines():
+        m_gw = _MANIFEST_GATEWAY_RE.match(raw_line.strip())
+        if m_gw:
+            try:
+                return str(ipaddress.ip_address(m_gw.group(1)))
+            except ValueError:
+                pass
+    subnet_cidr = read_subnet_from_manifest(path)
+    if subnet_cidr:
+        return _gateway_from_subnet_cidr(subnet_cidr)
+    return None
+
+
+def _match_infrastructure(
+    alert: Mapping[str, Any],
+    lab_gateway: Optional[str] = None,
+) -> List[str]:
+    """Return matched F21 infrastructure clauses for `alert`, if any."""
+    clauses: List[str] = []
+    if is_container_runtime_proc(_alert_event_field(alert, "proc.name")):
+        clauses.append("runtime_process")
+    if lab_gateway:
+        fd_sip = _alert_event_field(alert, "fd.sip")
+        fd_sport = _alert_event_field(alert, "fd.sport")
+        if (
+            isinstance(fd_sip, str)
+            and fd_sip.strip() == lab_gateway
+            and _is_port_53(fd_sport)
+        ):
+            clauses.append("gateway_dns")
+    return clauses
+
+
 def _resolve_container_prefix(
     container_prefix: Optional[str],
     manifest_path: Optional[Union[str, Path]],
@@ -390,6 +586,17 @@ def _resolve_container_prefix(
     return DEFAULT_CONTAINER_PREFIX
 
 
+def _resolve_lab_gateway(
+    lab_gateway: Optional[str],
+    manifest_path: Optional[Union[str, Path]],
+) -> Optional[str]:
+    if lab_gateway is not None:
+        return lab_gateway or None
+    if manifest_path is not None:
+        return read_gateway_from_manifest(manifest_path)
+    return None
+
+
 def attribute_alert(
     alert: Mapping[str, Any],
     scenario_windows: Mapping[str, Mapping[str, Any]],
@@ -399,6 +606,7 @@ def attribute_alert(
     benign_tolerance_seconds: float = DEFAULT_BENIGN_TOLERANCE_SECONDS,
     container_prefix: Optional[str] = None,
     manifest_path: Optional[Union[str, Path]] = None,
+    lab_gateway: Optional[str] = None,
 ) -> Dict[str, Any]:
     """Return a copy of `alert` annotated with scenario & technique attribution.
 
@@ -406,12 +614,24 @@ def attribute_alert(
     or `benign_actions`.
     """
     prefix = _resolve_container_prefix(container_prefix, manifest_path)
+    resolved_gateway = _resolve_lab_gateway(lab_gateway, manifest_path)
     out = dict(alert)
     falco_technique = extract_falco_technique(out)
     out["falco_technique"] = falco_technique
 
     scenarios = ground_truth.get("scenarios", ground_truth)
     out["rule_technique"] = infer_rule_technique(out, scenarios)
+
+    infra_clauses = _match_infrastructure(out, lab_gateway=resolved_gateway)
+    if infra_clauses:
+        out["attribution"] = "infrastructure"
+        out["attributed_scenario"] = "unattributed"
+        out["ground_truth_technique"] = None
+        out["designated_rule"] = False
+        out["false_positive"] = False
+        out["infrastructure_clause"] = infra_clauses[0]
+        out["infrastructure_clauses"] = infra_clauses
+        return out
 
     alert_ts = parse_utc_timestamp(out.get("timestamp"))
     has_named_cont = bool(_named_alert_container(out))
@@ -516,9 +736,11 @@ def attribute_alerts(
     benign_tolerance_seconds: float = DEFAULT_BENIGN_TOLERANCE_SECONDS,
     container_prefix: Optional[str] = None,
     manifest_path: Optional[Union[str, Path]] = None,
+    lab_gateway: Optional[str] = None,
 ) -> List[Dict[str, Any]]:
     """Pure batch wrapper around `attribute_alert`."""
     prefix = _resolve_container_prefix(container_prefix, manifest_path)
+    resolved_gateway = _resolve_lab_gateway(lab_gateway, manifest_path) or ""
     return [
         attribute_alert(
             a,
@@ -528,6 +750,7 @@ def attribute_alerts(
             benign_actions=benign_actions,
             benign_tolerance_seconds=benign_tolerance_seconds,
             container_prefix=prefix,
+            lab_gateway=resolved_gateway,
         )
         for a in alerts
     ]
@@ -540,12 +763,15 @@ def _summarize_single_view(alerts_view: Sequence[Mapping[str, Any]]) -> Dict[str
     false_positives = 0
     tag_mismatches = 0
     setup_count = 0
+    infrastructure_count = 0
 
     for a in alerts_view:
         att = a.get("attribution") or "unattributed"
         by_attribution[att] = by_attribution.get(att, 0) + 1
         if att == "setup":
             setup_count += 1
+        elif att == "infrastructure":
+            infrastructure_count += 1
         if a.get("false_positive"):
             false_positives += 1
         sid = a.get("attributed_scenario", "unattributed")
@@ -564,6 +790,7 @@ def _summarize_single_view(alerts_view: Sequence[Mapping[str, Any]]) -> Dict[str
         "attributed_count": total - unattributed,
         "unattributed_count": unattributed,
         "setup_count": setup_count,
+        "infrastructure_count": infrastructure_count,
         "false_positive_count": false_positives,
         "tag_mismatches": tag_mismatches,
         "by_scenario": by_scenario,
@@ -585,6 +812,7 @@ def summarize_attribution(attributed_alerts: Sequence[Mapping[str, Any]]) -> Dic
         "ambiguous_count": by_att.get("ambiguous", 0),
         "benign_count": by_att.get("benign", 0),
         "setup_count": by_att.get("setup", 0),
+        "infrastructure_count": by_att.get("infrastructure", 0),
         "ambiguous_excluded": excluded,
         "ambiguous_as_attack": as_attack,
     }

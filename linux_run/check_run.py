@@ -55,7 +55,7 @@ def main():
                 1
                 for a in attributed
                 if a.get("attributed_scenario") == sid
-                and a.get("attribution") != "attack_collateral"
+                and a.get("attribution") not in ("attack_collateral", "infrastructure")
             )
         else:
             n = r.get("match_count", 0)
@@ -103,8 +103,32 @@ def main():
         for (csid, cont, title, rtech), cnt in c_col.most_common():
             print(f"  {cnt:>3}x  [{csid}] {cont} / {title} (rule_technique={rtech})")
 
+    infra = [a for a in attributed if a.get("attribution") == "infrastructure"]
+    print(f"\nInfrastructure alerts ({len(infra)}):")
+    if not infra:
+        print("  (none)")
+    else:
+        c_inf = Counter(
+            (
+                a.get("title", ""),
+                a.get("infrastructure_clause") or "unknown",
+                a.get("rule_technique"),
+            )
+            for a in infra
+        )
+        for (title, clause, rtech), cnt in c_inf.most_common():
+            print(f"  {cnt:>3}x  {title} (clause={clause}, rule_technique={rtech})")
+
     print("\nS8 alerts by (container, process, dest):")
-    c8 = Counter((ev(a, "container.name"), ev(a, "proc.name"), ev(a, "fd.sip") or ev(a, "fd.rip")) for a in by.get("S8", []))
+    if attributed:
+        s8_alerts = [
+            a
+            for a in attributed
+            if a.get("scenario") == "S8" and a.get("attribution") != "infrastructure"
+        ]
+    else:
+        s8_alerts = by.get("S8", [])
+    c8 = Counter((ev(a, "container.name"), ev(a, "proc.name"), ev(a, "fd.sip") or ev(a, "fd.rip")) for a in s8_alerts)
     ext = 0
     for (cont, proc, rip), n in c8.most_common():
         kind = "EXTERNAL (real S8)"
@@ -119,7 +143,7 @@ def main():
         else: review.append(f"S8 noise: {cont}/{proc}->{rip} x{n}")
         print(f"  {n:>3}x  {cont} / {proc} -> {rip}   [{kind}]")
     print(f"  => {ext} S8 alert(s) with a real external destination (expect 2: attack + chain)")
-    if ext == 0 and by.get("S8"):
+    if ext == 0 and s8_alerts:
         review.append("S8 'fired' but NO alert records an external destination — check raw output_fields in falco_alerts_raw.jsonl")
 
     print("\nS5 alerts by source IP:")

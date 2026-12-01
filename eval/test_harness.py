@@ -1996,3 +1996,248 @@ def test_a3a_preflight_podman_and_s5_compat(tmp_path):
         cwd=repo_root,
     )
     assert plugin_fail.returncode != 0
+
+
+def test_f22_check_run_reports_infrastructure_and_ignores_s8_noise(tmp_path, capsys):
+    """F22: check_run prints infrastructure counts per rule and ignores them in S8 noise checks."""
+    import sys
+    from linux_run import check_run
+
+    run_dir = tmp_path / "20261201T000000Z"
+    run_dir.mkdir()
+
+    # Build a clean attack run containing both infrastructure and real S8 alerts
+    s8_infra = {
+        "source": "falco",
+        "scenario": "S8",
+        "title": "SentinelMesh Unexpected Outbound Connection",
+        "timestamp": "2026-12-01T00:05:10Z",
+        "attribution": "infrastructure",
+        "attributed_scenario": "unattributed",
+        "designated_rule": False,
+        "false_positive": False,
+        "infrastructure_clause": "gateway_dns",
+        "rule_technique": "T1041",
+        "event": {
+            "container.name": "sme3-webapp",
+            "proc.name": "python",
+            "fd.sip": "172.19.0.1",
+            "fd.sport": 53,
+        },
+    }
+    crun_infra = {
+        "source": "falco",
+        "scenario": "",
+        "title": "Change thread namespace",
+        "timestamp": "2026-12-01T00:05:11Z",
+        "attribution": "infrastructure",
+        "attributed_scenario": "unattributed",
+        "designated_rule": False,
+        "false_positive": False,
+        "infrastructure_clause": "runtime_process",
+        "rule_technique": "T1611",
+        "event": {
+            "container.name": "host",
+            "proc.name": "crun",
+        },
+    }
+    s8_real_1 = {
+        "source": "falco",
+        "scenario": "S8",
+        "title": "SentinelMesh Unexpected Outbound Connection",
+        "timestamp": "2026-12-01T00:05:20Z",
+        "attribution": "attack",
+        "attributed_scenario": "S8",
+        "designated_rule": True,
+        "false_positive": False,
+        "event": {
+            "container.name": "sme3-webapp",
+            "proc.name": "curl",
+            "fd.sip": "93.184.216.34",
+            "fd.sport": 80,
+        },
+    }
+    s8_real_2 = {
+        **s8_real_1,
+        "timestamp": "2026-12-01T00:10:50Z",
+    }
+    chain_alerts = [
+        {"scenario": "S1", "timestamp": "2026-12-01T00:10:10Z", "attribution": "attack", "attributed_scenario": "S1", "designated_rule": True},
+        {"scenario": "S3", "timestamp": "2026-12-01T00:10:20Z", "attribution": "attack", "attributed_scenario": "S3", "designated_rule": True},
+        {"scenario": "S4", "timestamp": "2026-12-01T00:10:30Z", "attribution": "attack", "attributed_scenario": "S4", "designated_rule": True},
+        {"scenario": "S9", "timestamp": "2026-12-01T00:10:40Z", "attribution": "attack", "attributed_scenario": "S9", "designated_rule": True},
+    ]
+    all_alerts = [s8_infra, crun_infra, s8_real_1, s8_real_2, *chain_alerts]
+    (run_dir / "alerts.jsonl").write_text(
+        "\n".join(json.dumps(a) for a in all_alerts) + "\n", encoding="utf-8"
+    )
+    (run_dir / "alerts_attributed.jsonl").write_text(
+        "\n".join(json.dumps(a) for a in all_alerts) + "\n", encoding="utf-8"
+    )
+    res = {
+        "benign_only": False,
+        "single_scenario_pass_count": 5,
+        "single_scenario_total": 5,
+        "s10_chain_all_stages_fired": True,
+        "attribution_summary": {
+            "by_attribution": {
+                "attack": 6,
+                "attack_collateral": 0,
+                "ambiguous": 0,
+                "benign": 0,
+                "setup": 0,
+                "infrastructure": 2,
+                "unattributed": 0,
+            }
+        },
+        "results": {
+            sid: {"fired": True, "matches_expectation": True, "match_count": 1}
+            for sid in ("S1", "S3", "S4", "S8", "S9")
+        },
+    }
+    (run_dir / "baseline1_results.json").write_text(json.dumps(res), encoding="utf-8")
+
+    old_argv = sys.argv
+    try:
+        sys.argv = ["check_run.py", str(run_dir)]
+        check_run.main()
+    finally:
+        sys.argv = old_argv
+
+    out = capsys.readouterr().out
+    assert "Infrastructure alerts (2):" in out
+    assert "Change thread namespace (clause=runtime_process, rule_technique=T1611)" in out
+    assert "SentinelMesh Unexpected Outbound Connection (clause=gateway_dns, rule_technique=T1041)" in out
+    assert "2 S8 alert(s) with a real external destination" in out
+    assert "S8 noise:" not in out
+    assert "CLEAN:" in out
+
+    # Benign-only run with only infrastructure S8 alerts must not emit S8 noise warning
+    ben_dir = tmp_path / "20261201T000100Z"
+    ben_dir.mkdir()
+    (ben_dir / "alerts.jsonl").write_text(json.dumps(s8_infra) + "\n", encoding="utf-8")
+    (ben_dir / "alerts_attributed.jsonl").write_text(json.dumps(s8_infra) + "\n", encoding="utf-8")
+    ben_res = {
+        "benign_only": True,
+        "single_scenario_pass_count": 0,
+        "single_scenario_total": 0,
+        "s10_chain_all_stages_fired": False,
+        "attribution_summary": {
+            "by_attribution": {
+                "attack": 0,
+                "attack_collateral": 0,
+                "ambiguous": 0,
+                "benign": 0,
+                "setup": 0,
+                "infrastructure": 1,
+                "unattributed": 0,
+            }
+        },
+        "results": {},
+    }
+    (ben_dir / "baseline1_results.json").write_text(json.dumps(ben_res), encoding="utf-8")
+
+    old_argv = sys.argv
+    try:
+        sys.argv = ["check_run.py", str(ben_dir)]
+        check_run.main()
+    finally:
+        sys.argv = old_argv
+
+    ben_out = capsys.readouterr().out
+    assert "Infrastructure alerts (1):" in ben_out
+    assert "S8 noise:" not in ben_out
+    assert "S8 'fired' but NO alert records an external destination" not in ben_out
+    assert "CLEAN:" in ben_out
+
+
+def test_f23_reattribute_dry_run_leaves_files_untouched_and_reports_changes(tmp_path, capsys):
+    """F23: eval/reattribute.py --dry-run prints diff and designated changes without modifying files."""
+    from eval import reattribute
+
+    run_dir = tmp_path / "20261201T010000Z"
+    run_dir.mkdir()
+    (run_dir / "run_manifest.txt").write_text(
+        "container_prefix: sme3\nsubnet: 172.19.0.0/16\n",
+        encoding="utf-8",
+    )
+    windows = {
+        "S8": {"start": "2026-12-01T01:05:00Z", "end": "2026-12-01T01:05:30Z"},
+    }
+    (run_dir / "scenario_windows.json").write_text(json.dumps(windows), encoding="utf-8")
+    (run_dir / "benign_actions.jsonl").write_text("", encoding="utf-8")
+
+    alerts = [
+        {
+            "source": "falco",
+            "scenario": "S8",
+            "severity": "CRITICAL",
+            "title": "SentinelMesh Unexpected Outbound Connection",
+            "timestamp": "2026-12-01T01:05:10Z",
+            "service": "webapp",
+            "falco_tags": ["sentinelmesh", "s8-postexploit", "exfiltration", "network"],
+            "event": {
+                "container.name": "sme3-webapp",
+                "proc.name": "python",
+                "fd.sip": "172.19.0.1",
+                "fd.sport": 53,
+            },
+        },
+        {
+            "source": "falco",
+            "scenario": "S8",
+            "severity": "CRITICAL",
+            "title": "SentinelMesh Unexpected Outbound Connection",
+            "timestamp": "2026-12-01T01:05:15Z",
+            "service": "webapp",
+            "falco_tags": ["sentinelmesh", "s8-postexploit", "exfiltration", "network"],
+            "event": {
+                "container.name": "sme3-webapp",
+                "proc.name": "curl",
+                "fd.sip": "93.184.216.34",
+                "fd.sport": 80,
+            },
+        },
+        {
+            "source": "falco",
+            "scenario": "",
+            "severity": "NOTICE",
+            "title": "Change thread namespace",
+            "timestamp": "2026-12-01T01:05:20Z",
+            "service": "unknown",
+            "falco_tags": ["container", "T1611"],
+            "event": {"container.name": "host", "proc.name": "crun"},
+        },
+    ]
+    (run_dir / "alerts.jsonl").write_text(
+        "\n".join(json.dumps(a) for a in alerts) + "\n", encoding="utf-8"
+    )
+
+    old_att_records = [
+        dict(alerts[0], attribution="attack", attributed_scenario="S8", designated_rule=True),
+        dict(alerts[1], attribution="attack", attributed_scenario="S8", designated_rule=True),
+        dict(alerts[2], attribution="unattributed", attributed_scenario="unattributed", designated_rule=False),
+    ]
+    old_att_text = "\n".join(json.dumps(a) for a in old_att_records) + "\n"
+    old_res_text = json.dumps({"include_stock_falco": True, "benign_only": False, "results": {}})
+    old_rep_text = "unchanged report\n"
+    (run_dir / "alerts_attributed.jsonl").write_text(old_att_text, encoding="utf-8")
+    (run_dir / "baseline1_results.json").write_text(old_res_text, encoding="utf-8")
+    (run_dir / "run_report.txt").write_text(old_rep_text, encoding="utf-8")
+
+    rc = reattribute.main(["--dry-run", str(run_dir)])
+    assert rc == 0
+
+    # Nothing modified, no *.prev created
+    assert (run_dir / "alerts_attributed.jsonl").read_text(encoding="utf-8") == old_att_text
+    assert (run_dir / "baseline1_results.json").read_text(encoding="utf-8") == old_res_text
+    assert (run_dir / "run_report.txt").read_text(encoding="utf-8") == old_rep_text
+    assert not (run_dir / "alerts_attributed.jsonl.prev").exists()
+    assert not (run_dir / "baseline1_results.json.prev").exists()
+    assert not (run_dir / "run_report.txt.prev").exists()
+
+    printed = capsys.readouterr().out
+    assert "[reattribute --dry-run]" in printed
+    assert "infrastructure" in printed
+    assert "designated-rule label changes:" in printed
+    assert "S8     attack -> infrastructure: 1" in printed

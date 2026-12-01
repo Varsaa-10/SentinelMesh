@@ -2,7 +2,7 @@
 """Relabel and rescore one or more existing ENV2 run folders without modifying raw files.
 
 Usage:
-    python3 eval/reattribute.py eval/runs_smoke/20261119T104620Z [...]
+    python3 eval/reattribute.py [--dry-run] eval/runs_smoke/20261119T104620Z [...]
 """
 
 from __future__ import annotations
@@ -81,9 +81,47 @@ def _count_attributions(records: Sequence[Mapping[str, Any]]) -> Counter:
     return Counter((a.get("attribution") or "unattributed") for a in records)
 
 
+def _summarize_designated_changes(
+    before_records: Sequence[Mapping[str, Any]],
+    after_records: Sequence[Mapping[str, Any]],
+) -> Dict[str, Dict[str, int]]:
+    if len(before_records) != len(after_records):
+        return {}
+    grouped: Dict[str, Counter] = {}
+    for old_a, new_a in zip(before_records, after_records):
+        if not (old_a.get("designated_rule") or new_a.get("designated_rule")):
+            continue
+        old_att = old_a.get("attribution") or "unattributed"
+        new_att = new_a.get("attribution") or "unattributed"
+        old_sid = old_a.get("attributed_scenario") or "unattributed"
+        new_sid = new_a.get("attributed_scenario") or "unattributed"
+        if (old_att, old_sid) == (new_att, new_sid):
+            continue
+        sid = (
+            old_sid
+            if old_sid != "unattributed"
+            else (
+                new_sid
+                if new_sid != "unattributed"
+                else str(old_a.get("scenario") or new_a.get("scenario") or "unattributed")
+            )
+        )
+        transition = (
+            f"{old_att} ({old_sid}) -> {new_att} ({new_sid})"
+            if old_sid != new_sid and new_sid != "unattributed"
+            else f"{old_att} -> {new_att}"
+        )
+        grouped.setdefault(sid, Counter())[transition] += 1
+    return {
+        sid: dict(grouped[sid])
+        for sid in sorted(grouped, key=lambda s: (len(s), s))
+    }
+
+
 def reattribute_run(
     run_dir: Path,
     ground_truth_path: Optional[Path] = None,
+    dry_run: bool = False,
 ) -> Dict[str, Any]:
     """Rebuild derived attribution, scoring, and report outputs for `run_dir`."""
     run_path = Path(run_dir)
@@ -112,14 +150,10 @@ def reattribute_run(
     ground_truth = json.loads(gt_file.read_text(encoding="utf-8"))
 
     attributed_path = run_path / "alerts_attributed.jsonl"
-    before_counts = _count_attributions(
-        _load_jsonl(attributed_path) if attributed_path.exists() else []
-    )
+    before_records = _load_jsonl(attributed_path) if attributed_path.exists() else []
+    before_counts = _count_attributions(before_records)
 
     report_path = run_path / "run_report.txt"
-    for target in (attributed_path, results_path, report_path):
-        _backup_to_prev(target)
-
     benign_only = bool(old_summary.get("benign_only", False))
     include_stock_falco = bool(old_summary.get("include_stock_falco", False))
     privileged_debug = bool(old_summary.get("privileged_debug", False))
@@ -132,6 +166,22 @@ def reattribute_run(
         benign_actions=benign_actions,
         manifest_path=run_path / "run_manifest.txt",
     )
+    after_counts = _count_attributions(attributed)
+    designated_changes = _summarize_designated_changes(before_records, attributed)
+
+    if dry_run:
+        return {
+            "run_dir": str(run_path),
+            "dry_run": True,
+            "total_alerts": len(alerts),
+            "before_counts": dict(before_counts),
+            "after_counts": dict(after_counts),
+            "designated_changes": designated_changes,
+        }
+
+    for target in (attributed_path, results_path, report_path):
+        _backup_to_prev(target)
+
     attribution_summary = summarize_attribution(attributed)
     dual_reports = build_dual_reports(
         attributed,
@@ -180,12 +230,13 @@ def reattribute_run(
     report_text = _render_check_run_report(run_path)
     report_path.write_text(report_text, encoding="utf-8")
 
-    after_counts = _count_attributions(attributed)
     return {
         "run_dir": str(run_path),
+        "dry_run": False,
         "total_alerts": len(alerts),
         "before_counts": dict(before_counts),
         "after_counts": dict(after_counts),
+        "designated_changes": designated_changes,
     }
 
 
@@ -194,12 +245,21 @@ def _print_diff(info: Mapping[str, Any]) -> None:
     after = info["after_counts"]
     extras = sorted((set(before) | set(after)) - set(ATTRIBUTION_VALUES))
     keys = list(ATTRIBUTION_VALUES) + extras
-    print(f"[reattribute] {info['run_dir']} ({info['total_alerts']} alerts)")
+    tag = "reattribute --dry-run" if info.get("dry_run") else "reattribute"
+    print(f"[{tag}] {info['run_dir']} ({info['total_alerts']} alerts)")
     print(f"  {'attribution':<20} {'before':>6} {'after':>6} {'delta':>7}")
     for key in keys:
         b = int(before.get(key, 0))
         a = int(after.get(key, 0))
         print(f"  {key:<20} {b:>6} {a:>6} {a - b:>+7}")
+    changes = info.get("designated_changes") or {}
+    if changes:
+        print("  designated-rule label changes:")
+        for sid, transitions in sorted(changes.items(), key=lambda kv: (len(kv[0]), kv[0])):
+            for trans, cnt in sorted(transitions.items()):
+                print(f"    {sid:<6} {trans}: {cnt}")
+    else:
+        print("  designated-rule label changes: none")
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
@@ -212,11 +272,20 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         default=None,
         help="Optional path to ground_truth.json (defaults to run's file if present or eval/ground_truth.json)",
     )
+    ap.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Print before/after attribution counts without writing or backing up files.",
+    )
     args = ap.parse_args(argv)
     gt_override = Path(args.ground_truth) if args.ground_truth else None
 
     for run_dir in args.run_dirs:
-        info = reattribute_run(Path(run_dir), ground_truth_path=gt_override)
+        info = reattribute_run(
+            Path(run_dir),
+            ground_truth_path=gt_override,
+            dry_run=args.dry_run,
+        )
         _print_diff(info)
     return 0
 

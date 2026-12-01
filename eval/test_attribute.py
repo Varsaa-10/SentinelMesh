@@ -568,6 +568,7 @@ def test_f2_target_collateral_helper_host_attack_host_system_and_benign_outside(
         "ambiguous": 0,
         "benign": 1,
         "setup": 0,
+        "infrastructure": 0,
         "unattributed": 1,
     }
 
@@ -888,3 +889,168 @@ def test_attribute_alerts_strips_configured_prefix_from_manifest(tmp_path):
 
     assert r_wrong["attribution"] == "attack_collateral"
     assert r_wrong["attributed_scenario"] == "S1"
+
+
+def test_f21_infrastructure_runtime_processes():
+    """F21(a): container-runtime processes become 'infrastructure' before window/benign/setup."""
+    from eval.attribute import ATTRIBUTION_VALUES, RUNTIME_PROC_NAMES
+
+    assert "infrastructure" in ATTRIBUTION_VALUES
+    gt = _load_gt()
+    windows = {"S1": {"start": "2026-11-30T19:00:00Z", "end": "2026-11-30T19:00:30Z"}}
+    benign_actions = [
+        {
+            "action": "grafana_setup",
+            "container": "sme3-dashboard",
+            "start": "2026-11-30T19:00:05Z",
+            "end": "2026-11-30T19:00:10Z",
+        },
+        {
+            "action": "browse",
+            "container": "sme3-webapp",
+            "start": "2026-11-30T19:00:05Z",
+            "end": "2026-11-30T19:00:10Z",
+        },
+    ]
+
+    proc_names = sorted(RUNTIME_PROC_NAMES) + ["containerd-shim", "containerd-shim-runc-v2"]
+    for idx, pname in enumerate(proc_names):
+        alert = {
+            "source": "falco",
+            "scenario": "S1",
+            "severity": "NOTICE",
+            "title": "Change thread namespace",
+            "timestamp": f"2026-11-30T19:00:{5 + idx % 10:02d}Z",
+            "service": "webapp",
+            "falco_tags": ["container", "T1611"],
+            "event": {
+                "container.name": "sme3-webapp" if idx % 2 == 0 else "sme3-dashboard",
+                "proc.name": pname,
+            },
+        }
+        for benign_only in (False, True):
+            res = attribute_alert(
+                alert,
+                windows,
+                gt,
+                benign_only=benign_only,
+                benign_actions=benign_actions,
+                container_prefix="sme3",
+            )
+            assert res["attribution"] == "infrastructure"
+            assert res["attributed_scenario"] == "unattributed"
+            assert res["ground_truth_technique"] is None
+            assert res["designated_rule"] is False
+            assert res["false_positive"] is False
+            assert res["infrastructure_clause"] == "runtime_process"
+            assert res["infrastructure_clauses"] == ["runtime_process"]
+
+    app_alert = {
+        "source": "falco",
+        "scenario": "S1",
+        "severity": "HIGH",
+        "title": gt["scenarios"]["S1"]["detection"]["expected_title"],
+        "timestamp": "2026-11-30T19:00:20Z",
+        "service": "webapp",
+        "event": {"container.name": "sme3-webapp", "proc.name": "python"},
+    }
+    res_app = attribute_alert(app_alert, windows, gt, container_prefix="sme3")
+    assert res_app["attribution"] == "attack"
+    assert res_app["attributed_scenario"] == "S1"
+    assert "infrastructure_clause" not in res_app
+
+
+def test_f21_infrastructure_gateway_dns_from_manifest(tmp_path):
+    """F21(b): gateway (.0.1) port 53 lookups from manifest subnet become 'infrastructure'."""
+    import hashlib
+    import re
+    from eval.attribute import read_gateway_from_manifest, read_subnet_from_manifest
+
+    gt = _load_gt()
+    windows = {"S8": {"start": "2026-11-30T19:05:00Z", "end": "2026-11-30T19:05:30Z"}}
+
+    # 1. Explicit subnet line in manifest
+    explicit_manifest = tmp_path / "explicit_manifest.txt"
+    explicit_manifest.write_text(
+        "container_prefix: sme3\nsubnet: 172.19.0.0/16\n",
+        encoding="utf-8",
+    )
+    assert read_subnet_from_manifest(explicit_manifest) == "172.19.0.0/16"
+    assert read_gateway_from_manifest(explicit_manifest) == "172.19.0.1"
+
+    # 2. Manifest without literal subnet line, resolved from s08_exfiltration.yaml sha256
+    s08_src = (
+        Path(__file__).resolve().parents[1]
+        / "detection"
+        / "falco-rules"
+        / "s08_exfiltration.yaml"
+    ).read_text(encoding="utf-8").replace("\r\n", "\n")
+    s08_alt = re.sub(r'[a-zA-Z0-9_-]+-(webapp|authservice)', r'sme3-\1', s08_src)
+    s08_alt = re.sub(r'"\d+\.\d+\.0\.([2-6])"', r'"10.50.0.\1"', s08_alt)
+    s08_sha = hashlib.sha256(s08_alt.encode("utf-8")).hexdigest()
+    hash_manifest = tmp_path / "hash_manifest.txt"
+    hash_manifest.write_text(
+        f"container_prefix: sme3\n{s08_sha}  detection/falco-rules/s08_exfiltration.yaml\n",
+        encoding="utf-8",
+    )
+    assert read_subnet_from_manifest(hash_manifest) == "10.50.0.0/16"
+    assert read_gateway_from_manifest(hash_manifest) == "10.50.0.1"
+
+    dns_gateway = {
+        "source": "falco",
+        "scenario": "S8",
+        "severity": "CRITICAL",
+        "title": "SentinelMesh Unexpected Outbound Connection",
+        "timestamp": "2026-11-30T19:05:10Z",
+        "service": "webapp",
+        "falco_tags": ["sentinelmesh", "s8-postexploit", "exfiltration", "network"],
+        "event": {
+            "container.name": "sme3-webapp",
+            "proc.name": "python",
+            "fd.sip": "172.19.0.1",
+            "fd.sport": 53,
+        },
+    }
+    dns_gateway_str_port = {
+        **dns_gateway,
+        "event": {**dns_gateway["event"], "fd.sport": "53"},
+    }
+    gw_non_dns = {
+        **dns_gateway,
+        "event": {**dns_gateway["event"], "fd.sip": "172.19.0.1", "fd.sport": 5000},
+    }
+    external_dns = {
+        **dns_gateway,
+        "event": {**dns_gateway["event"], "fd.sip": "8.8.8.8", "fd.sport": 53},
+    }
+    external_http = {
+        **dns_gateway,
+        "event": {**dns_gateway["event"], "fd.sip": "93.184.216.34", "fd.sport": 80},
+    }
+
+    r_dns, r_str, r_port, r_ext_dns, r_http = attribute_alerts(
+        [dns_gateway, dns_gateway_str_port, gw_non_dns, external_dns, external_http],
+        windows,
+        gt,
+        manifest_path=explicit_manifest,
+    )
+    assert r_dns["attribution"] == "infrastructure"
+    assert r_dns["attributed_scenario"] == "unattributed"
+    assert r_dns["designated_rule"] is False
+    assert r_dns["false_positive"] is False
+    assert r_dns["infrastructure_clause"] == "gateway_dns"
+
+    assert r_str["attribution"] == "infrastructure"
+    assert r_str["infrastructure_clause"] == "gateway_dns"
+
+    assert r_port["attribution"] == "attack"
+    assert r_port["designated_rule"] is True
+
+    assert r_ext_dns["attribution"] == "attack"
+    assert r_http["attribution"] == "attack"
+
+    summary = summarize_attribution([r_dns, r_str, r_port, r_ext_dns, r_http])
+    assert summary["infrastructure_count"] == 2
+    assert summary["by_attribution"]["infrastructure"] == 2
+    assert summary["attack_count"] == 3
+    assert summary["false_positive_count"] == 0
