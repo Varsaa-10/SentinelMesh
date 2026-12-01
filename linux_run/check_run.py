@@ -49,7 +49,15 @@ def main():
     for sid in sorted(all_sids, key=lambda s: (len(s), s)):
         r = res["results"].get(sid, {})
         if sid in by or not sid:
-            n = len(by.get(sid, []))
+            if attributed:
+                n = sum(
+                    1
+                    for a in attributed
+                    if a.get("scenario", "?") == sid
+                    and a.get("attribution") != "infrastructure"
+                )
+            else:
+                n = len(by.get(sid, []))
         elif attributed:
             n = sum(
                 1

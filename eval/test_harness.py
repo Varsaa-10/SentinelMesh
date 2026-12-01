@@ -2151,6 +2151,117 @@ def test_f22_check_run_reports_infrastructure_and_ignores_s8_noise(tmp_path, cap
     assert "CLEAN:" in ben_out
 
 
+def test_f22b_check_run_benign_only_excludes_infrastructure_from_s8_count(tmp_path, capsys):
+    """F22b: benign-only per-scenario counts exclude 'infrastructure' so S8 gateway DNS does not trigger S8 noisy."""
+    import sys
+    from linux_run import check_run
+
+    run_dir = tmp_path / "20261201T020000Z"
+    run_dir.mkdir()
+
+    # > 12 (EXPECT["S8"] * 2) infrastructure S8 alerts to test noise threshold filtering
+    s8_infra_list = [
+        {
+            "source": "falco",
+            "scenario": "S8",
+            "title": "SentinelMesh Unexpected Outbound Connection",
+            "timestamp": f"2026-12-01T02:00:{i:02d}Z",
+            "attribution": "infrastructure",
+            "attributed_scenario": "unattributed",
+            "designated_rule": False,
+            "false_positive": False,
+            "infrastructure_clause": "gateway_dns",
+            "rule_technique": "T1041",
+            "event": {
+                "container.name": "sme3-webapp",
+                "proc.name": "python",
+                "fd.sip": "172.30.0.1",
+                "fd.sport": 53,
+            },
+        }
+        for i in range(15)
+    ]
+    (run_dir / "alerts.jsonl").write_text(
+        "\n".join(json.dumps(a) for a in s8_infra_list) + "\n", encoding="utf-8"
+    )
+    (run_dir / "alerts_attributed.jsonl").write_text(
+        "\n".join(json.dumps(a) for a in s8_infra_list) + "\n", encoding="utf-8"
+    )
+    res = {
+        "benign_only": True,
+        "single_scenario_pass_count": 0,
+        "single_scenario_total": 0,
+        "s10_chain_all_stages_fired": None,
+        "attribution_summary": {
+            "by_attribution": {
+                "attack": 0,
+                "attack_collateral": 0,
+                "ambiguous": 0,
+                "benign": 0,
+                "setup": 0,
+                "infrastructure": 15,
+                "unattributed": 0,
+            }
+        },
+        "results": {},
+    }
+    (run_dir / "baseline1_results.json").write_text(json.dumps(res), encoding="utf-8")
+
+    old_argv = sys.argv
+    try:
+        sys.argv = ["check_run.py", str(run_dir)]
+        check_run.main()
+    finally:
+        sys.argv = old_argv
+
+    out = capsys.readouterr().out
+    s8_line = next(line for line in out.splitlines() if line.strip().startswith("S8 "))
+    assert "alerts=0" in s8_line
+    assert "S8 noisy" not in out
+    assert "Infrastructure alerts (15):" in out
+    assert "CLEAN:" in out
+
+    # Non-infrastructure S8 benign alerts still trigger the S8 noisy warning
+    s8_benign_list = [
+        {
+            **s8_infra_list[0],
+            "timestamp": f"2026-12-01T02:01:{i:02d}Z",
+            "attribution": "benign",
+            "false_positive": True,
+            "event": {
+                "container.name": "sme3-webapp",
+                "proc.name": "curl",
+                "fd.sip": "93.184.216.34",
+                "fd.sport": 80,
+            },
+        }
+        for i in range(15)
+    ]
+    combined = s8_infra_list + s8_benign_list
+    (run_dir / "alerts.jsonl").write_text(
+        "\n".join(json.dumps(a) for a in combined) + "\n", encoding="utf-8"
+    )
+    (run_dir / "alerts_attributed.jsonl").write_text(
+        "\n".join(json.dumps(a) for a in combined) + "\n", encoding="utf-8"
+    )
+    res["attribution_summary"]["by_attribution"]["benign"] = 15
+    (run_dir / "baseline1_results.json").write_text(json.dumps(res), encoding="utf-8")
+
+    with pytest.raises(SystemExit) as exc:
+        old_argv = sys.argv
+        try:
+            sys.argv = ["check_run.py", str(run_dir)]
+            check_run.main()
+        finally:
+            sys.argv = old_argv
+
+    assert exc.value.code == 2
+    noisy_out = capsys.readouterr().out
+    s8_noisy_line = next(line for line in noisy_out.splitlines() if line.strip().startswith("S8 "))
+    assert "alerts=15" in s8_noisy_line
+    assert "S8 noisy (15 vs ~6)" in noisy_out
+
+
 def test_f23_reattribute_dry_run_leaves_files_untouched_and_reports_changes(tmp_path, capsys):
     """F23: eval/reattribute.py --dry-run prints diff and designated changes without modifying files."""
     from eval import reattribute
