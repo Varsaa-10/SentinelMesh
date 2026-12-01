@@ -1,0 +1,2035 @@
+{
+  "task": "A8b-1",
+  "metrics_computed": false,
+  "checksum_verified_raw_files": 114,
+  "alert_rows": {
+    "counts": {
+      "primary": {
+        "by_scenario": {
+          "S1": {
+            "E1": 6,
+            "E2": 6,
+            "E3": 6,
+            "TOTAL": 18
+          },
+          "S2": {
+            "E1": 12,
+            "E2": 12,
+            "E3": 12,
+            "TOTAL": 36
+          },
+          "S3": {
+            "E1": 6,
+            "E2": 6,
+            "E3": 6,
+            "TOTAL": 18
+          },
+          "S4": {
+            "E1": 6,
+            "E2": 6,
+            "E3": 6,
+            "TOTAL": 18
+          },
+          "S5": {
+            "E1": 6,
+            "E2": 6,
+            "E3": 6,
+            "TOTAL": 18
+          },
+          "S6": {
+            "E1": 6,
+            "E2": 6,
+            "E3": 6,
+            "TOTAL": 18
+          },
+          "S7": {
+            "E1": 12,
+            "E2": 12,
+            "E3": 12,
+            "TOTAL": 36
+          },
+          "S8": {
+            "E1": 14,
+            "E2": 10,
+            "E3": 16,
+            "TOTAL": 40
+          },
+          "S9": {
+            "E1": 6,
+            "E2": 6,
+            "E3": 6,
+            "TOTAL": 18
+          },
+          "S10": {
+            "E1": 36,
+            "E2": 38,
+            "E3": 36,
+            "TOTAL": 110
+          },
+          "S11": {
+            "E1": 6,
+            "E2": 6,
+            "E3": 6,
+            "TOTAL": 18
+          },
+          "S12": {
+            "E1": 12,
+            "E2": 12,
+            "E3": 12,
+            "TOTAL": 36
+          },
+          "S13": {
+            "E1": 6,
+            "E2": 6,
+            "E3": 6,
+            "TOTAL": 18
+          },
+          "S14": {
+            "E1": 6,
+            "E2": 6,
+            "E3": 6,
+            "TOTAL": 18
+          },
+          "S15": {
+            "E1": 6,
+            "E2": 6,
+            "E3": 6,
+            "TOTAL": 18
+          },
+          "S16": {
+            "E1": 30,
+            "E2": 30,
+            "E3": 30,
+            "TOTAL": 90
+          },
+          "S17": {
+            "E1": 6,
+            "E2": 6,
+            "E3": 6,
+            "TOTAL": 18
+          },
+          "S18": {
+            "E1": 24,
+            "E2": 24,
+            "E3": 24,
+            "TOTAL": 72
+          },
+          "S19": {
+            "E1": 12,
+            "E2": 12,
+            "E3": 12,
+            "TOTAL": 36
+          },
+          "S20": {
+            "E1": 0,
+            "E2": 0,
+            "E3": 0,
+            "TOTAL": 0
+          },
+          "S21": {
+            "E1": 6,
+            "E2": 6,
+            "E3": 6,
+            "TOTAL": 18
+          },
+          "S22": {
+            "E1": 6,
+            "E2": 6,
+            "E3": 6,
+            "TOTAL": 18
+          },
+          "S23": {
+            "E1": 6,
+            "E2": 6,
+            "E3": 6,
+            "TOTAL": 18
+          },
+          "S24": {
+            "E1": 6,
+            "E2": 6,
+            "E3": 6,
+            "TOTAL": 18
+          },
+          "S25": {
+            "E1": 6,
+            "E2": 6,
+            "E3": 6,
+            "TOTAL": 18
+          },
+          "S26": {
+            "E1": 0,
+            "E2": 0,
+            "E3": 0,
+            "TOTAL": 0
+          },
+          "S27": {
+            "E1": 12,
+            "E2": 12,
+            "E3": 12,
+            "TOTAL": 36
+          },
+          "S28": {
+            "E1": 12,
+            "E2": 12,
+            "E3": 12,
+            "TOTAL": 36
+          },
+          "S29": {
+            "E1": 6,
+            "E2": 6,
+            "E3": 6,
+            "TOTAL": 18
+          }
+        },
+        "by_env_totals": {
+          "E1": 278,
+          "E2": 276,
+          "E3": 280,
+          "TOTAL": 834
+        }
+      },
+      "secondary": {
+        "by_scenario": {
+          "S1": {
+            "E1": 6,
+            "E2": 6,
+            "E3": 6,
+            "TOTAL": 18
+          },
+          "S2": {
+            "E1": 12,
+            "E2": 12,
+            "E3": 12,
+            "TOTAL": 36
+          },
+          "S3": {
+            "E1": 6,
+            "E2": 6,
+            "E3": 6,
+            "TOTAL": 18
+          },
+          "S4": {
+            "E1": 6,
+            "E2": 6,
+            "E3": 6,
+            "TOTAL": 18
+          },
+          "S5": {
+            "E1": 6,
+            "E2": 6,
+            "E3": 6,
+            "TOTAL": 18
+          },
+          "S6": {
+            "E1": 12,
+            "E2": 12,
+            "E3": 12,
+            "TOTAL": 36
+          },
+          "S7": {
+            "E1": 12,
+            "E2": 12,
+            "E3": 12,
+            "TOTAL": 36
+          },
+          "S8": {
+            "E1": 14,
+            "E2": 10,
+            "E3": 16,
+            "TOTAL": 40
+          },
+          "S9": {
+            "E1": 6,
+            "E2": 6,
+            "E3": 6,
+            "TOTAL": 18
+          },
+          "S10": {
+            "E1": 36,
+            "E2": 38,
+            "E3": 36,
+            "TOTAL": 110
+          },
+          "S11": {
+            "E1": 6,
+            "E2": 6,
+            "E3": 6,
+            "TOTAL": 18
+          },
+          "S12": {
+            "E1": 117,
+            "E2": 24,
+            "E3": 138,
+            "TOTAL": 279
+          },
+          "S13": {
+            "E1": 6,
+            "E2": 6,
+            "E3": 6,
+            "TOTAL": 18
+          },
+          "S14": {
+            "E1": 6,
+            "E2": 6,
+            "E3": 6,
+            "TOTAL": 18
+          },
+          "S15": {
+            "E1": 12,
+            "E2": 12,
+            "E3": 12,
+            "TOTAL": 36
+          },
+          "S16": {
+            "E1": 30,
+            "E2": 30,
+            "E3": 30,
+            "TOTAL": 90
+          },
+          "S17": {
+            "E1": 42,
+            "E2": 42,
+            "E3": 42,
+            "TOTAL": 126
+          },
+          "S18": {
+            "E1": 24,
+            "E2": 24,
+            "E3": 24,
+            "TOTAL": 72
+          },
+          "S19": {
+            "E1": 12,
+            "E2": 12,
+            "E3": 12,
+            "TOTAL": 36
+          },
+          "S20": {
+            "E1": 12,
+            "E2": 12,
+            "E3": 12,
+            "TOTAL": 36
+          },
+          "S21": {
+            "E1": 6,
+            "E2": 6,
+            "E3": 6,
+            "TOTAL": 18
+          },
+          "S22": {
+            "E1": 12,
+            "E2": 12,
+            "E3": 12,
+            "TOTAL": 36
+          },
+          "S23": {
+            "E1": 6,
+            "E2": 6,
+            "E3": 6,
+            "TOTAL": 18
+          },
+          "S24": {
+            "E1": 12,
+            "E2": 12,
+            "E3": 12,
+            "TOTAL": 36
+          },
+          "S25": {
+            "E1": 18,
+            "E2": 18,
+            "E3": 18,
+            "TOTAL": 54
+          },
+          "S26": {
+            "E1": 30,
+            "E2": 30,
+            "E3": 30,
+            "TOTAL": 90
+          },
+          "S27": {
+            "E1": 12,
+            "E2": 12,
+            "E3": 12,
+            "TOTAL": 36
+          },
+          "S28": {
+            "E1": 12,
+            "E2": 12,
+            "E3": 12,
+            "TOTAL": 36
+          },
+          "S29": {
+            "E1": 12,
+            "E2": 11,
+            "E3": 7,
+            "TOTAL": 30
+          }
+        },
+        "by_env_totals": {
+          "E1": 503,
+          "E2": 407,
+          "E3": 521,
+          "TOTAL": 1431
+        }
+      },
+      "non_designated_in_secondary": [
+        {
+          "env": "E1",
+          "scenario": "S12",
+          "title": "Read environment variable from /proc files",
+          "truth": "T1552.001",
+          "rule_technique": "T1083",
+          "count": 4
+        },
+        {
+          "env": "E1",
+          "scenario": "S12",
+          "title": "Read sensitive file untrusted",
+          "truth": "T1552.001",
+          "rule_technique": "T1555",
+          "count": 90
+        },
+        {
+          "env": "E1",
+          "scenario": "S12",
+          "title": "Read ssh information",
+          "truth": "T1552.001",
+          "rule_technique": "T1005",
+          "count": 6
+        },
+        {
+          "env": "E1",
+          "scenario": "S12",
+          "title": "SentinelMesh Sensitive Credential File Read",
+          "truth": "T1552.001",
+          "rule_technique": "T1003.008",
+          "count": 5
+        },
+        {
+          "env": "E1",
+          "scenario": "S15",
+          "title": "Launch Suspicious Network Tool in Container",
+          "truth": "T1557.002",
+          "rule_technique": "T1059",
+          "count": 6
+        },
+        {
+          "env": "E1",
+          "scenario": "S17",
+          "title": "Non sudo setuid",
+          "truth": "T1059.004",
+          "rule_technique": "T1548.001",
+          "count": 36
+        },
+        {
+          "env": "E1",
+          "scenario": "S20",
+          "title": "SentinelMesh Sensitive Credential File Read",
+          "truth": "T1098",
+          "rule_technique": "T1003.008",
+          "count": 12
+        },
+        {
+          "env": "E1",
+          "scenario": "S22",
+          "title": "SentinelMesh Sensitive Credential File Read",
+          "truth": "T1020",
+          "rule_technique": "T1003.008",
+          "count": 6
+        },
+        {
+          "env": "E1",
+          "scenario": "S24",
+          "title": "Non sudo setuid",
+          "truth": "T1083",
+          "rule_technique": "T1548.001",
+          "count": 6
+        },
+        {
+          "env": "E1",
+          "scenario": "S25",
+          "title": "Non sudo setuid",
+          "truth": "T1059",
+          "rule_technique": "T1548.001",
+          "count": 12
+        },
+        {
+          "env": "E1",
+          "scenario": "S26",
+          "title": "Non sudo setuid",
+          "truth": "T1564.001",
+          "rule_technique": "T1548.001",
+          "count": 30
+        },
+        {
+          "env": "E1",
+          "scenario": "S29",
+          "title": "Launch Privileged Container",
+          "truth": "T1611",
+          "rule_technique": "T1610",
+          "count": 6
+        },
+        {
+          "env": "E1",
+          "scenario": "S6",
+          "title": "Non sudo setuid",
+          "truth": "T1070",
+          "rule_technique": "T1548.001",
+          "count": 6
+        },
+        {
+          "env": "E2",
+          "scenario": "S12",
+          "title": "Read environment variable from /proc files",
+          "truth": "T1552.001",
+          "rule_technique": "T1083",
+          "count": 6
+        },
+        {
+          "env": "E2",
+          "scenario": "S12",
+          "title": "Read ssh information",
+          "truth": "T1552.001",
+          "rule_technique": "T1005",
+          "count": 6
+        },
+        {
+          "env": "E2",
+          "scenario": "S15",
+          "title": "Launch Suspicious Network Tool in Container",
+          "truth": "T1557.002",
+          "rule_technique": "T1059",
+          "count": 6
+        },
+        {
+          "env": "E2",
+          "scenario": "S17",
+          "title": "Non sudo setuid",
+          "truth": "T1059.004",
+          "rule_technique": "T1548.001",
+          "count": 36
+        },
+        {
+          "env": "E2",
+          "scenario": "S20",
+          "title": "SentinelMesh Sensitive Credential File Read",
+          "truth": "T1098",
+          "rule_technique": "T1003.008",
+          "count": 12
+        },
+        {
+          "env": "E2",
+          "scenario": "S22",
+          "title": "SentinelMesh Sensitive Credential File Read",
+          "truth": "T1020",
+          "rule_technique": "T1003.008",
+          "count": 6
+        },
+        {
+          "env": "E2",
+          "scenario": "S24",
+          "title": "Non sudo setuid",
+          "truth": "T1083",
+          "rule_technique": "T1548.001",
+          "count": 6
+        },
+        {
+          "env": "E2",
+          "scenario": "S25",
+          "title": "Non sudo setuid",
+          "truth": "T1059",
+          "rule_technique": "T1548.001",
+          "count": 12
+        },
+        {
+          "env": "E2",
+          "scenario": "S26",
+          "title": "Non sudo setuid",
+          "truth": "T1564.001",
+          "rule_technique": "T1548.001",
+          "count": 30
+        },
+        {
+          "env": "E2",
+          "scenario": "S29",
+          "title": "Launch Privileged Container",
+          "truth": "T1611",
+          "rule_technique": "T1610",
+          "count": 5
+        },
+        {
+          "env": "E2",
+          "scenario": "S6",
+          "title": "Non sudo setuid",
+          "truth": "T1070",
+          "rule_technique": "T1548.001",
+          "count": 6
+        },
+        {
+          "env": "E3",
+          "scenario": "S12",
+          "title": "Read environment variable from /proc files",
+          "truth": "T1552.001",
+          "rule_technique": "T1083",
+          "count": 6
+        },
+        {
+          "env": "E3",
+          "scenario": "S12",
+          "title": "Read sensitive file untrusted",
+          "truth": "T1552.001",
+          "rule_technique": "T1555",
+          "count": 108
+        },
+        {
+          "env": "E3",
+          "scenario": "S12",
+          "title": "Read ssh information",
+          "truth": "T1552.001",
+          "rule_technique": "T1005",
+          "count": 6
+        },
+        {
+          "env": "E3",
+          "scenario": "S12",
+          "title": "SentinelMesh Sensitive Credential File Read",
+          "truth": "T1552.001",
+          "rule_technique": "T1003.008",
+          "count": 6
+        },
+        {
+          "env": "E3",
+          "scenario": "S15",
+          "title": "Launch Suspicious Network Tool in Container",
+          "truth": "T1557.002",
+          "rule_technique": "T1059",
+          "count": 6
+        },
+        {
+          "env": "E3",
+          "scenario": "S17",
+          "title": "Non sudo setuid",
+          "truth": "T1059.004",
+          "rule_technique": "T1548.001",
+          "count": 36
+        },
+        {
+          "env": "E3",
+          "scenario": "S20",
+          "title": "SentinelMesh Sensitive Credential File Read",
+          "truth": "T1098",
+          "rule_technique": "T1003.008",
+          "count": 12
+        },
+        {
+          "env": "E3",
+          "scenario": "S22",
+          "title": "SentinelMesh Sensitive Credential File Read",
+          "truth": "T1020",
+          "rule_technique": "T1003.008",
+          "count": 6
+        },
+        {
+          "env": "E3",
+          "scenario": "S24",
+          "title": "Non sudo setuid",
+          "truth": "T1083",
+          "rule_technique": "T1548.001",
+          "count": 6
+        },
+        {
+          "env": "E3",
+          "scenario": "S25",
+          "title": "Non sudo setuid",
+          "truth": "T1059",
+          "rule_technique": "T1548.001",
+          "count": 12
+        },
+        {
+          "env": "E3",
+          "scenario": "S26",
+          "title": "Non sudo setuid",
+          "truth": "T1564.001",
+          "rule_technique": "T1548.001",
+          "count": 30
+        },
+        {
+          "env": "E3",
+          "scenario": "S29",
+          "title": "Launch Privileged Container",
+          "truth": "T1611",
+          "rule_technique": "T1610",
+          "count": 1
+        },
+        {
+          "env": "E3",
+          "scenario": "S6",
+          "title": "Non sudo setuid",
+          "truth": "T1070",
+          "rule_technique": "T1548.001",
+          "count": 6
+        }
+      ],
+      "excluded_non_attack_alerts": {
+        "reasons": {
+          "benign": "Outside scenario windows, overlapping benign action (+/-2 s) -> P2 false positive.",
+          "attack_collateral": "Inside scenario window from another lab container, non-lab helper container, or host attack_scripts/ runner.",
+          "unattributed": "Host event not matching scenario script or benign workload.",
+          "infrastructure": "Runtime container orchestration process (runc/crun/containerd-shim/...) or Podman Aardvark-dns gateway DNS (<subnet>.0.1:53).",
+          "setup": "Setup action such as grafana_setup.",
+          "ambiguous": "Overlaps both scenario window and benign action."
+        },
+        "by_env": {
+          "E1": {
+            "attack_collateral": 66,
+            "benign": 411,
+            "infrastructure": 48,
+            "unattributed": 12
+          },
+          "E2": {
+            "attack_collateral": 55,
+            "benign": 435,
+            "infrastructure": 24,
+            "unattributed": 28
+          },
+          "E3": {
+            "attack_collateral": 59,
+            "benign": 377,
+            "infrastructure": 17227
+          }
+        },
+        "totals": {
+          "attack_collateral": 180,
+          "benign": 1223,
+          "infrastructure": 17299,
+          "unattributed": 40
+        },
+        "total_excluded": 18742
+      }
+    },
+    "shape_audit": {
+      "total_checked": 1431,
+      "shape_failure_count": 0,
+      "shape_failures": []
+    },
+    "query_audit": {
+      "query_forms": [
+        "raw",
+        "title_raw",
+        "rewrite"
+      ],
+      "stock_templates_injected_in_memory": true,
+      "stock_template_count_loaded": 96,
+      "stock_injected_alert_count_secondary": 1036,
+      "stock_injected_distinct_rules": 21,
+      "track_a_error_count": 0,
+      "track_a_errors": [],
+      "flag_counts": {
+        "indexed_field_rendered_with_bracket_suffix": 250,
+        "normalizer_rewrote_non_s1_s10_alert": 297,
+        "stock_template_injected_in_memory": 1036
+      },
+      "aname_bracket_na_examples": [
+        {
+          "row_id": "20261119T132542Z:54",
+          "scenario": "S13",
+          "title": "Fileless execution via memfd_create",
+          "raw": "Fileless execution via memfd_create | container_start_ts=1795094703955424402 proc_cwd=/app/ evt_res=SUCCESS proc_sname= gparent=<NA>[2] evt_type=execve user=roo"
+        },
+        {
+          "row_id": "20261119T132542Z:113",
+          "scenario": "S24",
+          "title": "Read environment variable from /proc files",
+          "raw": "Environment variables were retrieved from /proc files | file=/proc/1/environ gparent=<NA>[2] ggparent=<NA>[3] gggparent=<NA>[4] evt_type=open user=fluent user_u"
+        },
+        {
+          "row_id": "20261119T133905Z:48",
+          "scenario": "S12",
+          "title": "Read sensitive file untrusted",
+          "raw": "Sensitive file opened for reading by non-trusted program | file=/etc/pam.conf gparent=<NA>[2] ggparent=<NA>[3] gggparent=<NA>[4] evt_type=openat user=root user_"
+        },
+        {
+          "row_id": "20261119T133905Z:49",
+          "scenario": "S12",
+          "title": "Read sensitive file untrusted",
+          "raw": "Sensitive file opened for reading by non-trusted program | file=/etc/pam.d/su-l gparent=<NA>[2] ggparent=<NA>[3] gggparent=<NA>[4] evt_type=openat user=root use"
+        },
+        {
+          "row_id": "20261119T133905Z:50",
+          "scenario": "S12",
+          "title": "Read sensitive file untrusted",
+          "raw": "Sensitive file opened for reading by non-trusted program | file=/etc/pam.d/su gparent=<NA>[2] ggparent=<NA>[3] gggparent=<NA>[4] evt_type=openat user=root user_"
+        },
+        {
+          "row_id": "20261119T133905Z:51",
+          "scenario": "S12",
+          "title": "Read sensitive file untrusted",
+          "raw": "Sensitive file opened for reading by non-trusted program | file=/etc/pam.d/common-auth gparent=<NA>[2] ggparent=<NA>[3] gggparent=<NA>[4] evt_type=openat user=r"
+        },
+        {
+          "row_id": "20261119T133905Z:52",
+          "scenario": "S12",
+          "title": "Read sensitive file untrusted",
+          "raw": "Sensitive file opened for reading by non-trusted program | file=/etc/pam.d/chfn gparent=<NA>[2] ggparent=<NA>[3] gggparent=<NA>[4] evt_type=openat user=root use"
+        },
+        {
+          "row_id": "20261119T133905Z:53",
+          "scenario": "S12",
+          "title": "Read sensitive file untrusted",
+          "raw": "Sensitive file opened for reading by non-trusted program | file=/etc/pam.d/chpasswd gparent=<NA>[2] ggparent=<NA>[3] gggparent=<NA>[4] evt_type=openat user=root"
+        },
+        {
+          "row_id": "20261119T133905Z:54",
+          "scenario": "S12",
+          "title": "Read sensitive file untrusted",
+          "raw": "Sensitive file opened for reading by non-trusted program | file=/etc/pam.d/runuser gparent=<NA>[2] ggparent=<NA>[3] gggparent=<NA>[4] evt_type=openat user=root "
+        },
+        {
+          "row_id": "20261119T133905Z:55",
+          "scenario": "S12",
+          "title": "Read sensitive file untrusted",
+          "raw": "Sensitive file opened for reading by non-trusted program | file=/etc/pam.d/common-account gparent=<NA>[2] ggparent=<NA>[3] gggparent=<NA>[4] evt_type=openat use"
+        }
+      ],
+      "normalizer_cross_scenario_rewrite_examples": [
+        {
+          "row_id": "20261119T132542Z:28",
+          "scenario": "S6",
+          "designated_rule": false,
+          "truth": "T1070",
+          "title": "Non sudo setuid",
+          "rewrite_preview": "unexpected write to the security log directory by a process other than the log service itself, indicator removal, log tampering"
+        },
+        {
+          "row_id": "20261119T132542Z:53",
+          "scenario": "S12",
+          "designated_rule": false,
+          "truth": "T1552.001",
+          "title": "Read ssh information",
+          "rewrite_preview": "sensitive credential file read, /etc/shadow or SSH key or cloud credential file accessed by an unexpected process, credential dumping"
+        },
+        {
+          "row_id": "20261119T132542Z:73",
+          "scenario": "S17",
+          "designated_rule": false,
+          "truth": "T1059.004",
+          "title": "Non sudo setuid",
+          "rewrite_preview": "Grafana dashboard accessed using default admin credentials or anonymous access with no authenticated identity, valid account abuse"
+        },
+        {
+          "row_id": "20261119T132542Z:74",
+          "scenario": "S17",
+          "designated_rule": false,
+          "truth": "T1059.004",
+          "title": "Non sudo setuid",
+          "rewrite_preview": "Grafana dashboard accessed using default admin credentials or anonymous access with no authenticated identity, valid account abuse"
+        },
+        {
+          "row_id": "20261119T132542Z:75",
+          "scenario": "S17",
+          "designated_rule": false,
+          "truth": "T1059.004",
+          "title": "Non sudo setuid",
+          "rewrite_preview": "Grafana dashboard accessed using default admin credentials or anonymous access with no authenticated identity, valid account abuse"
+        },
+        {
+          "row_id": "20261119T132542Z:76",
+          "scenario": "S17",
+          "designated_rule": true,
+          "truth": "T1059.004",
+          "title": "Execution from /dev/shm",
+          "rewrite_preview": "Grafana dashboard accessed using default admin credentials or anonymous access with no authenticated identity, valid account abuse"
+        },
+        {
+          "row_id": "20261119T132542Z:77",
+          "scenario": "S17",
+          "designated_rule": false,
+          "truth": "T1059.004",
+          "title": "Non sudo setuid",
+          "rewrite_preview": "Grafana dashboard accessed using default admin credentials or anonymous access with no authenticated identity, valid account abuse"
+        },
+        {
+          "row_id": "20261119T132542Z:78",
+          "scenario": "S17",
+          "designated_rule": false,
+          "truth": "T1059.004",
+          "title": "Non sudo setuid",
+          "rewrite_preview": "Grafana dashboard accessed using default admin credentials or anonymous access with no authenticated identity, valid account abuse"
+        },
+        {
+          "row_id": "20261119T132542Z:79",
+          "scenario": "S17",
+          "designated_rule": false,
+          "truth": "T1059.004",
+          "title": "Non sudo setuid",
+          "rewrite_preview": "Grafana dashboard accessed using default admin credentials or anonymous access with no authenticated identity, valid account abuse"
+        },
+        {
+          "row_id": "20261119T132542Z:94",
+          "scenario": "S20",
+          "designated_rule": false,
+          "truth": "T1098",
+          "title": "SentinelMesh Sensitive Credential File Read",
+          "rewrite_preview": "sensitive credential file read, /etc/shadow or SSH key or cloud credential file accessed by an unexpected process, credential dumping"
+        },
+        {
+          "row_id": "20261119T132542Z:95",
+          "scenario": "S20",
+          "designated_rule": false,
+          "truth": "T1098",
+          "title": "SentinelMesh Sensitive Credential File Read",
+          "rewrite_preview": "sensitive credential file read, /etc/shadow or SSH key or cloud credential file accessed by an unexpected process, credential dumping"
+        },
+        {
+          "row_id": "20261119T132542Z:106",
+          "scenario": "S22",
+          "designated_rule": false,
+          "truth": "T1020",
+          "title": "SentinelMesh Sensitive Credential File Read",
+          "rewrite_preview": "sensitive credential file read, /etc/shadow or SSH key or cloud credential file accessed by an unexpected process, credential dumping"
+        },
+        {
+          "row_id": "20261119T132542Z:107",
+          "scenario": "S23",
+          "designated_rule": true,
+          "truth": "T1098.004",
+          "title": "Adding ssh keys to authorized_keys",
+          "rewrite_preview": "sensitive credential file read, /etc/shadow or SSH key or cloud credential file accessed by an unexpected process, credential dumping"
+        },
+        {
+          "row_id": "20261119T132542Z:114",
+          "scenario": "S25",
+          "designated_rule": false,
+          "truth": "T1059",
+          "title": "Non sudo setuid",
+          "rewrite_preview": "unauthorized inbound network connection to the database service from a source not on the allowed client list, remote service abuse"
+        },
+        {
+          "row_id": "20261119T132542Z:115",
+          "scenario": "S25",
+          "designated_rule": false,
+          "truth": "T1059",
+          "title": "Non sudo setuid",
+          "rewrite_preview": "Grafana dashboard accessed using default admin credentials or anonymous access with no authenticated identity, valid account abuse"
+        }
+      ]
+    },
+    "leakage_audit": {
+      "forbidden_phrase_count": 205,
+      "total_track_b_rows_checked": 1431,
+      "failure_count": 0,
+      "failures": []
+    }
+  },
+  "knowledge_sets": {
+    "K_ALL": {
+      "name": "K_ALL",
+      "num_rules": 105,
+      "num_rules_with_technique": 91,
+      "num_rules_without_technique": 14,
+      "rules_without_technique": [
+        "Linux Kernel Module Injection Detected",
+        "Drop and execute new binary in container",
+        "Unexpected UDP Traffic",
+        "Launch Ingress Remote File Copy Tools in Container",
+        "Exfiltrating Artifacts via Kubernetes Control Plane",
+        "Potential Local Privilege Escalation via Environment Variables Misuse",
+        "BPF Program Not Profiled",
+        "Unexpected inbound connection source",
+        "Write below root",
+        "Interpreted procs inbound network activity",
+        "Interpreted procs outbound network activity",
+        "Unprivileged Delegation of Page Faults Handling to a Userspace Process",
+        "Polkit Local Privilege Escalation Vulnerability (CVE-2021-4034)",
+        "Basic Interactive Reconnaissance"
+      ],
+      "techniques_covered_count": 45,
+      "techniques_covered": [
+        "T1003.008",
+        "T1005",
+        "T1020",
+        "T1021",
+        "T1041",
+        "T1046",
+        "T1053.003",
+        "T1055.008",
+        "T1059",
+        "T1059.004",
+        "T1070",
+        "T1072",
+        "T1078",
+        "T1083",
+        "T1098",
+        "T1098.004",
+        "T1110",
+        "T1132",
+        "T1190",
+        "T1195.002",
+        "T1204",
+        "T1205.001",
+        "T1212",
+        "T1222.002",
+        "T1485",
+        "T1496",
+        "T1505",
+        "T1505.003",
+        "T1543",
+        "T1546.004",
+        "T1546.018",
+        "T1548.001",
+        "T1548.003",
+        "T1552",
+        "T1552.001",
+        "T1552.005",
+        "T1555",
+        "T1556",
+        "T1557.002",
+        "T1564.001",
+        "T1565",
+        "T1610",
+        "T1611",
+        "T1620",
+        "T1622"
+      ],
+      "unknown_leaves_count": 0,
+      "unknown_leaves": [],
+      "study25_covered_count": 25,
+      "study25_covered": [
+        "T1003.008",
+        "T1020",
+        "T1021",
+        "T1041",
+        "T1053.003",
+        "T1055.008",
+        "T1059",
+        "T1059.004",
+        "T1070",
+        "T1078",
+        "T1083",
+        "T1098",
+        "T1098.004",
+        "T1110",
+        "T1132",
+        "T1190",
+        "T1212",
+        "T1485",
+        "T1546.004",
+        "T1548.001",
+        "T1552.001",
+        "T1557.002",
+        "T1564.001",
+        "T1611",
+        "T1620"
+      ],
+      "study25_missing": [],
+      "sha256_tools_knowledge_hash": "28b39ee2bb66bccf36d41272cb1e5716754b1905daa5462a49a99c624e63fabc",
+      "sha256_non_empty_techniques": "38d1d3deff261b990d3b5fd94bc0e8b0bdfc4601ddcdee8b74f3bf4dcc230baa"
+    },
+    "K_DESIGNATED": {
+      "name": "K_DESIGNATED",
+      "num_rules": 28,
+      "num_rules_with_technique": 28,
+      "num_rules_without_technique": 0,
+      "rules_without_technique": [],
+      "techniques_covered_count": 25,
+      "techniques_covered": [
+        "T1003.008",
+        "T1020",
+        "T1021",
+        "T1041",
+        "T1053.003",
+        "T1055.008",
+        "T1059",
+        "T1059.004",
+        "T1070",
+        "T1078",
+        "T1083",
+        "T1098",
+        "T1098.004",
+        "T1110",
+        "T1132",
+        "T1190",
+        "T1212",
+        "T1485",
+        "T1546.004",
+        "T1548.001",
+        "T1552.001",
+        "T1557.002",
+        "T1564.001",
+        "T1611",
+        "T1620"
+      ],
+      "unknown_leaves_count": 0,
+      "unknown_leaves": [],
+      "study25_covered_count": 25,
+      "study25_covered": [
+        "T1003.008",
+        "T1020",
+        "T1021",
+        "T1041",
+        "T1053.003",
+        "T1055.008",
+        "T1059",
+        "T1059.004",
+        "T1070",
+        "T1078",
+        "T1083",
+        "T1098",
+        "T1098.004",
+        "T1110",
+        "T1132",
+        "T1190",
+        "T1212",
+        "T1485",
+        "T1546.004",
+        "T1548.001",
+        "T1552.001",
+        "T1557.002",
+        "T1564.001",
+        "T1611",
+        "T1620"
+      ],
+      "study25_missing": [],
+      "sha256_tools_knowledge_hash": "1bc818e8b774dc7dd0cd2f503cd09faf98e8a8c47cd59533a921b5b0b064a4f1",
+      "sha256_non_empty_techniques": "1bc818e8b774dc7dd0cd2f503cd09faf98e8a8c47cd59533a921b5b0b064a4f1"
+    },
+    "LAB_9": {
+      "name": "LAB_9",
+      "num_rules": 9,
+      "num_rules_with_technique": 9,
+      "num_rules_without_technique": 0,
+      "rules_without_technique": [],
+      "techniques_covered_count": 8,
+      "techniques_covered": [
+        "T1003.008",
+        "T1021",
+        "T1041",
+        "T1070",
+        "T1078",
+        "T1110",
+        "T1190",
+        "T1212"
+      ],
+      "unknown_leaves_count": 0,
+      "unknown_leaves": [],
+      "study25_covered_count": 8,
+      "study25_covered": [
+        "T1003.008",
+        "T1021",
+        "T1041",
+        "T1070",
+        "T1078",
+        "T1110",
+        "T1190",
+        "T1212"
+      ],
+      "study25_missing": [
+        "T1020",
+        "T1053.003",
+        "T1055.008",
+        "T1059",
+        "T1059.004",
+        "T1083",
+        "T1098",
+        "T1098.004",
+        "T1132",
+        "T1485",
+        "T1546.004",
+        "T1548.001",
+        "T1552.001",
+        "T1557.002",
+        "T1564.001",
+        "T1611",
+        "T1620"
+      ],
+      "sha256_tools_knowledge_hash": "ec31b0b93e551026427cdb558348a4a7a51e784ae4ddb9fabd817595419e51eb",
+      "sha256_non_empty_techniques": "ec31b0b93e551026427cdb558348a4a7a51e784ae4ddb9fabd817595419e51eb"
+    }
+  },
+  "freeze_hash_comparison": {
+    "K_ALL": {
+      "head_sha256_tools_format": "28b39ee2bb66bccf36d41272cb1e5716754b1905daa5462a49a99c624e63fabc",
+      "freeze_sha256_tools_format": "28b39ee2bb66bccf36d41272cb1e5716754b1905daa5462a49a99c624e63fabc",
+      "equal_tools_format": true,
+      "head_sha256_non_empty_techs": "38d1d3deff261b990d3b5fd94bc0e8b0bdfc4601ddcdee8b74f3bf4dcc230baa",
+      "freeze_sha256_non_empty_techs": "38d1d3deff261b990d3b5fd94bc0e8b0bdfc4601ddcdee8b74f3bf4dcc230baa",
+      "equal_non_empty_techs": true
+    },
+    "K_DESIGNATED": {
+      "head_sha256_tools_format": "1bc818e8b774dc7dd0cd2f503cd09faf98e8a8c47cd59533a921b5b0b064a4f1",
+      "freeze_sha256_tools_format": "1bc818e8b774dc7dd0cd2f503cd09faf98e8a8c47cd59533a921b5b0b064a4f1",
+      "equal_tools_format": true,
+      "head_sha256_non_empty_techs": "1bc818e8b774dc7dd0cd2f503cd09faf98e8a8c47cd59533a921b5b0b064a4f1",
+      "freeze_sha256_non_empty_techs": "1bc818e8b774dc7dd0cd2f503cd09faf98e8a8c47cd59533a921b5b0b064a4f1",
+      "equal_non_empty_techs": true
+    }
+  },
+  "kb_regression_check": {
+    "corpus": "corpus_full",
+    "corpus_size": 706,
+    "old_8_target_set": [
+      "T1003.008",
+      "T1021",
+      "T1041",
+      "T1070",
+      "T1078",
+      "T1110",
+      "T1190",
+      "T1212"
+    ],
+    "default_rule_attachment_matches_old_8_target_set_all_706": true,
+    "explicit_targets_matches_common_build_raw_condition_all_706": true,
+    "make_index_ids_exact": true,
+    "make_index_texts_exact": true,
+    "make_index_field_df_exact": true,
+    "diffs_when_default_8_vs_head_25_targets_count": 17,
+    "diffs_when_default_8_vs_head_25_targets_note": "On HEAD, common.targets() returns 25 techniques so common.build_raw_condition blanks MITRE detection_signatures on the 17 new techniques that lack a lab detector in generate_all(); under the pre-ENV2 8-technique target set (f82808c), rule attachment and targets() are identical (all 706 records match identically)."
+  },
+  "secondary_rule_verification": {
+    "bash_executable": "C:\\Program Files\\Git\\bin\\bash.exe",
+    "attack_capture_count": 18,
+    "all_captures_matched": true,
+    "mismatch_capture_count": 0,
+    "per_capture": [
+      {
+        "run_id": "20261119T132542Z",
+        "env": "E1",
+        "subnet": "172.30.0.0/16",
+        "all_matched": true,
+        "files": {
+          "detection/falco-rules/s05_db_access.yaml": {
+            "manifest": "d1cf78d9351dbb150ec4326995487558f86d98ae12cb20391ac7ecf0ad25ca3b",
+            "rebuilt": "d1cf78d9351dbb150ec4326995487558f86d98ae12cb20391ac7ecf0ad25ca3b",
+            "matched": true
+          },
+          "detection/falco-rules/s06_log_tamper.yaml": {
+            "manifest": "b2ec8833a86ff17fa935076bbef1312bb0673102c6b04a52153c4415583eea54",
+            "rebuilt": "b2ec8833a86ff17fa935076bbef1312bb0673102c6b04a52153c4415583eea54",
+            "matched": true
+          },
+          "detection/falco-rules/s08_exfiltration.yaml": {
+            "manifest": "8aac3cba3759ea9b81b9f8acfa43e14badca3acc37b74cb26e7a8439be3bf677",
+            "rebuilt": "8aac3cba3759ea9b81b9f8acfa43e14badca3acc37b74cb26e7a8439be3bf677",
+            "matched": true
+          },
+          "detection/falco-rules/s09_credential_access.yaml": {
+            "manifest": "ebfdbb65dae93fb0f29cfe2fcc142059e35195589c20c26ba4a684ba5b8a9ad4",
+            "rebuilt": "ebfdbb65dae93fb0f29cfe2fcc142059e35195589c20c26ba4a684ba5b8a9ad4",
+            "matched": true
+          }
+        }
+      },
+      {
+        "run_id": "20261119T133905Z",
+        "env": "E1",
+        "subnet": "172.30.0.0/16",
+        "all_matched": true,
+        "files": {
+          "detection/falco-rules/s05_db_access.yaml": {
+            "manifest": "d1cf78d9351dbb150ec4326995487558f86d98ae12cb20391ac7ecf0ad25ca3b",
+            "rebuilt": "d1cf78d9351dbb150ec4326995487558f86d98ae12cb20391ac7ecf0ad25ca3b",
+            "matched": true
+          },
+          "detection/falco-rules/s06_log_tamper.yaml": {
+            "manifest": "b2ec8833a86ff17fa935076bbef1312bb0673102c6b04a52153c4415583eea54",
+            "rebuilt": "b2ec8833a86ff17fa935076bbef1312bb0673102c6b04a52153c4415583eea54",
+            "matched": true
+          },
+          "detection/falco-rules/s08_exfiltration.yaml": {
+            "manifest": "8aac3cba3759ea9b81b9f8acfa43e14badca3acc37b74cb26e7a8439be3bf677",
+            "rebuilt": "8aac3cba3759ea9b81b9f8acfa43e14badca3acc37b74cb26e7a8439be3bf677",
+            "matched": true
+          },
+          "detection/falco-rules/s09_credential_access.yaml": {
+            "manifest": "ebfdbb65dae93fb0f29cfe2fcc142059e35195589c20c26ba4a684ba5b8a9ad4",
+            "rebuilt": "ebfdbb65dae93fb0f29cfe2fcc142059e35195589c20c26ba4a684ba5b8a9ad4",
+            "matched": true
+          }
+        }
+      },
+      {
+        "run_id": "20261119T135142Z",
+        "env": "E1",
+        "subnet": "10.20.0.0/16",
+        "all_matched": true,
+        "files": {
+          "detection/falco-rules/s05_db_access.yaml": {
+            "manifest": "ef532ea907a1320d9b08cafff409b9758e7a18efe4c836e29cab9e50c4f75de2",
+            "rebuilt": "ef532ea907a1320d9b08cafff409b9758e7a18efe4c836e29cab9e50c4f75de2",
+            "matched": true
+          },
+          "detection/falco-rules/s06_log_tamper.yaml": {
+            "manifest": "b2ec8833a86ff17fa935076bbef1312bb0673102c6b04a52153c4415583eea54",
+            "rebuilt": "b2ec8833a86ff17fa935076bbef1312bb0673102c6b04a52153c4415583eea54",
+            "matched": true
+          },
+          "detection/falco-rules/s08_exfiltration.yaml": {
+            "manifest": "383302d8c60303e7a2627371304bcaaaf77c44ffd66a53c870936ceaa1c4afa9",
+            "rebuilt": "383302d8c60303e7a2627371304bcaaaf77c44ffd66a53c870936ceaa1c4afa9",
+            "matched": true
+          },
+          "detection/falco-rules/s09_credential_access.yaml": {
+            "manifest": "ebfdbb65dae93fb0f29cfe2fcc142059e35195589c20c26ba4a684ba5b8a9ad4",
+            "rebuilt": "ebfdbb65dae93fb0f29cfe2fcc142059e35195589c20c26ba4a684ba5b8a9ad4",
+            "matched": true
+          }
+        }
+      },
+      {
+        "run_id": "20261119T140512Z",
+        "env": "E1",
+        "subnet": "10.20.0.0/16",
+        "all_matched": true,
+        "files": {
+          "detection/falco-rules/s05_db_access.yaml": {
+            "manifest": "ef532ea907a1320d9b08cafff409b9758e7a18efe4c836e29cab9e50c4f75de2",
+            "rebuilt": "ef532ea907a1320d9b08cafff409b9758e7a18efe4c836e29cab9e50c4f75de2",
+            "matched": true
+          },
+          "detection/falco-rules/s06_log_tamper.yaml": {
+            "manifest": "b2ec8833a86ff17fa935076bbef1312bb0673102c6b04a52153c4415583eea54",
+            "rebuilt": "b2ec8833a86ff17fa935076bbef1312bb0673102c6b04a52153c4415583eea54",
+            "matched": true
+          },
+          "detection/falco-rules/s08_exfiltration.yaml": {
+            "manifest": "383302d8c60303e7a2627371304bcaaaf77c44ffd66a53c870936ceaa1c4afa9",
+            "rebuilt": "383302d8c60303e7a2627371304bcaaaf77c44ffd66a53c870936ceaa1c4afa9",
+            "matched": true
+          },
+          "detection/falco-rules/s09_credential_access.yaml": {
+            "manifest": "ebfdbb65dae93fb0f29cfe2fcc142059e35195589c20c26ba4a684ba5b8a9ad4",
+            "rebuilt": "ebfdbb65dae93fb0f29cfe2fcc142059e35195589c20c26ba4a684ba5b8a9ad4",
+            "matched": true
+          }
+        }
+      },
+      {
+        "run_id": "20261119T141841Z",
+        "env": "E1",
+        "subnet": "172.25.0.0/16",
+        "all_matched": true,
+        "files": {
+          "detection/falco-rules/s05_db_access.yaml": {
+            "manifest": "63ca1a1c63f968713e387b40c66db3d2e45d159d2fd96bf417c7b0fbf6fcad6b",
+            "rebuilt": "63ca1a1c63f968713e387b40c66db3d2e45d159d2fd96bf417c7b0fbf6fcad6b",
+            "matched": true
+          },
+          "detection/falco-rules/s06_log_tamper.yaml": {
+            "manifest": "b2ec8833a86ff17fa935076bbef1312bb0673102c6b04a52153c4415583eea54",
+            "rebuilt": "b2ec8833a86ff17fa935076bbef1312bb0673102c6b04a52153c4415583eea54",
+            "matched": true
+          },
+          "detection/falco-rules/s08_exfiltration.yaml": {
+            "manifest": "dc9f2e1c0e6a958742a563c5eff49e8b2b44bf2cefeb093de6ada90a68073ed9",
+            "rebuilt": "dc9f2e1c0e6a958742a563c5eff49e8b2b44bf2cefeb093de6ada90a68073ed9",
+            "matched": true
+          },
+          "detection/falco-rules/s09_credential_access.yaml": {
+            "manifest": "ebfdbb65dae93fb0f29cfe2fcc142059e35195589c20c26ba4a684ba5b8a9ad4",
+            "rebuilt": "ebfdbb65dae93fb0f29cfe2fcc142059e35195589c20c26ba4a684ba5b8a9ad4",
+            "matched": true
+          }
+        }
+      },
+      {
+        "run_id": "20261119T143139Z",
+        "env": "E1",
+        "subnet": "172.25.0.0/16",
+        "all_matched": true,
+        "files": {
+          "detection/falco-rules/s05_db_access.yaml": {
+            "manifest": "63ca1a1c63f968713e387b40c66db3d2e45d159d2fd96bf417c7b0fbf6fcad6b",
+            "rebuilt": "63ca1a1c63f968713e387b40c66db3d2e45d159d2fd96bf417c7b0fbf6fcad6b",
+            "matched": true
+          },
+          "detection/falco-rules/s06_log_tamper.yaml": {
+            "manifest": "b2ec8833a86ff17fa935076bbef1312bb0673102c6b04a52153c4415583eea54",
+            "rebuilt": "b2ec8833a86ff17fa935076bbef1312bb0673102c6b04a52153c4415583eea54",
+            "matched": true
+          },
+          "detection/falco-rules/s08_exfiltration.yaml": {
+            "manifest": "dc9f2e1c0e6a958742a563c5eff49e8b2b44bf2cefeb093de6ada90a68073ed9",
+            "rebuilt": "dc9f2e1c0e6a958742a563c5eff49e8b2b44bf2cefeb093de6ada90a68073ed9",
+            "matched": true
+          },
+          "detection/falco-rules/s09_credential_access.yaml": {
+            "manifest": "ebfdbb65dae93fb0f29cfe2fcc142059e35195589c20c26ba4a684ba5b8a9ad4",
+            "rebuilt": "ebfdbb65dae93fb0f29cfe2fcc142059e35195589c20c26ba4a684ba5b8a9ad4",
+            "matched": true
+          }
+        }
+      },
+      {
+        "run_id": "20261129T172449Z",
+        "env": "E2",
+        "subnet": "172.18.0.0/16",
+        "all_matched": true,
+        "files": {
+          "detection/falco-rules/s05_db_access.yaml": {
+            "manifest": "e46b85f33f7646a02ce1b55c7c38c44d2c5d52cd354fe6279c4793c156b03bca",
+            "rebuilt": "e46b85f33f7646a02ce1b55c7c38c44d2c5d52cd354fe6279c4793c156b03bca",
+            "matched": true
+          },
+          "detection/falco-rules/s06_log_tamper.yaml": {
+            "manifest": "a4e52b61f69a0db9db14b05ba87cb9c42af2770c968a11a57be9fac91c844f62",
+            "rebuilt": "a4e52b61f69a0db9db14b05ba87cb9c42af2770c968a11a57be9fac91c844f62",
+            "matched": true
+          },
+          "detection/falco-rules/s08_exfiltration.yaml": {
+            "manifest": "0f4b801a283d6ae9908f90b9697c2febb873624e68de72cc74ad251cc280229f",
+            "rebuilt": "0f4b801a283d6ae9908f90b9697c2febb873624e68de72cc74ad251cc280229f",
+            "matched": true
+          },
+          "detection/falco-rules/s09_credential_access.yaml": {
+            "manifest": "8373b57c7a2f14710012dea613686ce21288466d919a9b423163f5b9063a6dff",
+            "rebuilt": "8373b57c7a2f14710012dea613686ce21288466d919a9b423163f5b9063a6dff",
+            "matched": true
+          }
+        }
+      },
+      {
+        "run_id": "20261129T173530Z",
+        "env": "E2",
+        "subnet": "172.18.0.0/16",
+        "all_matched": true,
+        "files": {
+          "detection/falco-rules/s05_db_access.yaml": {
+            "manifest": "e46b85f33f7646a02ce1b55c7c38c44d2c5d52cd354fe6279c4793c156b03bca",
+            "rebuilt": "e46b85f33f7646a02ce1b55c7c38c44d2c5d52cd354fe6279c4793c156b03bca",
+            "matched": true
+          },
+          "detection/falco-rules/s06_log_tamper.yaml": {
+            "manifest": "a4e52b61f69a0db9db14b05ba87cb9c42af2770c968a11a57be9fac91c844f62",
+            "rebuilt": "a4e52b61f69a0db9db14b05ba87cb9c42af2770c968a11a57be9fac91c844f62",
+            "matched": true
+          },
+          "detection/falco-rules/s08_exfiltration.yaml": {
+            "manifest": "0f4b801a283d6ae9908f90b9697c2febb873624e68de72cc74ad251cc280229f",
+            "rebuilt": "0f4b801a283d6ae9908f90b9697c2febb873624e68de72cc74ad251cc280229f",
+            "matched": true
+          },
+          "detection/falco-rules/s09_credential_access.yaml": {
+            "manifest": "8373b57c7a2f14710012dea613686ce21288466d919a9b423163f5b9063a6dff",
+            "rebuilt": "8373b57c7a2f14710012dea613686ce21288466d919a9b423163f5b9063a6dff",
+            "matched": true
+          }
+        }
+      },
+      {
+        "run_id": "20261129T174805Z",
+        "env": "E2",
+        "subnet": "10.40.0.0/16",
+        "all_matched": true,
+        "files": {
+          "detection/falco-rules/s05_db_access.yaml": {
+            "manifest": "6d25bad04da6c8f8dd5b63ab52bbf30ad3f3ebc0bf23e6b1303b18e229689777",
+            "rebuilt": "6d25bad04da6c8f8dd5b63ab52bbf30ad3f3ebc0bf23e6b1303b18e229689777",
+            "matched": true
+          },
+          "detection/falco-rules/s06_log_tamper.yaml": {
+            "manifest": "a4e52b61f69a0db9db14b05ba87cb9c42af2770c968a11a57be9fac91c844f62",
+            "rebuilt": "a4e52b61f69a0db9db14b05ba87cb9c42af2770c968a11a57be9fac91c844f62",
+            "matched": true
+          },
+          "detection/falco-rules/s08_exfiltration.yaml": {
+            "manifest": "c21178fb1e7509663917b2244b0f0159fb4846b9da78ce510b87a96004eacbfe",
+            "rebuilt": "c21178fb1e7509663917b2244b0f0159fb4846b9da78ce510b87a96004eacbfe",
+            "matched": true
+          },
+          "detection/falco-rules/s09_credential_access.yaml": {
+            "manifest": "8373b57c7a2f14710012dea613686ce21288466d919a9b423163f5b9063a6dff",
+            "rebuilt": "8373b57c7a2f14710012dea613686ce21288466d919a9b423163f5b9063a6dff",
+            "matched": true
+          }
+        }
+      },
+      {
+        "run_id": "20261129T175843Z",
+        "env": "E2",
+        "subnet": "10.40.0.0/16",
+        "all_matched": true,
+        "files": {
+          "detection/falco-rules/s05_db_access.yaml": {
+            "manifest": "6d25bad04da6c8f8dd5b63ab52bbf30ad3f3ebc0bf23e6b1303b18e229689777",
+            "rebuilt": "6d25bad04da6c8f8dd5b63ab52bbf30ad3f3ebc0bf23e6b1303b18e229689777",
+            "matched": true
+          },
+          "detection/falco-rules/s06_log_tamper.yaml": {
+            "manifest": "a4e52b61f69a0db9db14b05ba87cb9c42af2770c968a11a57be9fac91c844f62",
+            "rebuilt": "a4e52b61f69a0db9db14b05ba87cb9c42af2770c968a11a57be9fac91c844f62",
+            "matched": true
+          },
+          "detection/falco-rules/s08_exfiltration.yaml": {
+            "manifest": "c21178fb1e7509663917b2244b0f0159fb4846b9da78ce510b87a96004eacbfe",
+            "rebuilt": "c21178fb1e7509663917b2244b0f0159fb4846b9da78ce510b87a96004eacbfe",
+            "matched": true
+          },
+          "detection/falco-rules/s09_credential_access.yaml": {
+            "manifest": "8373b57c7a2f14710012dea613686ce21288466d919a9b423163f5b9063a6dff",
+            "rebuilt": "8373b57c7a2f14710012dea613686ce21288466d919a9b423163f5b9063a6dff",
+            "matched": true
+          }
+        }
+      },
+      {
+        "run_id": "20261129T180945Z",
+        "env": "E2",
+        "subnet": "172.28.0.0/16",
+        "all_matched": true,
+        "files": {
+          "detection/falco-rules/s05_db_access.yaml": {
+            "manifest": "285f32f54ba90a0d8151cd6d46e5afe5a3cb6f398215c4cfb530cada1574bedd",
+            "rebuilt": "285f32f54ba90a0d8151cd6d46e5afe5a3cb6f398215c4cfb530cada1574bedd",
+            "matched": true
+          },
+          "detection/falco-rules/s06_log_tamper.yaml": {
+            "manifest": "a4e52b61f69a0db9db14b05ba87cb9c42af2770c968a11a57be9fac91c844f62",
+            "rebuilt": "a4e52b61f69a0db9db14b05ba87cb9c42af2770c968a11a57be9fac91c844f62",
+            "matched": true
+          },
+          "detection/falco-rules/s08_exfiltration.yaml": {
+            "manifest": "40daa98588464dba24a216af9a52c4e4d69f452d2f97a2382481c249e70b024f",
+            "rebuilt": "40daa98588464dba24a216af9a52c4e4d69f452d2f97a2382481c249e70b024f",
+            "matched": true
+          },
+          "detection/falco-rules/s09_credential_access.yaml": {
+            "manifest": "8373b57c7a2f14710012dea613686ce21288466d919a9b423163f5b9063a6dff",
+            "rebuilt": "8373b57c7a2f14710012dea613686ce21288466d919a9b423163f5b9063a6dff",
+            "matched": true
+          }
+        }
+      },
+      {
+        "run_id": "20261129T182020Z",
+        "env": "E2",
+        "subnet": "172.28.0.0/16",
+        "all_matched": true,
+        "files": {
+          "detection/falco-rules/s05_db_access.yaml": {
+            "manifest": "285f32f54ba90a0d8151cd6d46e5afe5a3cb6f398215c4cfb530cada1574bedd",
+            "rebuilt": "285f32f54ba90a0d8151cd6d46e5afe5a3cb6f398215c4cfb530cada1574bedd",
+            "matched": true
+          },
+          "detection/falco-rules/s06_log_tamper.yaml": {
+            "manifest": "a4e52b61f69a0db9db14b05ba87cb9c42af2770c968a11a57be9fac91c844f62",
+            "rebuilt": "a4e52b61f69a0db9db14b05ba87cb9c42af2770c968a11a57be9fac91c844f62",
+            "matched": true
+          },
+          "detection/falco-rules/s08_exfiltration.yaml": {
+            "manifest": "40daa98588464dba24a216af9a52c4e4d69f452d2f97a2382481c249e70b024f",
+            "rebuilt": "40daa98588464dba24a216af9a52c4e4d69f452d2f97a2382481c249e70b024f",
+            "matched": true
+          },
+          "detection/falco-rules/s09_credential_access.yaml": {
+            "manifest": "8373b57c7a2f14710012dea613686ce21288466d919a9b423163f5b9063a6dff",
+            "rebuilt": "8373b57c7a2f14710012dea613686ce21288466d919a9b423163f5b9063a6dff",
+            "matched": true
+          }
+        }
+      },
+      {
+        "run_id": "20261130T185926Z",
+        "env": "E3",
+        "subnet": "172.19.0.0/16",
+        "all_matched": true,
+        "files": {
+          "detection/falco-rules/s05_db_access.yaml": {
+            "manifest": "d2a41376f50ba5a0bd35ff9826ba8ee2e2e9da8ffc71907c82f9f38642bb8d1d",
+            "rebuilt": "d2a41376f50ba5a0bd35ff9826ba8ee2e2e9da8ffc71907c82f9f38642bb8d1d",
+            "matched": true
+          },
+          "detection/falco-rules/s06_log_tamper.yaml": {
+            "manifest": "67f415c26ecee1a538cd8d92535013fe3dba9f359ca8c37d0df2b958167fe62f",
+            "rebuilt": "67f415c26ecee1a538cd8d92535013fe3dba9f359ca8c37d0df2b958167fe62f",
+            "matched": true
+          },
+          "detection/falco-rules/s08_exfiltration.yaml": {
+            "manifest": "a823d51a807540da20ee26487ad7807423a2dab07d8cccc687b1d70b150be46c",
+            "rebuilt": "a823d51a807540da20ee26487ad7807423a2dab07d8cccc687b1d70b150be46c",
+            "matched": true
+          },
+          "detection/falco-rules/s09_credential_access.yaml": {
+            "manifest": "aafbf7d2f69fd345fae1ef0cf440fc3931b96e26a05a72a619a759c2120d85dd",
+            "rebuilt": "aafbf7d2f69fd345fae1ef0cf440fc3931b96e26a05a72a619a759c2120d85dd",
+            "matched": true
+          }
+        }
+      },
+      {
+        "run_id": "20261130T191443Z",
+        "env": "E3",
+        "subnet": "172.19.0.0/16",
+        "all_matched": true,
+        "files": {
+          "detection/falco-rules/s05_db_access.yaml": {
+            "manifest": "d2a41376f50ba5a0bd35ff9826ba8ee2e2e9da8ffc71907c82f9f38642bb8d1d",
+            "rebuilt": "d2a41376f50ba5a0bd35ff9826ba8ee2e2e9da8ffc71907c82f9f38642bb8d1d",
+            "matched": true
+          },
+          "detection/falco-rules/s06_log_tamper.yaml": {
+            "manifest": "67f415c26ecee1a538cd8d92535013fe3dba9f359ca8c37d0df2b958167fe62f",
+            "rebuilt": "67f415c26ecee1a538cd8d92535013fe3dba9f359ca8c37d0df2b958167fe62f",
+            "matched": true
+          },
+          "detection/falco-rules/s08_exfiltration.yaml": {
+            "manifest": "a823d51a807540da20ee26487ad7807423a2dab07d8cccc687b1d70b150be46c",
+            "rebuilt": "a823d51a807540da20ee26487ad7807423a2dab07d8cccc687b1d70b150be46c",
+            "matched": true
+          },
+          "detection/falco-rules/s09_credential_access.yaml": {
+            "manifest": "aafbf7d2f69fd345fae1ef0cf440fc3931b96e26a05a72a619a759c2120d85dd",
+            "rebuilt": "aafbf7d2f69fd345fae1ef0cf440fc3931b96e26a05a72a619a759c2120d85dd",
+            "matched": true
+          }
+        }
+      },
+      {
+        "run_id": "20261130T192801Z",
+        "env": "E3",
+        "subnet": "10.50.0.0/16",
+        "all_matched": true,
+        "files": {
+          "detection/falco-rules/s05_db_access.yaml": {
+            "manifest": "5777375a2901e7669fd4abe42232c62eed55562722d188f67a20d9d6b02e8e42",
+            "rebuilt": "5777375a2901e7669fd4abe42232c62eed55562722d188f67a20d9d6b02e8e42",
+            "matched": true
+          },
+          "detection/falco-rules/s06_log_tamper.yaml": {
+            "manifest": "67f415c26ecee1a538cd8d92535013fe3dba9f359ca8c37d0df2b958167fe62f",
+            "rebuilt": "67f415c26ecee1a538cd8d92535013fe3dba9f359ca8c37d0df2b958167fe62f",
+            "matched": true
+          },
+          "detection/falco-rules/s08_exfiltration.yaml": {
+            "manifest": "36668706d236e5baa641cbbf1e5a17af1634691bf8f179c2eb37f32ec35485a6",
+            "rebuilt": "36668706d236e5baa641cbbf1e5a17af1634691bf8f179c2eb37f32ec35485a6",
+            "matched": true
+          },
+          "detection/falco-rules/s09_credential_access.yaml": {
+            "manifest": "aafbf7d2f69fd345fae1ef0cf440fc3931b96e26a05a72a619a759c2120d85dd",
+            "rebuilt": "aafbf7d2f69fd345fae1ef0cf440fc3931b96e26a05a72a619a759c2120d85dd",
+            "matched": true
+          }
+        }
+      },
+      {
+        "run_id": "20261130T194049Z",
+        "env": "E3",
+        "subnet": "10.50.0.0/16",
+        "all_matched": true,
+        "files": {
+          "detection/falco-rules/s05_db_access.yaml": {
+            "manifest": "5777375a2901e7669fd4abe42232c62eed55562722d188f67a20d9d6b02e8e42",
+            "rebuilt": "5777375a2901e7669fd4abe42232c62eed55562722d188f67a20d9d6b02e8e42",
+            "matched": true
+          },
+          "detection/falco-rules/s06_log_tamper.yaml": {
+            "manifest": "67f415c26ecee1a538cd8d92535013fe3dba9f359ca8c37d0df2b958167fe62f",
+            "rebuilt": "67f415c26ecee1a538cd8d92535013fe3dba9f359ca8c37d0df2b958167fe62f",
+            "matched": true
+          },
+          "detection/falco-rules/s08_exfiltration.yaml": {
+            "manifest": "36668706d236e5baa641cbbf1e5a17af1634691bf8f179c2eb37f32ec35485a6",
+            "rebuilt": "36668706d236e5baa641cbbf1e5a17af1634691bf8f179c2eb37f32ec35485a6",
+            "matched": true
+          },
+          "detection/falco-rules/s09_credential_access.yaml": {
+            "manifest": "aafbf7d2f69fd345fae1ef0cf440fc3931b96e26a05a72a619a759c2120d85dd",
+            "rebuilt": "aafbf7d2f69fd345fae1ef0cf440fc3931b96e26a05a72a619a759c2120d85dd",
+            "matched": true
+          }
+        }
+      },
+      {
+        "run_id": "20261130T195343Z",
+        "env": "E3",
+        "subnet": "172.29.0.0/16",
+        "all_matched": true,
+        "files": {
+          "detection/falco-rules/s05_db_access.yaml": {
+            "manifest": "01cfc61bc701a283147ff903686b29e4392406d1bdd08fda5ee8b4c348583396",
+            "rebuilt": "01cfc61bc701a283147ff903686b29e4392406d1bdd08fda5ee8b4c348583396",
+            "matched": true
+          },
+          "detection/falco-rules/s06_log_tamper.yaml": {
+            "manifest": "67f415c26ecee1a538cd8d92535013fe3dba9f359ca8c37d0df2b958167fe62f",
+            "rebuilt": "67f415c26ecee1a538cd8d92535013fe3dba9f359ca8c37d0df2b958167fe62f",
+            "matched": true
+          },
+          "detection/falco-rules/s08_exfiltration.yaml": {
+            "manifest": "26e63b9acd5445fce34692aa5eac271390d99ebfede25a07569cec84cf8db90d",
+            "rebuilt": "26e63b9acd5445fce34692aa5eac271390d99ebfede25a07569cec84cf8db90d",
+            "matched": true
+          },
+          "detection/falco-rules/s09_credential_access.yaml": {
+            "manifest": "aafbf7d2f69fd345fae1ef0cf440fc3931b96e26a05a72a619a759c2120d85dd",
+            "rebuilt": "aafbf7d2f69fd345fae1ef0cf440fc3931b96e26a05a72a619a759c2120d85dd",
+            "matched": true
+          }
+        }
+      },
+      {
+        "run_id": "20261130T200636Z",
+        "env": "E3",
+        "subnet": "172.29.0.0/16",
+        "all_matched": true,
+        "files": {
+          "detection/falco-rules/s05_db_access.yaml": {
+            "manifest": "01cfc61bc701a283147ff903686b29e4392406d1bdd08fda5ee8b4c348583396",
+            "rebuilt": "01cfc61bc701a283147ff903686b29e4392406d1bdd08fda5ee8b4c348583396",
+            "matched": true
+          },
+          "detection/falco-rules/s06_log_tamper.yaml": {
+            "manifest": "67f415c26ecee1a538cd8d92535013fe3dba9f359ca8c37d0df2b958167fe62f",
+            "rebuilt": "67f415c26ecee1a538cd8d92535013fe3dba9f359ca8c37d0df2b958167fe62f",
+            "matched": true
+          },
+          "detection/falco-rules/s08_exfiltration.yaml": {
+            "manifest": "26e63b9acd5445fce34692aa5eac271390d99ebfede25a07569cec84cf8db90d",
+            "rebuilt": "26e63b9acd5445fce34692aa5eac271390d99ebfede25a07569cec84cf8db90d",
+            "matched": true
+          },
+          "detection/falco-rules/s09_credential_access.yaml": {
+            "manifest": "aafbf7d2f69fd345fae1ef0cf440fc3931b96e26a05a72a619a759c2120d85dd",
+            "rebuilt": "aafbf7d2f69fd345fae1ef0cf440fc3931b96e26a05a72a619a759c2120d85dd",
+            "matched": true
+          }
+        }
+      }
+    ],
+    "by_env_subnet": [
+      {
+        "env": "E1",
+        "subnet": "172.30.0.0/16",
+        "subnet_prefix": "172.30",
+        "rule_hashes": {
+          "detection/falco-rules/s05_db_access.yaml": "d1cf78d9351dbb150ec4326995487558f86d98ae12cb20391ac7ecf0ad25ca3b",
+          "detection/falco-rules/s06_log_tamper.yaml": "b2ec8833a86ff17fa935076bbef1312bb0673102c6b04a52153c4415583eea54",
+          "detection/falco-rules/s08_exfiltration.yaml": "8aac3cba3759ea9b81b9f8acfa43e14badca3acc37b74cb26e7a8439be3bf677",
+          "detection/falco-rules/s09_credential_access.yaml": "ebfdbb65dae93fb0f29cfe2fcc142059e35195589c20c26ba4a684ba5b8a9ad4"
+        },
+        "knowledge_hashes": {
+          "LAB_9": {
+            "num_rules": 9,
+            "techniques_covered_count": 8,
+            "unknown_leaves_count": 0,
+            "study25_covered_count": 8,
+            "sha256_tools_knowledge_hash": "ec31b0b93e551026427cdb558348a4a7a51e784ae4ddb9fabd817595419e51eb",
+            "sha256_non_empty_techniques": "ec31b0b93e551026427cdb558348a4a7a51e784ae4ddb9fabd817595419e51eb"
+          },
+          "K_ALL": {
+            "num_rules": 105,
+            "techniques_covered_count": 45,
+            "unknown_leaves_count": 0,
+            "study25_covered_count": 25,
+            "sha256_tools_knowledge_hash": "28b39ee2bb66bccf36d41272cb1e5716754b1905daa5462a49a99c624e63fabc",
+            "sha256_non_empty_techniques": "38d1d3deff261b990d3b5fd94bc0e8b0bdfc4601ddcdee8b74f3bf4dcc230baa"
+          },
+          "K_DESIGNATED": {
+            "num_rules": 28,
+            "techniques_covered_count": 25,
+            "unknown_leaves_count": 0,
+            "study25_covered_count": 25,
+            "sha256_tools_knowledge_hash": "1bc818e8b774dc7dd0cd2f503cd09faf98e8a8c47cd59533a921b5b0b064a4f1",
+            "sha256_non_empty_techniques": "1bc818e8b774dc7dd0cd2f503cd09faf98e8a8c47cd59533a921b5b0b064a4f1"
+          }
+        }
+      },
+      {
+        "env": "E1",
+        "subnet": "10.20.0.0/16",
+        "subnet_prefix": "10.20",
+        "rule_hashes": {
+          "detection/falco-rules/s05_db_access.yaml": "ef532ea907a1320d9b08cafff409b9758e7a18efe4c836e29cab9e50c4f75de2",
+          "detection/falco-rules/s06_log_tamper.yaml": "b2ec8833a86ff17fa935076bbef1312bb0673102c6b04a52153c4415583eea54",
+          "detection/falco-rules/s08_exfiltration.yaml": "383302d8c60303e7a2627371304bcaaaf77c44ffd66a53c870936ceaa1c4afa9",
+          "detection/falco-rules/s09_credential_access.yaml": "ebfdbb65dae93fb0f29cfe2fcc142059e35195589c20c26ba4a684ba5b8a9ad4"
+        },
+        "knowledge_hashes": {
+          "LAB_9": {
+            "num_rules": 9,
+            "techniques_covered_count": 8,
+            "unknown_leaves_count": 0,
+            "study25_covered_count": 8,
+            "sha256_tools_knowledge_hash": "2e31f7528c91f302c53b4fd3ce713bbcbac7980ed30c762fdc58122924198a3b",
+            "sha256_non_empty_techniques": "2e31f7528c91f302c53b4fd3ce713bbcbac7980ed30c762fdc58122924198a3b"
+          },
+          "K_ALL": {
+            "num_rules": 105,
+            "techniques_covered_count": 45,
+            "unknown_leaves_count": 0,
+            "study25_covered_count": 25,
+            "sha256_tools_knowledge_hash": "2e6b0c1aa6bc5e6a8352d1ffdf5a6755ef9d1ed44ceddb4c40b21557d16e7f28",
+            "sha256_non_empty_techniques": "00b44bdaf8e22a4f863b4ac30068dccc0a3dc963e2af2430712f6d336485d764"
+          },
+          "K_DESIGNATED": {
+            "num_rules": 28,
+            "techniques_covered_count": 25,
+            "unknown_leaves_count": 0,
+            "study25_covered_count": 25,
+            "sha256_tools_knowledge_hash": "675cf176f67f616dbef0100e274ad03c19b884241cee5dcf251b336476b83c56",
+            "sha256_non_empty_techniques": "675cf176f67f616dbef0100e274ad03c19b884241cee5dcf251b336476b83c56"
+          }
+        }
+      },
+      {
+        "env": "E1",
+        "subnet": "172.25.0.0/16",
+        "subnet_prefix": "172.25",
+        "rule_hashes": {
+          "detection/falco-rules/s05_db_access.yaml": "63ca1a1c63f968713e387b40c66db3d2e45d159d2fd96bf417c7b0fbf6fcad6b",
+          "detection/falco-rules/s06_log_tamper.yaml": "b2ec8833a86ff17fa935076bbef1312bb0673102c6b04a52153c4415583eea54",
+          "detection/falco-rules/s08_exfiltration.yaml": "dc9f2e1c0e6a958742a563c5eff49e8b2b44bf2cefeb093de6ada90a68073ed9",
+          "detection/falco-rules/s09_credential_access.yaml": "ebfdbb65dae93fb0f29cfe2fcc142059e35195589c20c26ba4a684ba5b8a9ad4"
+        },
+        "knowledge_hashes": {
+          "LAB_9": {
+            "num_rules": 9,
+            "techniques_covered_count": 8,
+            "unknown_leaves_count": 0,
+            "study25_covered_count": 8,
+            "sha256_tools_knowledge_hash": "82dadde65b717d593b9730491cb7ffff15b70537671c5743db3dd451bbfc14ef",
+            "sha256_non_empty_techniques": "82dadde65b717d593b9730491cb7ffff15b70537671c5743db3dd451bbfc14ef"
+          },
+          "K_ALL": {
+            "num_rules": 105,
+            "techniques_covered_count": 45,
+            "unknown_leaves_count": 0,
+            "study25_covered_count": 25,
+            "sha256_tools_knowledge_hash": "1191fe35e44354234cd5a52d18fa936e3a45620fe68105565e644140eae26464",
+            "sha256_non_empty_techniques": "3a1d8ba727cae517ebb5ab261fa25f9c18e15ac4915258afe3ff09a5a5c0b2d2"
+          },
+          "K_DESIGNATED": {
+            "num_rules": 28,
+            "techniques_covered_count": 25,
+            "unknown_leaves_count": 0,
+            "study25_covered_count": 25,
+            "sha256_tools_knowledge_hash": "8a12059345a8857342c2ff34ecdbbde8aba0b84ec21a5f0cbf2444e178556ce2",
+            "sha256_non_empty_techniques": "8a12059345a8857342c2ff34ecdbbde8aba0b84ec21a5f0cbf2444e178556ce2"
+          }
+        }
+      },
+      {
+        "env": "E2",
+        "subnet": "172.18.0.0/16",
+        "subnet_prefix": "172.18",
+        "rule_hashes": {
+          "detection/falco-rules/s05_db_access.yaml": "e46b85f33f7646a02ce1b55c7c38c44d2c5d52cd354fe6279c4793c156b03bca",
+          "detection/falco-rules/s06_log_tamper.yaml": "a4e52b61f69a0db9db14b05ba87cb9c42af2770c968a11a57be9fac91c844f62",
+          "detection/falco-rules/s08_exfiltration.yaml": "0f4b801a283d6ae9908f90b9697c2febb873624e68de72cc74ad251cc280229f",
+          "detection/falco-rules/s09_credential_access.yaml": "8373b57c7a2f14710012dea613686ce21288466d919a9b423163f5b9063a6dff"
+        },
+        "knowledge_hashes": {
+          "LAB_9": {
+            "num_rules": 9,
+            "techniques_covered_count": 8,
+            "unknown_leaves_count": 0,
+            "study25_covered_count": 8,
+            "sha256_tools_knowledge_hash": "5b442f548c5f7a32d23b3faaf8ab821a86cdb68d2f5a1be0ce0c2d9d9089795a",
+            "sha256_non_empty_techniques": "5b442f548c5f7a32d23b3faaf8ab821a86cdb68d2f5a1be0ce0c2d9d9089795a"
+          },
+          "K_ALL": {
+            "num_rules": 105,
+            "techniques_covered_count": 45,
+            "unknown_leaves_count": 0,
+            "study25_covered_count": 25,
+            "sha256_tools_knowledge_hash": "c6c9ed7a74db5076f92d89392e88a627a2eb3006713b02f8a70ac124e571cc3a",
+            "sha256_non_empty_techniques": "3300d5e3da4a5126c376d8723a19f2da10a1082a61a355e3986df718b8363139"
+          },
+          "K_DESIGNATED": {
+            "num_rules": 28,
+            "techniques_covered_count": 25,
+            "unknown_leaves_count": 0,
+            "study25_covered_count": 25,
+            "sha256_tools_knowledge_hash": "fcdb46ecd7f75ff43edae17acd6a06fc8a9d003fe898e6c5a8908cc8a6ec0823",
+            "sha256_non_empty_techniques": "fcdb46ecd7f75ff43edae17acd6a06fc8a9d003fe898e6c5a8908cc8a6ec0823"
+          }
+        }
+      },
+      {
+        "env": "E2",
+        "subnet": "10.40.0.0/16",
+        "subnet_prefix": "10.40",
+        "rule_hashes": {
+          "detection/falco-rules/s05_db_access.yaml": "6d25bad04da6c8f8dd5b63ab52bbf30ad3f3ebc0bf23e6b1303b18e229689777",
+          "detection/falco-rules/s06_log_tamper.yaml": "a4e52b61f69a0db9db14b05ba87cb9c42af2770c968a11a57be9fac91c844f62",
+          "detection/falco-rules/s08_exfiltration.yaml": "c21178fb1e7509663917b2244b0f0159fb4846b9da78ce510b87a96004eacbfe",
+          "detection/falco-rules/s09_credential_access.yaml": "8373b57c7a2f14710012dea613686ce21288466d919a9b423163f5b9063a6dff"
+        },
+        "knowledge_hashes": {
+          "LAB_9": {
+            "num_rules": 9,
+            "techniques_covered_count": 8,
+            "unknown_leaves_count": 0,
+            "study25_covered_count": 8,
+            "sha256_tools_knowledge_hash": "2777fa5d62f44a4380a951e5da17127689627804de27c3f2617354cef6634193",
+            "sha256_non_empty_techniques": "2777fa5d62f44a4380a951e5da17127689627804de27c3f2617354cef6634193"
+          },
+          "K_ALL": {
+            "num_rules": 105,
+            "techniques_covered_count": 45,
+            "unknown_leaves_count": 0,
+            "study25_covered_count": 25,
+            "sha256_tools_knowledge_hash": "94474ecf924d36453f857255b12ca3770dc8b91ff684778bbb6a9bea61fcaf28",
+            "sha256_non_empty_techniques": "e18c7624c088cfe5169c175a37d5ed6d3922bcc4f02de0d658b78e88c3debaef"
+          },
+          "K_DESIGNATED": {
+            "num_rules": 28,
+            "techniques_covered_count": 25,
+            "unknown_leaves_count": 0,
+            "study25_covered_count": 25,
+            "sha256_tools_knowledge_hash": "64d18f0b4fac38a404d0edbb0782ea34b52cf9a4f462bf8cb2d80cef5dead333",
+            "sha256_non_empty_techniques": "64d18f0b4fac38a404d0edbb0782ea34b52cf9a4f462bf8cb2d80cef5dead333"
+          }
+        }
+      },
+      {
+        "env": "E2",
+        "subnet": "172.28.0.0/16",
+        "subnet_prefix": "172.28",
+        "rule_hashes": {
+          "detection/falco-rules/s05_db_access.yaml": "285f32f54ba90a0d8151cd6d46e5afe5a3cb6f398215c4cfb530cada1574bedd",
+          "detection/falco-rules/s06_log_tamper.yaml": "a4e52b61f69a0db9db14b05ba87cb9c42af2770c968a11a57be9fac91c844f62",
+          "detection/falco-rules/s08_exfiltration.yaml": "40daa98588464dba24a216af9a52c4e4d69f452d2f97a2382481c249e70b024f",
+          "detection/falco-rules/s09_credential_access.yaml": "8373b57c7a2f14710012dea613686ce21288466d919a9b423163f5b9063a6dff"
+        },
+        "knowledge_hashes": {
+          "LAB_9": {
+            "num_rules": 9,
+            "techniques_covered_count": 8,
+            "unknown_leaves_count": 0,
+            "study25_covered_count": 8,
+            "sha256_tools_knowledge_hash": "b1e9d355788a50eb8ba8cb08fca0d584c331294623429d3fb8bf294ce4ce6707",
+            "sha256_non_empty_techniques": "b1e9d355788a50eb8ba8cb08fca0d584c331294623429d3fb8bf294ce4ce6707"
+          },
+          "K_ALL": {
+            "num_rules": 105,
+            "techniques_covered_count": 45,
+            "unknown_leaves_count": 0,
+            "study25_covered_count": 25,
+            "sha256_tools_knowledge_hash": "a6cb79e80663fbb390def1bb57a80adde33e746a67a866b625e0f5a6207c1ee4",
+            "sha256_non_empty_techniques": "3c3f078a9920b693b459514733892c9c177f3945f5268488f890ebbd9a07c8bf"
+          },
+          "K_DESIGNATED": {
+            "num_rules": 28,
+            "techniques_covered_count": 25,
+            "unknown_leaves_count": 0,
+            "study25_covered_count": 25,
+            "sha256_tools_knowledge_hash": "230c5af3788d1abf64e79a5368d9dd4f2103769cd355e23e551f458a67fed427",
+            "sha256_non_empty_techniques": "230c5af3788d1abf64e79a5368d9dd4f2103769cd355e23e551f458a67fed427"
+          }
+        }
+      },
+      {
+        "env": "E3",
+        "subnet": "172.19.0.0/16",
+        "subnet_prefix": "172.19",
+        "rule_hashes": {
+          "detection/falco-rules/s05_db_access.yaml": "d2a41376f50ba5a0bd35ff9826ba8ee2e2e9da8ffc71907c82f9f38642bb8d1d",
+          "detection/falco-rules/s06_log_tamper.yaml": "67f415c26ecee1a538cd8d92535013fe3dba9f359ca8c37d0df2b958167fe62f",
+          "detection/falco-rules/s08_exfiltration.yaml": "a823d51a807540da20ee26487ad7807423a2dab07d8cccc687b1d70b150be46c",
+          "detection/falco-rules/s09_credential_access.yaml": "aafbf7d2f69fd345fae1ef0cf440fc3931b96e26a05a72a619a759c2120d85dd"
+        },
+        "knowledge_hashes": {
+          "LAB_9": {
+            "num_rules": 9,
+            "techniques_covered_count": 8,
+            "unknown_leaves_count": 0,
+            "study25_covered_count": 8,
+            "sha256_tools_knowledge_hash": "be681d6b030727f005aa8b2971839a6963c1528adaed187674d252a9349f4403",
+            "sha256_non_empty_techniques": "be681d6b030727f005aa8b2971839a6963c1528adaed187674d252a9349f4403"
+          },
+          "K_ALL": {
+            "num_rules": 105,
+            "techniques_covered_count": 45,
+            "unknown_leaves_count": 0,
+            "study25_covered_count": 25,
+            "sha256_tools_knowledge_hash": "3f95c3e7c4c8b02c56b0fa34008f214bb4029e943d643d9939389db080af0baf",
+            "sha256_non_empty_techniques": "7ddcd705cf7ea10d3c7939d23e50b87d12e69cf4a3f06433603fa66e30cd6939"
+          },
+          "K_DESIGNATED": {
+            "num_rules": 28,
+            "techniques_covered_count": 25,
+            "unknown_leaves_count": 0,
+            "study25_covered_count": 25,
+            "sha256_tools_knowledge_hash": "1a1ad313fa8407ac10f255e18249a2cf4bdccd394bd20510b494fc3ab87e61c5",
+            "sha256_non_empty_techniques": "1a1ad313fa8407ac10f255e18249a2cf4bdccd394bd20510b494fc3ab87e61c5"
+          }
+        }
+      },
+      {
+        "env": "E3",
+        "subnet": "10.50.0.0/16",
+        "subnet_prefix": "10.50",
+        "rule_hashes": {
+          "detection/falco-rules/s05_db_access.yaml": "5777375a2901e7669fd4abe42232c62eed55562722d188f67a20d9d6b02e8e42",
+          "detection/falco-rules/s06_log_tamper.yaml": "67f415c26ecee1a538cd8d92535013fe3dba9f359ca8c37d0df2b958167fe62f",
+          "detection/falco-rules/s08_exfiltration.yaml": "36668706d236e5baa641cbbf1e5a17af1634691bf8f179c2eb37f32ec35485a6",
+          "detection/falco-rules/s09_credential_access.yaml": "aafbf7d2f69fd345fae1ef0cf440fc3931b96e26a05a72a619a759c2120d85dd"
+        },
+        "knowledge_hashes": {
+          "LAB_9": {
+            "num_rules": 9,
+            "techniques_covered_count": 8,
+            "unknown_leaves_count": 0,
+            "study25_covered_count": 8,
+            "sha256_tools_knowledge_hash": "795e0b487eeada8f6627d4af3f51469aea70ae5d9876297e3dfc1b0e9ad68f68",
+            "sha256_non_empty_techniques": "795e0b487eeada8f6627d4af3f51469aea70ae5d9876297e3dfc1b0e9ad68f68"
+          },
+          "K_ALL": {
+            "num_rules": 105,
+            "techniques_covered_count": 45,
+            "unknown_leaves_count": 0,
+            "study25_covered_count": 25,
+            "sha256_tools_knowledge_hash": "ef725c319b2901ccfbdbc8ba240360f9efb06f4438616f271d538634f17f0878",
+            "sha256_non_empty_techniques": "f82e43e5dec1b7fec623be6e480fa1b08b51c42f66c821b12ecd2cfd512d5e02"
+          },
+          "K_DESIGNATED": {
+            "num_rules": 28,
+            "techniques_covered_count": 25,
+            "unknown_leaves_count": 0,
+            "study25_covered_count": 25,
+            "sha256_tools_knowledge_hash": "402c9a5400d20a5ddf80bdf6d1cbd3a121f203efe41cd1c890dc550644931286",
+            "sha256_non_empty_techniques": "402c9a5400d20a5ddf80bdf6d1cbd3a121f203efe41cd1c890dc550644931286"
+          }
+        }
+      },
+      {
+        "env": "E3",
+        "subnet": "172.29.0.0/16",
+        "subnet_prefix": "172.29",
+        "rule_hashes": {
+          "detection/falco-rules/s05_db_access.yaml": "01cfc61bc701a283147ff903686b29e4392406d1bdd08fda5ee8b4c348583396",
+          "detection/falco-rules/s06_log_tamper.yaml": "67f415c26ecee1a538cd8d92535013fe3dba9f359ca8c37d0df2b958167fe62f",
+          "detection/falco-rules/s08_exfiltration.yaml": "26e63b9acd5445fce34692aa5eac271390d99ebfede25a07569cec84cf8db90d",
+          "detection/falco-rules/s09_credential_access.yaml": "aafbf7d2f69fd345fae1ef0cf440fc3931b96e26a05a72a619a759c2120d85dd"
+        },
+        "knowledge_hashes": {
+          "LAB_9": {
+            "num_rules": 9,
+            "techniques_covered_count": 8,
+            "unknown_leaves_count": 0,
+            "study25_covered_count": 8,
+            "sha256_tools_knowledge_hash": "1d1c8b017297240b973851726d3a091d39d8564ab43a74a2205e54c57154e5c0",
+            "sha256_non_empty_techniques": "1d1c8b017297240b973851726d3a091d39d8564ab43a74a2205e54c57154e5c0"
+          },
+          "K_ALL": {
+            "num_rules": 105,
+            "techniques_covered_count": 45,
+            "unknown_leaves_count": 0,
+            "study25_covered_count": 25,
+            "sha256_tools_knowledge_hash": "4ead315cea9ea5971e382f41de506cacd747a2d524892589aae4d2fcaab1f2e3",
+            "sha256_non_empty_techniques": "17be4412b22e8470f8d8e3d91a06ee85fc3fb943925654912334b7f2e1245828"
+          },
+          "K_DESIGNATED": {
+            "num_rules": 28,
+            "techniques_covered_count": 25,
+            "unknown_leaves_count": 0,
+            "study25_covered_count": 25,
+            "sha256_tools_knowledge_hash": "9ee29cd3417120c0eba399646d483924e92ebefee54b7ba7d99355dadf496d52",
+            "sha256_non_empty_techniques": "9ee29cd3417120c0eba399646d483924e92ebefee54b7ba7d99355dadf496d52"
+          }
+        }
+      }
+    ]
+  }
+}
