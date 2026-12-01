@@ -110,6 +110,9 @@ python analysis_env2/p3_error_analysis.py
 
 # 5. A8c: P5 gate, P6 calibration + reliability plot, P2 gate share, Prediction 4 (~5.5-8 min)
 python analysis_env2/run_a8c.py
+
+# 6. Figures 2-4 of the v6 manuscript
+python analysis_env2/make_figures_v6.py results_env2 results_env2/figures
 ```
 
 Optional test suite verifying all ENV2 analysis invariants (`26` tests, `~2 min`):
@@ -129,6 +132,7 @@ python -m pytest analysis_env2/ -v
 | **3. A8b-2** | `python analysis_env2/run_a8b2.py` | `2722 s` (`~45.4 min` cold CPU: P3 `2704.7 s`, P4 `17.6 s`; `229 s` with `--model-cache` + `--secondary-cache`) | `P3_metrics.{csv,json}`, `P3_paired_stats.{csv,json}`, `P3_per_scenario.{csv,json}`, `P3_cross_env_3x3.{csv,json}`, `P4_loto.{csv,json}`, `P4_per_technique.csv`, `predictions_A8b.json`, `summary.md` (Sec. 5–7) |
 | **4. A8b-3** | `python analysis_env2/p3_error_analysis.py` | `27.8 s` | `P3_error_analysis.{json,md}` |
 | **5. A8c** | `python analysis_env2/run_a8c.py` | `327.3 s` (`~5.5 min`; up to `~8.3 min` under contention) | `P5_gate.{csv,json}`, `P5_per_scenario.csv`, `P6_calibration.{csv,json}`, `P6_reliability_bins.csv`, `figures/P6_reliability.png`, `P2_gate_share.{csv,json}`, `predictions_A8c.json`, `summary.md` (Sec. 8–11) |
+| **6. Figures v6** | `python analysis_env2/make_figures_v6.py results_env2 results_env2/figures` | `2.8 s` | `figures/fig2_false_alarms.{pdf,png}`, `figures/fig3_retrieval.{pdf,png}`, `figures/fig4_reliability.{pdf,png}` |
 | Tests | `python -m pytest analysis_env2/ -v` | `123.8 s` (`~2.1 min`) | `26 passed` |
 
 *Note on `run_a8b2.py` optional acceleration flags:* `--export-secondary-cache CACHE.pkl` / `--secondary-cache CACHE.pkl` caches the 3×3 bash rebuilds and `--model-cache MODELS.pkl` checkpoints unique ATTACK-BERT/TRAM query and corpus encodings without changing outputs.
