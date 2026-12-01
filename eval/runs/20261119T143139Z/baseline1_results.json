@@ -188,6 +188,7 @@
     "attributed_count": 100,
     "unattributed_count": 58,
     "setup_count": 0,
+    "infrastructure_count": 8,
     "false_positive_count": 48,
     "tag_mismatches": 45,
     "by_scenario": {
@@ -227,7 +228,8 @@
       "ambiguous": 0,
       "benign": 48,
       "setup": 0,
-      "unattributed": 10
+      "infrastructure": 8,
+      "unattributed": 2
     },
     "attack_count": 89,
     "attack_collateral_count": 11,
@@ -238,6 +240,7 @@
       "attributed_count": 100,
       "unattributed_count": 58,
       "setup_count": 0,
+      "infrastructure_count": 8,
       "false_positive_count": 48,
       "tag_mismatches": 45,
       "by_scenario": {
@@ -277,7 +280,8 @@
         "ambiguous": 0,
         "benign": 48,
         "setup": 0,
-        "unattributed": 10
+        "infrastructure": 8,
+        "unattributed": 2
       }
     },
     "ambiguous_as_attack": {
@@ -285,6 +289,7 @@
       "attributed_count": 100,
       "unattributed_count": 58,
       "setup_count": 0,
+      "infrastructure_count": 8,
       "false_positive_count": 48,
       "tag_mismatches": 45,
       "by_scenario": {
@@ -324,7 +329,8 @@
         "ambiguous": 0,
         "benign": 48,
         "setup": 0,
-        "unattributed": 10
+        "infrastructure": 8,
+        "unattributed": 2
       }
     }
   },
@@ -2424,6 +2430,7 @@
         "attributed_count": 100,
         "unattributed_count": 58,
         "setup_count": 0,
+        "infrastructure_count": 8,
         "false_positive_count": 48,
         "tag_mismatches": 45,
         "by_scenario": {
@@ -2463,7 +2470,8 @@
           "ambiguous": 0,
           "benign": 48,
           "setup": 0,
-          "unattributed": 10
+          "infrastructure": 8,
+          "unattributed": 2
         }
       },
       "results": {
@@ -4555,6 +4563,7 @@
         "attributed_count": 100,
         "unattributed_count": 58,
         "setup_count": 0,
+        "infrastructure_count": 8,
         "false_positive_count": 48,
         "tag_mismatches": 45,
         "by_scenario": {
@@ -4594,7 +4603,8 @@
           "ambiguous": 0,
           "benign": 48,
           "setup": 0,
-          "unattributed": 10
+          "infrastructure": 8,
+          "unattributed": 2
         }
       },
       "results": {

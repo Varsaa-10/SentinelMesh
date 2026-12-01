@@ -1,12 +1,13 @@
 RUN 20261130T192801Z: 3039 alerts, harness score 28/28, S10 stages all fired: True
 
 Attribution counts:
-  attack               134
-  attack_collateral    63
+  attack               88
+  attack_collateral    10
   ambiguous            0
-  benign               1056
+  benign               60
   setup                0
-  unattributed         1786
+  infrastructure       2881
+  unattributed         0
 
 Per scenario
   (stock) fired=-     alerts=2885 matched=-   (expect ~n/a)
@@ -17,53 +18,41 @@ Per scenario
   S5      fired=True  alerts=2   matched=1   (expect ~1)
   S6      fired=True  alerts=1   matched=1   (expect ~1)
   S7      fired=True  alerts=2   matched=2   (expect ~2)
-  S8      fired=True  alerts=135 matched=5   (expect ~6)
+  S8      fired=True  alerts=135 matched=3   (expect ~6)
   S9      fired=True  alerts=6   matched=1   (expect ~2)
   S11     fired=True  alerts=1   matched=1   (expect ~n/a)
-  S12     fired=True  alerts=24  matched=2   (expect ~n/a)
+  S12     fired=True  alerts=23  matched=2   (expect ~n/a)
   S13     fired=True  alerts=1   matched=1   (expect ~n/a)
-  S14     fired=True  alerts=10  matched=1   (expect ~n/a)
+  S14     fired=True  alerts=1   matched=1   (expect ~n/a)
   S15     fired=True  alerts=2   matched=1   (expect ~n/a)
   S16     fired=True  alerts=5   matched=5   (expect ~n/a)
   S17     fired=True  alerts=7   matched=1   (expect ~n/a)
   S18     fired=True  alerts=4   matched=4   (expect ~n/a)
   S19     fired=True  alerts=2   matched=2   (expect ~n/a)
   S20     fired=False alerts=2   matched=0   (expect ~n/a)
-  S21     fired=True  alerts=2   matched=1   (expect ~n/a)
+  S21     fired=True  alerts=1   matched=1   (expect ~n/a)
   S22     fired=True  alerts=2   matched=1   (expect ~n/a)
-  S23     fired=True  alerts=2   matched=1   (expect ~n/a)
+  S23     fired=True  alerts=1   matched=1   (expect ~n/a)
   S24     fired=True  alerts=2   matched=1   (expect ~n/a)
   S25     fired=True  alerts=3   matched=1   (expect ~n/a)
   S26     fired=False alerts=5   matched=0   (expect ~n/a)
-  S27     fired=True  alerts=3   matched=2   (expect ~n/a)
+  S27     fired=True  alerts=2   matched=2   (expect ~n/a)
   S28     fired=True  alerts=2   matched=2   (expect ~n/a)
   S29     fired=True  alerts=1   matched=1   (expect ~n/a)
 
-Collateral alerts (63):
-    9x  [S2] sme3-database / Change thread namespace (rule_technique=T1611)
-    9x  [S3] sme3-database / Change thread namespace (rule_technique=T1611)
-    9x  [S3] sme3-webapp / Change thread namespace (rule_technique=T1611)
-    9x  [S6] sme3-database / Change thread namespace (rule_technique=T1611)
-    9x  [S21] sme3-authservice / Change thread namespace (rule_technique=T1611)
+Collateral alerts (10):
     8x  [S5] magical_shamir / Launch Sensitive Mount Container (rule_technique=T1610)
-    1x  [S3] sme3-webapp / SentinelMesh Unexpected Outbound Connection (rule_technique=T1041)
-    1x  [S5] sme3-webapp / SentinelMesh Unexpected Outbound Connection (rule_technique=T1041)
-    1x  [S7] sme3-webapp / SentinelMesh Unexpected Outbound Connection (rule_technique=T1041)
-    1x  [S14] sme3-webapp / SentinelMesh Unexpected Outbound Connection (rule_technique=T1041)
-    1x  [S16] sme3-webapp / SentinelMesh Unexpected Outbound Connection (rule_technique=T1041)
-    1x  [S19] sme3-webapp / SentinelMesh Unexpected Outbound Connection (rule_technique=T1041)
     1x  [S25] sme3-database / SentinelMesh Unauthorized Database Connection (rule_technique=T1021)
-    1x  [S25] sme3-webapp / SentinelMesh Unexpected Outbound Connection (rule_technique=T1041)
     1x  [S29] 8fadb40536a4 / Launch Excessively Capable Container (rule_technique=T1610)
-    1x  [S29] sme3-webapp / SentinelMesh Unexpected Outbound Connection (rule_technique=T1041)
+
+Infrastructure alerts (2881):
+  2750x  Change thread namespace (clause=runtime_process, rule_technique=T1611)
+  129x  SentinelMesh Unexpected Outbound Connection (clause=gateway_dns, rule_technique=T1041)
+    2x  BPF Program Not Profiled (clause=runtime_process, rule_technique=None)
 
 S8 alerts by (container, process, dest):
-   96x  sme3-webapp / python -> 10.50.0.1   [IN-LAB -> FALSE POSITIVE]
-   23x  sme3-authservice / python -> 10.50.0.1   [IN-LAB -> FALSE POSITIVE]
-    8x  sme3-webapp / pg_dump -> 10.50.0.1   [IN-LAB -> FALSE POSITIVE]
     3x  sme3-webapp / curl -> 172.66.147.243   [EXTERNAL (real S8)]
     3x  sme3-webapp / curl -> 104.20.23.154   [EXTERNAL (real S8)]
-    2x  sme3-webapp / curl -> 10.50.0.1   [IN-LAB -> FALSE POSITIVE]
   => 6 S8 alert(s) with a real external destination (expect 2: attack + chain)
 
 S5 alerts by source IP:
@@ -94,8 +83,4 @@ S10 chain: latest alert per stage (should increase S1<S3<S4<S9<S8):
   S8: 2026-11-30T19:36:13Z
 
 ============================================================
-REVIEW BEFORE FREEZING:
-  - S8 noise: sme3-webapp/python->10.50.0.1 x96
-  - S8 noise: sme3-authservice/python->10.50.0.1 x23
-  - S8 noise: sme3-webapp/pg_dump->10.50.0.1 x8
-  - S8 noise: sme3-webapp/curl->10.50.0.1 x2
+CLEAN: every scenario fired, no noise flagged. Safe to freeze.

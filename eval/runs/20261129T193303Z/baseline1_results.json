@@ -15,6 +15,7 @@
     "attributed_count": 0,
     "unattributed_count": 570,
     "setup_count": 0,
+    "infrastructure_count": 0,
     "false_positive_count": 570,
     "tag_mismatches": 0,
     "by_scenario": {},
@@ -24,6 +25,7 @@
       "ambiguous": 0,
       "benign": 570,
       "setup": 0,
+      "infrastructure": 0,
       "unattributed": 0
     },
     "attack_count": 0,
@@ -35,6 +37,7 @@
       "attributed_count": 0,
       "unattributed_count": 570,
       "setup_count": 0,
+      "infrastructure_count": 0,
       "false_positive_count": 570,
       "tag_mismatches": 0,
       "by_scenario": {},
@@ -44,6 +47,7 @@
         "ambiguous": 0,
         "benign": 570,
         "setup": 0,
+        "infrastructure": 0,
         "unattributed": 0
       }
     },
@@ -52,6 +56,7 @@
       "attributed_count": 0,
       "unattributed_count": 570,
       "setup_count": 0,
+      "infrastructure_count": 0,
       "false_positive_count": 570,
       "tag_mismatches": 0,
       "by_scenario": {},
@@ -61,6 +66,7 @@
         "ambiguous": 0,
         "benign": 570,
         "setup": 0,
+        "infrastructure": 0,
         "unattributed": 0
       }
     }
@@ -83,6 +89,7 @@
         "attributed_count": 0,
         "unattributed_count": 570,
         "setup_count": 0,
+        "infrastructure_count": 0,
         "false_positive_count": 570,
         "tag_mismatches": 0,
         "by_scenario": {},
@@ -92,6 +99,7 @@
           "ambiguous": 0,
           "benign": 570,
           "setup": 0,
+          "infrastructure": 0,
           "unattributed": 0
         }
       },
@@ -106,6 +114,7 @@
         "attributed_count": 0,
         "unattributed_count": 570,
         "setup_count": 0,
+        "infrastructure_count": 0,
         "false_positive_count": 570,
         "tag_mismatches": 0,
         "by_scenario": {},
@@ -115,6 +124,7 @@
           "ambiguous": 0,
           "benign": 570,
           "setup": 0,
+          "infrastructure": 0,
           "unattributed": 0
         }
       },

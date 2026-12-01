@@ -6,6 +6,7 @@ Attribution counts:
   ambiguous            0
   benign               570
   setup                0
+  infrastructure       0
   unattributed         0
 
 Per scenario
@@ -21,6 +22,9 @@ Per scenario
   S9      fired=-     alerts=0   matched=-   (expect ~2)
 
 Collateral alerts (0):
+  (none)
+
+Infrastructure alerts (0):
   (none)
 
 S8 alerts by (container, process, dest):

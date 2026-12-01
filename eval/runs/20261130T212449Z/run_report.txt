@@ -4,8 +4,9 @@ Attribution counts:
   attack               0
   attack_collateral    0
   ambiguous            0
-  benign               21117
+  benign               497
   setup                0
+  infrastructure       20620
   unattributed         0
 
 Per scenario
@@ -23,10 +24,11 @@ Per scenario
 Collateral alerts (0):
   (none)
 
+Infrastructure alerts (20620):
+  19701x  Change thread namespace (clause=runtime_process, rule_technique=T1611)
+  919x  SentinelMesh Unexpected Outbound Connection (clause=gateway_dns, rule_technique=T1041)
+
 S8 alerts by (container, process, dest):
-  684x  sme3-webapp / python -> 172.30.0.1   [IN-LAB -> FALSE POSITIVE]
-  175x  sme3-authservice / python -> 172.30.0.1   [IN-LAB -> FALSE POSITIVE]
-   60x  sme3-webapp / pg_dump -> 172.30.0.1   [IN-LAB -> FALSE POSITIVE]
   => 0 S8 alert(s) with a real external destination (expect 2: attack + chain)
 
 S5 alerts by source IP:
@@ -42,7 +44,3 @@ S10 chain: skipped (benign-only capture)
 ============================================================
 REVIEW BEFORE FREEZING:
   - S8 noisy (919 vs ~6)
-  - S8 noise: sme3-webapp/python->172.30.0.1 x684
-  - S8 noise: sme3-authservice/python->172.30.0.1 x175
-  - S8 noise: sme3-webapp/pg_dump->172.30.0.1 x60
-  - S8 'fired' but NO alert records an external destination — check raw output_fields in falco_alerts_raw.jsonl

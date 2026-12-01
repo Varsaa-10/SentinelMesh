@@ -6,7 +6,8 @@ Attribution counts:
   ambiguous            0
   benign               71
   setup                0
-  unattributed         6
+  infrastructure       4
+  unattributed         2
 
 Per scenario
   (stock) fired=-     alerts=132 matched=-   (expect ~n/a)
@@ -43,6 +44,9 @@ Collateral alerts (10):
     8x  [S5] busy_cohen / Launch Sensitive Mount Container (rule_technique=T1610)
     1x  [S25] smx-database / SentinelMesh Unauthorized Database Connection (rule_technique=T1021)
     1x  [S29] fa8f5c4a61a7 / Launch Excessively Capable Container (rule_technique=T1610)
+
+Infrastructure alerts (4):
+    4x  BPF Program Not Profiled (clause=runtime_process, rule_technique=None)
 
 S8 alerts by (container, process, dest):
     3x  smx-webapp / curl -> 104.20.23.154   [EXTERNAL (real S8)]
