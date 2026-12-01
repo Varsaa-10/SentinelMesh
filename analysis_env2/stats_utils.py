@@ -3,9 +3,13 @@
 from __future__ import annotations
 
 import math
-from typing import Iterable, List, Sequence, Tuple
+from typing import Any, Dict, Iterable, List, Sequence, Tuple
 
+import numpy as np
 from scipy import stats
+
+BOOT_SEED_DEFAULT: int = 20261201
+BOOT_DRAWS_DEFAULT: int = 4000
 
 
 def clopper_pearson_ci(k: int, n: int, alpha: float = 0.05) -> Tuple[float, float]:
@@ -113,3 +117,151 @@ def holm_bonferroni(p_values: Iterable[float]) -> List[float]:
         running_max = min(1.0, max(running_max, scaled))
         adjusted[orig_idx] = running_max
     return adjusted
+
+
+def _encode_clusters(labels: Sequence[Any]) -> Tuple[np.ndarray, int]:
+    """Deterministically encode cluster labels into `[0, k-1]` sorted by `str(label)`."""
+    uniq = sorted(set(labels), key=lambda x: str(x))
+    lookup = {val: i for i, val in enumerate(uniq)}
+    idx = np.array([lookup[val] for val in labels], dtype=np.int64)
+    return idx, len(uniq)
+
+
+def two_way_cluster_bootstrap_matrix(
+    metric_matrix: np.ndarray,
+    cluster_a: Sequence[Any],
+    cluster_b: Sequence[Any],
+    *,
+    seed: int = BOOT_SEED_DEFAULT,
+    draws: int = BOOT_DRAWS_DEFAULT,
+) -> Dict[str, Any]:
+    """Pigeonhole two-way cluster bootstrap over `(cluster_a x cluster_b)` for a metric matrix `(n, m)`."""
+    mat = np.asarray(metric_matrix, dtype=np.float64)
+    if mat.ndim == 1:
+        mat = mat[:, None]
+    n, m = mat.shape
+    if n <= 0:
+        raise ValueError("metric_matrix must contain at least one row")
+    if len(cluster_a) != n or len(cluster_b) != n:
+        raise ValueError(
+            f"Cluster lengths ({len(cluster_a)}, {len(cluster_b)}) must equal row count {n}"
+        )
+
+    idx_a, n_a = _encode_clusters(cluster_a)
+    idx_b, n_b = _encode_clusters(cluster_b)
+    rng = np.random.default_rng(seed)
+
+    boot = np.empty((draws, m), dtype=np.float64)
+    for b_idx in range(draws):
+        ca = np.bincount(rng.integers(0, n_a, size=n_a), minlength=n_a)
+        cb = np.bincount(rng.integers(0, n_b, size=n_b), minlength=n_b)
+        w = (ca[idx_a] * cb[idx_b]).astype(np.float64)
+        w_sum = float(w.sum())
+        if w_sum > 0.0:
+            boot[b_idx] = (w @ mat) / w_sum
+        else:
+            boot[b_idx] = np.nan
+
+    lows = np.nanpercentile(boot, 2.5, axis=0)
+    highs = np.nanpercentile(boot, 97.5, axis=0)
+    return {
+        "n_rows": int(n),
+        "n_cluster_a": int(n_a),
+        "n_cluster_b": int(n_b),
+        "draws": int(draws),
+        "seed": int(seed),
+        "point": [float(v) for v in mat.mean(axis=0)],
+        "ci95": [[float(lo), float(hi)] for lo, hi in zip(lows, highs)],
+    }
+
+
+def two_way_cluster_bootstrap(
+    values: Sequence[float],
+    cluster_a: Sequence[Any],
+    cluster_b: Sequence[Any],
+    *,
+    seed: int = BOOT_SEED_DEFAULT,
+    draws: int = BOOT_DRAWS_DEFAULT,
+) -> Tuple[float, float]:
+    """Return 95% two-way cluster bootstrap CI `(low, high)` for a 1D vector."""
+    res = two_way_cluster_bootstrap_matrix(
+        np.asarray(values, dtype=np.float64),
+        cluster_a,
+        cluster_b,
+        seed=seed,
+        draws=draws,
+    )
+    lo, hi = res["ci95"][0]
+    return float(lo), float(hi)
+
+
+def one_way_cluster_bootstrap_matrix(
+    metric_matrix: np.ndarray,
+    clusters: Sequence[Any],
+    *,
+    seed: int = BOOT_SEED_DEFAULT,
+    draws: int = BOOT_DRAWS_DEFAULT,
+) -> Dict[str, Any]:
+    """One-way cluster bootstrap over `clusters` (e.g., held-out techniques in P4)."""
+    mat = np.asarray(metric_matrix, dtype=np.float64)
+    if mat.ndim == 1:
+        mat = mat[:, None]
+    n, m = mat.shape
+    if n <= 0:
+        raise ValueError("metric_matrix must contain at least one row")
+    if len(clusters) != n:
+        raise ValueError(f"Cluster length {len(clusters)} must equal row count {n}")
+
+    idx_c, n_c = _encode_clusters(clusters)
+    rng = np.random.default_rng(seed)
+
+    boot = np.empty((draws, m), dtype=np.float64)
+    for b_idx in range(draws):
+        cc = np.bincount(rng.integers(0, n_c, size=n_c), minlength=n_c)
+        w = cc[idx_c].astype(np.float64)
+        w_sum = float(w.sum())
+        if w_sum > 0.0:
+            boot[b_idx] = (w @ mat) / w_sum
+        else:
+            boot[b_idx] = np.nan
+
+    lows = np.nanpercentile(boot, 2.5, axis=0)
+    highs = np.nanpercentile(boot, 97.5, axis=0)
+    return {
+        "n_rows": int(n),
+        "n_clusters": int(n_c),
+        "draws": int(draws),
+        "seed": int(seed),
+        "point": [float(v) for v in mat.mean(axis=0)],
+        "ci95": [[float(lo), float(hi)] for lo, hi in zip(lows, highs)],
+    }
+
+
+def exact_mcnemar(hits_a: Sequence[int], hits_b: Sequence[int]) -> Dict[str, Any]:
+    """Paired exact two-sided McNemar binomial test on binary hit vectors."""
+    a = np.asarray(hits_a, dtype=np.int64)
+    b = np.asarray(hits_b, dtype=np.int64)
+    if a.shape != b.shape or a.ndim != 1:
+        raise ValueError(f"Mismatched binary hit shapes: {a.shape} vs {b.shape}")
+    if len(a) == 0:
+        raise ValueError("Paired McNemar inputs cannot be empty")
+    n10 = int(((a == 1) & (b == 0)).sum())
+    n01 = int(((a == 0) & (b == 1)).sum())
+    n_disc = n10 + n01
+    p_val = (
+        1.0
+        if n_disc == 0
+        else float(stats.binomtest(min(n10, n01), n_disc, 0.5, alternative="two-sided").pvalue)
+    )
+    acc_a = float(a.mean())
+    acc_b = float(b.mean())
+    return {
+        "n": int(len(a)),
+        "acc_a": acc_a,
+        "acc_b": acc_b,
+        "diff": acc_a - acc_b,
+        "n_a_only": n10,
+        "n_b_only": n01,
+        "n_discordant": n_disc,
+        "p_mcnemar_exact": p_val,
+    }

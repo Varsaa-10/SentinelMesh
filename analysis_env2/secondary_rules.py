@@ -162,17 +162,14 @@ def verify_freeze_before_env2_hashes(repo_root: Path = REPO_ROOT) -> Dict[str, A
     }
 
 
-def rebuild_and_verify_secondary_rules(
-    dataset: Optional[LoadedDataset] = None,
+def _collect_secondary_env_subnet_state(
+    dataset: LoadedDataset,
     *,
     repo_root: Path = REPO_ROOT,
     bash_exe: Optional[str] = None,
+    include_knowledge_objects: bool = False,
 ) -> Dict[str, Any]:
-    """Rebuild lab rules in an isolated temp tree for every (env, subnet), verify all 18 attack
-    capture manifests, and generate frozen knowledge + SHA-256 hashes per (env, subnet).
-    """
-    if dataset is None:
-        dataset = load_dataset(repo_root=repo_root, verify_checksums=True)
+    """Extract HEAD once, rebuild lab rules for each (env, subnet), verify capture manifests, and generate knowledge."""
     bash = bash_exe or find_bash_executable()
     if not bash:
         raise RuntimeError("Git Bash / POSIX bash executable not found")
@@ -205,14 +202,37 @@ def rebuild_and_verify_secondary_rules(
                 )
 
             rule_hashes = {rel: _sha256_file(tmp_path / rel) for rel in LAB_RULE_FILES}
-            knowledge_hashes = _generate_knowledge_hashes_in_subprocess(tmp_path)
-            combo_results[(env_id, subnet_cidr)] = {
+            ks = build_knowledge_sets(tmp_path)
+            knowledge_hashes = {
+                label: {
+                    k: ks[sum_key][k]
+                    for k in (
+                        "num_rules",
+                        "techniques_covered_count",
+                        "unknown_leaves_count",
+                        "study25_covered_count",
+                        "sha256_tools_knowledge_hash",
+                        "sha256_non_empty_techniques",
+                    )
+                }
+                for label, sum_key in (
+                    ("LAB_9", "summary_lab"),
+                    ("K_ALL", "summary_k_all"),
+                    ("K_DESIGNATED", "summary_k_designated"),
+                )
+            }
+            entry: Dict[str, Any] = {
                 "env": env_id,
                 "subnet": subnet_cidr,
                 "subnet_prefix": prefix,
                 "rule_hashes": rule_hashes,
                 "knowledge_hashes": knowledge_hashes,
             }
+            if include_knowledge_objects:
+                entry["dks_k_all"] = ks["dks_k_all"]
+                entry["dks_k_all_non_empty"] = [d for d in ks["dks_k_all"] if d.technique]
+                entry["dks_k_designated"] = [d for d in ks["dks_k_designated"] if d.technique]
+            combo_results[(env_id, subnet_cidr)] = entry
 
     per_capture: List[Dict[str, Any]] = []
     mismatches = 0
@@ -246,5 +266,49 @@ def rebuild_and_verify_secondary_rules(
         "all_captures_matched": mismatches == 0 and len(per_capture) == 18,
         "mismatch_capture_count": mismatches,
         "per_capture": per_capture,
-        "by_env_subnet": list(combo_results.values()),
+        "combo_map": combo_results,
     }
+
+
+def rebuild_and_verify_secondary_rules(
+    dataset: Optional[LoadedDataset] = None,
+    *,
+    repo_root: Path = REPO_ROOT,
+    bash_exe: Optional[str] = None,
+) -> Dict[str, Any]:
+    """Rebuild lab rules in an isolated temp tree for every (env, subnet), verify all 18 attack
+    capture manifests, and generate frozen knowledge + SHA-256 hashes per (env, subnet).
+    """
+    if dataset is None:
+        dataset = load_dataset(repo_root=repo_root, verify_checksums=True)
+    state = _collect_secondary_env_subnet_state(
+        dataset,
+        repo_root=repo_root,
+        bash_exe=bash_exe,
+        include_knowledge_objects=False,
+    )
+    combo_map = state.pop("combo_map")
+    state["by_env_subnet"] = list(combo_map.values())
+    return state
+
+
+def build_secondary_knowledge_sets(
+    dataset: Optional[LoadedDataset] = None,
+    *,
+    repo_root: Path = REPO_ROOT,
+    bash_exe: Optional[str] = None,
+) -> Dict[Tuple[str, str], Dict[str, Any]]:
+    """Return regenerated knowledge objects and verified hashes keyed by `(env, subnet)`."""
+    if dataset is None:
+        dataset = load_dataset(repo_root=repo_root, verify_checksums=True)
+    state = _collect_secondary_env_subnet_state(
+        dataset,
+        repo_root=repo_root,
+        bash_exe=bash_exe,
+        include_knowledge_objects=True,
+    )
+    if not state["all_captures_matched"]:
+        raise RuntimeError(
+            f"Secondary rule manifest verification failed: {state['mismatch_capture_count']} capture mismatch(es)"
+        )
+    return state["combo_map"]

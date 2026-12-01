@@ -1,0 +1,263 @@
+{
+  "prediction_1": {
+    "statement": "Track B top-1 stays below 5% in every environment.",
+    "primary_decision_method": "dahr",
+    "verdict": "held",
+    "held_on_dahr": true,
+    "dahr_by_env": {
+      "E1": {
+        "P@1": 0.02158273381294964,
+        "P@1_ci95": [
+          0.0,
+          0.07692307692307693
+        ],
+        "n": 278,
+        "below_5pct": true
+      },
+      "E2": {
+        "P@1": 0.021739130434782608,
+        "P@1_ci95": [
+          0.0,
+          0.07692307692307693
+        ],
+        "n": 276,
+        "below_5pct": true
+      },
+      "E3": {
+        "P@1": 0.02142857142857143,
+        "P@1_ci95": [
+          0.0,
+          0.07644536991670754
+        ],
+        "n": 280,
+        "below_5pct": true
+      }
+    },
+    "dahr_pooled": {
+      "P@1": 0.02158273381294964,
+      "P@1_ci95": [
+        0.0,
+        0.07693409742120348
+      ],
+      "n": 834
+    },
+    "all_methods_summary": {
+      "dahr": {
+        "E1": 0.02158273381294964,
+        "E2": 0.021739130434782608,
+        "E3": 0.02142857142857143,
+        "POOLED": 0.02158273381294964,
+        "max_env_p1": 0.021739130434782608,
+        "all_envs_below_5pct": true
+      },
+      "bm25": {
+        "E1": 0.02158273381294964,
+        "E2": 0.021739130434782608,
+        "E3": 0.02142857142857143,
+        "POOLED": 0.02158273381294964,
+        "max_env_p1": 0.021739130434782608,
+        "all_envs_below_5pct": true
+      },
+      "attack_bert": {
+        "E1": 0.06474820143884892,
+        "E2": 0.09420289855072464,
+        "E3": 0.11428571428571428,
+        "POOLED": 0.09112709832134293,
+        "max_env_p1": 0.11428571428571428,
+        "all_envs_below_5pct": false
+      },
+      "attack_bert_windowed": {
+        "E1": 0.2158273381294964,
+        "E2": 0.2391304347826087,
+        "E3": 0.2571428571428571,
+        "POOLED": 0.23741007194244604,
+        "max_env_p1": 0.2571428571428571,
+        "all_envs_below_5pct": false
+      },
+      "tram_exact_all": {
+        "E1": 0.0,
+        "E2": 0.0,
+        "E3": 0.0,
+        "POOLED": 0.0,
+        "max_env_p1": 0.0,
+        "all_envs_below_5pct": true
+      },
+      "tram_exact_covered": {
+        "E1": 0.0,
+        "E2": 0.0,
+        "E3": 0.0,
+        "POOLED": 0.0,
+        "max_env_p1": 0.0,
+        "all_envs_below_5pct": true
+      },
+      "tram_parent_all": {
+        "E1": 0.02158273381294964,
+        "E2": 0.021739130434782608,
+        "E3": 0.02142857142857143,
+        "POOLED": 0.02158273381294964,
+        "max_env_p1": 0.021739130434782608,
+        "all_envs_below_5pct": true
+      },
+      "tram_parent_covered": {
+        "E1": 0.031914893617021274,
+        "E2": 0.03225806451612903,
+        "E3": 0.031578947368421054,
+        "POOLED": 0.031914893617021274,
+        "max_env_p1": 0.03225806451612903,
+        "all_envs_below_5pct": true
+      }
+    },
+    "minilm_status": {
+      "available": false,
+      "reason": "SENTINELMESH_MINILM_ONNX is unset and no checksummed MiniLM ONNX model files (onnx/model.onnx, tokenizer.json) exist in repository.",
+      "repo_model_onnx_files": [],
+      "skipped_methods": [
+        "dense",
+        "dense_windowed",
+        "hybrid_bm25_dense"
+      ]
+    }
+  },
+  "prediction_2": {
+    "statement": "Detector-aware retrieval (DAHR, Track A primary form raw, K_ALL) stays above 90% top-1 for scenarios whose rule parses, and is lower for rules without generated knowledge.",
+    "verdict": "first_clause_not_met_in_all_envs_second_untestable_directly",
+    "first_clause_above_90pct_all_envs": false,
+    "dahr_track_a_raw_k_all": {
+      "E1": {
+        "P@1": 0.5359712230215827,
+        "P@1_ci95": [
+          0.3333333333333333,
+          0.720695669607057
+        ],
+        "n": 278,
+        "above_90pct": false
+      },
+      "E2": {
+        "P@1": 0.4782608695652174,
+        "P@1_ci95": [
+          0.2803560114050372,
+          0.664289309683605
+        ],
+        "n": 276,
+        "above_90pct": false
+      },
+      "E3": {
+        "P@1": 0.45,
+        "P@1_ci95": [
+          0.25215988779803644,
+          0.6410714285714288
+        ],
+        "n": 280,
+        "above_90pct": false
+      },
+      "POOLED": {
+        "P@1": 0.4880095923261391,
+        "P@1_ci95": [
+          0.28808533611621995,
+          0.6783812249056151
+        ],
+        "n": 834,
+        "above_90pct": false
+      }
+    },
+    "scenarios_with_pooled_p1_le_90pct": [
+      {
+        "scenario": "S5",
+        "pooled_p1": 0.0,
+        "pooled_n": 18
+      },
+      {
+        "scenario": "S6",
+        "pooled_p1": 0.3333333333333333,
+        "pooled_n": 18
+      },
+      {
+        "scenario": "S8",
+        "pooled_p1": 0.0,
+        "pooled_n": 40
+      },
+      {
+        "scenario": "S9",
+        "pooled_p1": 0.3333333333333333,
+        "pooled_n": 18
+      },
+      {
+        "scenario": "S10",
+        "pooled_p1": 0.5454545454545454,
+        "pooled_n": 110
+      },
+      {
+        "scenario": "S11",
+        "pooled_p1": 0.8333333333333334,
+        "pooled_n": 18
+      },
+      {
+        "scenario": "S12",
+        "pooled_p1": 0.0,
+        "pooled_n": 36
+      },
+      {
+        "scenario": "S13",
+        "pooled_p1": 0.0,
+        "pooled_n": 18
+      },
+      {
+        "scenario": "S14",
+        "pooled_p1": 0.16666666666666666,
+        "pooled_n": 18
+      },
+      {
+        "scenario": "S15",
+        "pooled_p1": 0.0,
+        "pooled_n": 18
+      },
+      {
+        "scenario": "S17",
+        "pooled_p1": 0.0,
+        "pooled_n": 18
+      },
+      {
+        "scenario": "S18",
+        "pooled_p1": 0.0,
+        "pooled_n": 72
+      },
+      {
+        "scenario": "S19",
+        "pooled_p1": 0.0,
+        "pooled_n": 36
+      },
+      {
+        "scenario": "S23",
+        "pooled_p1": 0.0,
+        "pooled_n": 18
+      },
+      {
+        "scenario": "S24",
+        "pooled_p1": 0.0,
+        "pooled_n": 18
+      },
+      {
+        "scenario": "S28",
+        "pooled_p1": 0.3055555555555556,
+        "pooled_n": 36
+      },
+      {
+        "scenario": "S29",
+        "pooled_p1": 0.0,
+        "pooled_n": 18
+      }
+    ],
+    "unknown_leaves_count": 0,
+    "second_clause_testable_directly": false,
+    "second_clause_note": "Every deployed lab and stock Falco rule parsed with 0 unknown leaves, and all 25 study techniques (all 23 active PRIMARY techniques) have generated knowledge in K_ALL. The second half ('lower for rules without generated knowledge') therefore cannot be tested directly via unparsed rules; P4 LOTO (withholding each technique's generated knowledge) is the closest direct test.",
+    "closest_test_p4_loto_dahr": {
+      "pooled_P@1": 0.0,
+      "pooled_P@1_ci95": [
+        0.0,
+        0.0
+      ],
+      "pooled_n": 834,
+      "delta_vs_k_all_raw": -0.4880095923261391
+    }
+  }
+}

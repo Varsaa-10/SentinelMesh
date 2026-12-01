@@ -132,3 +132,233 @@ Firing criterion: `>= 1` alert inside scenario window with `attribution == "atta
 ## 4. Sensitivity Check (Without E1 Run `20261119T143139Z`)
 - Detection rates (27/29 at 100%, S20 and S26 at 0%), prediction agreement (29/29 = 100%), between-env Fisher/Holm p-values (all 1.0), and P2 benign-only false-alarm rates are completely unchanged. Only the E1 denominator shifts from 6 to 5 (widening 100% Clopper-Pearson CI lower bound from 0.5407 to 0.4782) and E1 mean benign alerts per attack run rises from 68.50 to 72.60 because the paused tail had fewer benign actions.
 - E1 attack-run non-scenario alerts without `20261119T143139Z` (5 runs vs 6): benign=363 (mean 72.60/run vs 68.50/run), collateral=55 (was 66), unattributed=10 (was 12), infrastructure=40 (was 48).
+
+## 5. P3 — Retrieval Performance (Track A & Track B)
+
+- **Primary Track A query form**: `raw` (Matches manuscript Table 1 in sentinelmesh_x/experiments/m7_build_tables_figures.py:23 (form == 'raw', kb == 'auto', corpus == 'corpus_full').).
+- **Track A knowledge (`K_ALL` main)**: `91` rules with ATT&CK technique mapped (`14` stock rules without ATT&CK tag excluded; SHA-256 `38d1d3deff261b990d3b5fd94bc0e8b0bdfc4601ddcdee8b74f3bf4dcc230baa`). Sensitivity `K_DESIGNATED`: `28` rules.
+- **Row sets**: `PRIMARY` (`834` alerts: E1=`278`, E2=`276`, E3=`280`) main; `SECONDARY` (`1,431` alerts: E1=`503`, E2=`407`, E3=`521`) sensitivity.
+- **Bootstrap & tests**: per-env 95% CIs via two-way cluster bootstrap (`capture x scenario`, `B=4000`, seed `20261201`); pooled 95% CIs via two-way cluster bootstrap (`env x scenario`, `B=4000`, seed `20261201`). Exact McNemar two-sided tests with Holm-Bonferroni correction across P3.
+- **MiniLM ONNX status**: **not run** (SENTINELMESH_MINILM_ONNX is unset and no checksummed MiniLM ONNX model files (onnx/model.onnx, tokenizer.json) exist in repository.).
+- **Rewrite normalizer finding**: `alert_normalizer.py` only covers `S1–S10` and misfired on `297/1083` `S11–S29` SECONDARY alerts (`64/504` in PRIMARY); `rewrite` results are therefore reported on `S1–S10` rows only.
+- **`<NA>[N]` bracketed output artifact**: present in `250` SECONDARY alerts (`36` PRIMARY alerts); main results include them and sensitivity runs exclude them (`results_env2/P3_metrics.csv`).
+- **TRAM class coverage**: `6/23` active PRIMARY techniques exact (`15/23` parent-level; `8` uncovered).
+
+### 5.1 Main P3 Table (`PRIMARY`, Track A `raw` + `K_ALL` and Track B `indep` + `mitre`)
+
+| Track | Form / KB | Method | Env | n | P@1 [95% CI] | R@3 | R@5 | MRR | nDCG@5 | McNemar p vs DAHR | Holm p (P3 main) |
+|---|---|---|---|---:|---|---:|---:|---:|---:|---:|---:|
+| Track A | `raw` / `K_ALL` | `dahr` | E1 | 278 | 53.6% [33.3, 72.1] | 78.4% | 91.4% | 0.689 | 0.738 | - | - |
+| Track A | `raw` / `K_ALL` | `dahr` | E2 | 276 | 47.8% [28.0, 66.4] | 63.0% | 84.8% | 0.616 | 0.658 | - | - |
+| Track A | `raw` / `K_ALL` | `dahr` | E3 | 280 | 45.0% [25.2, 64.1] | 60.7% | 84.6% | 0.598 | 0.645 | - | - |
+| Track A | `raw` / `K_ALL` | `dahr` | POOLED | 834 | 48.8% [28.8, 67.8] | 67.4% | 86.9% | 0.635 | 0.681 | - | - |
+| Track A | `raw` / `K_ALL` | `bm25` | E1 | 278 | 59.0% [35.9, 79.2] | 70.9% | 82.7% | 0.690 | 0.706 | 0.2246 | 1.0000 |
+| Track A | `raw` / `K_ALL` | `bm25` | E2 | 276 | 56.5% [32.4, 77.4] | 70.3% | 87.0% | 0.676 | 0.710 | 0.0549 | 0.7686 |
+| Track A | `raw` / `K_ALL` | `bm25` | E3 | 280 | 59.3% [35.9, 79.8] | 71.1% | 86.1% | 0.690 | 0.716 | 0.0013 | 0.0292 |
+| Track A | `raw` / `K_ALL` | `bm25` | POOLED | 834 | 58.3% [34.8, 78.4] | 70.7% | 85.3% | 0.685 | 0.711 | 0.0001 | 0.0039 |
+| Track A | `raw` / `K_ALL` | `attack_bert` | E1 | 278 | 28.1% [11.2, 48.3] | 49.6% | 56.1% | 0.420 | 0.441 | 3.83e-08 | 1.30e-06 |
+| Track A | `raw` / `K_ALL` | `attack_bert` | E2 | 276 | 28.3% [11.2, 48.6] | 50.0% | 55.8% | 0.422 | 0.440 | 1.23e-05 | 0.0004 |
+| Track A | `raw` / `K_ALL` | `attack_bert` | E3 | 280 | 26.8% [10.1, 47.0] | 48.2% | 54.6% | 0.408 | 0.427 | 1.35e-05 | 0.0004 |
+| Track A | `raw` / `K_ALL` | `attack_bert` | POOLED | 834 | 27.7% [10.6, 47.9] | 49.3% | 55.5% | 0.417 | 0.436 | 7.52e-17 | 3.53e-15 |
+| Track A | `raw` / `K_ALL` | `attack_bert_windowed` | E1 | 278 | 31.3% [13.7, 50.9] | 46.0% | 57.2% | 0.436 | 0.449 | 4.69e-12 | 1.78e-10 |
+| Track A | `raw` / `K_ALL` | `attack_bert_windowed` | E2 | 276 | 27.2% [10.3, 47.3] | 46.4% | 59.8% | 0.408 | 0.436 | 7.03e-11 | 2.53e-09 |
+| Track A | `raw` / `K_ALL` | `attack_bert_windowed` | E3 | 280 | 31.1% [13.6, 51.4] | 43.9% | 63.2% | 0.432 | 0.467 | 7.24e-06 | 0.0002 |
+| Track A | `raw` / `K_ALL` | `attack_bert_windowed` | POOLED | 834 | 29.9% [12.6, 49.3] | 45.4% | 60.1% | 0.425 | 0.451 | 7.64e-26 | 3.75e-24 |
+| Track A | `raw` / `K_ALL` | `tram_exact_all` | E1 | 278 | 0.0% [0.0, 0.0] | 8.6% | 12.9% | 0.076 | 0.071 | 2.80e-45 | 1.54e-43 |
+| Track A | `raw` / `K_ALL` | `tram_exact_all` | E2 | 276 | 0.0% [0.0, 0.0] | 8.7% | 13.0% | 0.076 | 0.072 | 3.67e-40 | 1.91e-38 |
+| Track A | `raw` / `K_ALL` | `tram_exact_all` | E3 | 280 | 0.0% [0.0, 0.0] | 8.6% | 12.9% | 0.075 | 0.071 | 2.35e-38 | 1.18e-36 |
+| Track A | `raw` / `K_ALL` | `tram_exact_all` | POOLED | 834 | 0.0% [0.0, 0.0] | 8.6% | 12.9% | 0.076 | 0.071 | 6.05e-123 | 3.39e-121 |
+| Track A | `raw` / `K_ALL` | `tram_exact_covered` | E1 | 92 | 0.0% [0.0, 0.0] | 26.1% | 39.1% | 0.189 | 0.215 | 7.11e-15 | 3.13e-13 |
+| Track A | `raw` / `K_ALL` | `tram_exact_covered` | E2 | 90 | 0.0% [0.0, 0.0] | 26.7% | 40.0% | 0.192 | 0.220 | 7.11e-15 | 3.13e-13 |
+| Track A | `raw` / `K_ALL` | `tram_exact_covered` | E3 | 94 | 0.0% [0.0, 0.0] | 25.5% | 38.3% | 0.186 | 0.210 | 7.11e-15 | 3.13e-13 |
+| Track A | `raw` / `K_ALL` | `tram_exact_covered` | POOLED | 276 | 0.0% [0.0, 0.0] | 26.1% | 39.1% | 0.189 | 0.215 | 8.97e-44 | 4.75e-42 |
+| Track A | `raw` / `K_ALL` | `tram_parent_all` | E1 | 278 | 12.9% [0.0, 31.1] | 21.6% | 28.1% | 0.216 | 0.210 | 7.60e-19 | 3.65e-17 |
+| Track A | `raw` / `K_ALL` | `tram_parent_all` | E2 | 276 | 13.0% [0.0, 31.2] | 23.2% | 28.3% | 0.221 | 0.212 | 3.39e-15 | 1.53e-13 |
+| Track A | `raw` / `K_ALL` | `tram_parent_all` | E3 | 280 | 12.9% [0.0, 31.0] | 22.9% | 27.9% | 0.216 | 0.209 | 2.10e-13 | 8.41e-12 |
+| Track A | `raw` / `K_ALL` | `tram_parent_all` | POOLED | 834 | 12.9% [0.0, 31.0] | 22.5% | 28.1% | 0.218 | 0.211 | 1.07e-44 | 5.76e-43 |
+| Track A | `raw` / `K_ALL` | `tram_parent_covered` | E1 | 188 | 19.1% [0.0, 43.3] | 31.9% | 41.5% | 0.310 | 0.310 | 6.31e-07 | 2.08e-05 |
+| Track A | `raw` / `K_ALL` | `tram_parent_covered` | E2 | 186 | 19.4% [0.0, 43.8] | 34.4% | 41.9% | 0.318 | 0.315 | 0.0003 | 0.0076 |
+| Track A | `raw` / `K_ALL` | `tram_parent_covered` | E3 | 190 | 18.9% [0.0, 43.2] | 33.7% | 41.1% | 0.310 | 0.309 | 0.0029 | 0.0633 |
+| Track A | `raw` / `K_ALL` | `tram_parent_covered` | POOLED | 564 | 19.1% [0.0, 43.2] | 33.3% | 41.5% | 0.313 | 0.311 | 7.71e-12 | 2.85e-10 |
+| Track B | `indep` / `mitre` | `dahr` | E1 | 278 | 2.2% [0.0, 7.7] | 15.1% | 17.3% | 0.111 | 0.112 | - | - |
+| Track B | `indep` / `mitre` | `dahr` | E2 | 276 | 2.2% [0.0, 7.7] | 15.2% | 17.4% | 0.113 | 0.112 | - | - |
+| Track B | `indep` / `mitre` | `dahr` | E3 | 280 | 2.1% [0.0, 7.6] | 15.0% | 17.1% | 0.110 | 0.111 | - | - |
+| Track B | `indep` / `mitre` | `dahr` | POOLED | 834 | 2.2% [0.0, 7.7] | 15.1% | 17.3% | 0.112 | 0.112 | - | - |
+| Track B | `indep` / `mitre` | `bm25` | E1 | 278 | 2.2% [0.0, 7.7] | 19.4% | 19.4% | 0.126 | 0.128 | 1.0000 | 1.0000 |
+| Track B | `indep` / `mitre` | `bm25` | E2 | 276 | 2.2% [0.0, 7.7] | 19.6% | 19.6% | 0.128 | 0.129 | 1.0000 | 1.0000 |
+| Track B | `indep` / `mitre` | `bm25` | E3 | 280 | 2.1% [0.0, 7.6] | 19.3% | 19.3% | 0.126 | 0.127 | 1.0000 | 1.0000 |
+| Track B | `indep` / `mitre` | `bm25` | POOLED | 834 | 2.2% [0.0, 7.7] | 19.4% | 19.4% | 0.127 | 0.128 | 1.0000 | 1.0000 |
+| Track B | `indep` / `mitre` | `attack_bert` | E1 | 278 | 6.5% [0.0, 19.6] | 27.3% | 29.5% | 0.189 | 0.200 | 0.0227 | 0.4758 |
+| Track B | `indep` / `mitre` | `attack_bert` | E2 | 276 | 9.4% [0.0, 27.1] | 26.1% | 32.6% | 0.208 | 0.226 | 0.0005 | 0.0128 |
+| Track B | `indep` / `mitre` | `attack_bert` | E3 | 280 | 11.4% [0.0, 29.4] | 27.5% | 32.1% | 0.218 | 0.231 | 2.43e-05 | 0.0007 |
+| Track B | `indep` / `mitre` | `attack_bert` | POOLED | 834 | 9.1% [0.0, 25.8] | 27.0% | 31.4% | 0.205 | 0.219 | 1.18e-09 | 4.13e-08 |
+| Track B | `indep` / `mitre` | `attack_bert_windowed` | E1 | 278 | 21.6% [0.0, 43.8] | 28.1% | 28.1% | 0.273 | 0.257 | 2.73e-12 | 1.06e-10 |
+| Track B | `indep` / `mitre` | `attack_bert_windowed` | E2 | 276 | 23.9% [2.5, 46.0] | 28.3% | 30.4% | 0.288 | 0.275 | 7.26e-14 | 2.97e-12 |
+| Track B | `indep` / `mitre` | `attack_bert_windowed` | E3 | 280 | 25.7% [4.0, 47.4] | 30.0% | 32.1% | 0.301 | 0.292 | 1.85e-15 | 8.51e-14 |
+| Track B | `indep` / `mitre` | `attack_bert_windowed` | POOLED | 834 | 23.7% [2.4, 45.7] | 28.8% | 30.2% | 0.288 | 0.275 | 1.65e-39 | 8.41e-38 |
+| Track B | `indep` / `mitre` | `tram_exact_all` | E1 | 278 | 0.0% [0.0, 0.0] | 8.6% | 12.9% | 0.076 | 0.071 | 0.0312 | 0.6250 |
+| Track B | `indep` / `mitre` | `tram_exact_all` | E2 | 276 | 0.0% [0.0, 0.0] | 8.7% | 13.0% | 0.076 | 0.072 | 0.0312 | 0.6250 |
+| Track B | `indep` / `mitre` | `tram_exact_all` | E3 | 280 | 0.0% [0.0, 0.0] | 8.6% | 12.9% | 0.075 | 0.071 | 0.0312 | 0.6250 |
+| Track B | `indep` / `mitre` | `tram_exact_all` | POOLED | 834 | 0.0% [0.0, 0.0] | 8.6% | 12.9% | 0.076 | 0.071 | 7.63e-06 | 0.0002 |
+| Track B | `indep` / `mitre` | `tram_exact_covered` | E1 | 92 | 0.0% [0.0, 0.0] | 26.1% | 39.1% | 0.190 | 0.215 | 1.0000 | 1.0000 |
+| Track B | `indep` / `mitre` | `tram_exact_covered` | E2 | 90 | 0.0% [0.0, 0.0] | 26.7% | 40.0% | 0.193 | 0.220 | 1.0000 | 1.0000 |
+| Track B | `indep` / `mitre` | `tram_exact_covered` | E3 | 94 | 0.0% [0.0, 0.0] | 25.5% | 38.3% | 0.186 | 0.210 | 1.0000 | 1.0000 |
+| Track B | `indep` / `mitre` | `tram_exact_covered` | POOLED | 276 | 0.0% [0.0, 0.0] | 26.1% | 39.1% | 0.189 | 0.215 | 1.0000 | 1.0000 |
+| Track B | `indep` / `mitre` | `tram_parent_all` | E1 | 278 | 2.2% [0.0, 7.7] | 17.3% | 21.6% | 0.133 | 0.131 | 1.0000 | 1.0000 |
+| Track B | `indep` / `mitre` | `tram_parent_all` | E2 | 276 | 2.2% [0.0, 7.9] | 17.4% | 21.7% | 0.134 | 0.132 | 1.0000 | 1.0000 |
+| Track B | `indep` / `mitre` | `tram_parent_all` | E3 | 280 | 2.1% [0.0, 7.6] | 17.1% | 21.4% | 0.133 | 0.130 | 1.0000 | 1.0000 |
+| Track B | `indep` / `mitre` | `tram_parent_all` | POOLED | 834 | 2.2% [0.0, 7.7] | 17.3% | 21.6% | 0.133 | 0.131 | 1.0000 | 1.0000 |
+| Track B | `indep` / `mitre` | `tram_parent_covered` | E1 | 188 | 3.2% [0.0, 11.5] | 25.5% | 31.9% | 0.187 | 0.193 | 0.0312 | 0.6250 |
+| Track B | `indep` / `mitre` | `tram_parent_covered` | E2 | 186 | 3.2% [0.0, 11.5] | 25.8% | 32.3% | 0.189 | 0.195 | 0.0312 | 0.6250 |
+| Track B | `indep` / `mitre` | `tram_parent_covered` | E3 | 190 | 3.2% [0.0, 11.2] | 25.3% | 31.6% | 0.186 | 0.191 | 0.0312 | 0.6250 |
+| Track B | `indep` / `mitre` | `tram_parent_covered` | POOLED | 564 | 3.2% [0.0, 11.5] | 25.5% | 31.9% | 0.187 | 0.193 | 7.63e-06 | 0.0002 |
+
+### 5.1b Key Sensitivity Analyses (`POOLED` `dahr` & `bm25` across KB, Form, Filter & Row Set)
+
+- **Finding (`K_ALL` vs `K_DESIGNATED`)**: Extending DAHR's field channel from `K_DESIGNATED` (`28` scenario-designated rules, POOLED `P@1 = 91.1%`) to `K_ALL` (`91` ATT&CK-tagged rules across 45 techniques, POOLED `P@1 = 48.8%`) introduces broad non-designated stock rules (notably `T1610` container rules scoring `0.92–0.94` on container alerts across unrelated scenarios), pulling `P@1` below text-only `bm25` (`58.3%`) while retaining `R@5 = 86.9%` (`91.2%` capture-matched).
+
+| Row Set | Filter | Track | KB | Form | Method | n | P@1 [95% CI] | R@3 | R@5 | MRR | nDCG@5 |
+|---|---|---|---|---|---|---:|---|---:|---:|---:|---:|
+| PRIMARY | `all_rows` | Track A | `K_DESIGNATED` | `raw` | `dahr` | 834 | 91.1% [78.8, 98.7] | 97.1% | 98.6% | 0.945 | 0.954 |
+| PRIMARY | `all_rows` | Track A | `K_DESIGNATED` | `raw` | `bm25` | 834 | 80.8% [63.1, 92.4] | 95.3% | 98.2% | 0.884 | 0.907 |
+| PRIMARY | `all_rows` | Track A | `K_ALL` | `title_raw` | `dahr` | 834 | 51.8% [31.6, 71.0] | 77.7% | 91.0% | 0.663 | 0.717 |
+| PRIMARY | `all_rows` | Track A | `K_ALL` | `title_raw` | `bm25` | 834 | 58.3% [37.2, 77.1] | 85.1% | 89.6% | 0.728 | 0.759 |
+| PRIMARY | `s1_s10_only` | Track A | `K_ALL` | `rewrite` | `dahr` | 330 | 65.5% [41.6, 93.9] | 77.0% | 92.7% | 0.746 | 0.783 |
+| PRIMARY | `s1_s10_only` | Track A | `K_ALL` | `rewrite` | `bm25` | 330 | 50.9% [21.2, 73.8] | 72.7% | 72.7% | 0.634 | 0.632 |
+| PRIMARY | `without_bracket_na` | Track A | `K_ALL` | `raw` | `dahr` | 798 | 51.0% [30.9, 70.3] | 68.3% | 88.0% | 0.652 | 0.698 |
+| PRIMARY | `without_bracket_na` | Track A | `K_ALL` | `raw` | `bm25` | 798 | 60.2% [36.4, 81.7] | 71.7% | 86.5% | 0.698 | 0.724 |
+| PRIMARY | `without_bracket_na` | Track A | `K_ALL` | `title_raw` | `dahr` | 798 | 54.1% [33.6, 74.0] | 78.8% | 92.1% | 0.680 | 0.734 |
+| PRIMARY | `without_bracket_na` | Track A | `K_ALL` | `title_raw` | `bm25` | 798 | 60.2% [38.4, 79.1] | 86.0% | 89.1% | 0.739 | 0.766 |
+| SECONDARY | `all_rows` | Track A | `K_ALL` | `raw` | `dahr` | 1431 | 31.0% [15.4, 53.9] | 42.8% | 61.6% | 0.441 | 0.460 |
+| SECONDARY | `all_rows` | Track A | `K_ALL` | `raw` | `bm25` | 1431 | 35.1% [19.5, 55.8] | 75.5% | 87.3% | 0.581 | 0.643 |
+| SECONDARY | `without_bracket_na` | Track A | `K_ALL` | `raw` | `dahr` | 1181 | 37.5% [20.8, 56.7] | 50.4% | 72.7% | 0.512 | 0.548 |
+| SECONDARY | `without_bracket_na` | Track A | `K_ALL` | `raw` | `bm25` | 1181 | 40.6% [22.2, 60.4] | 71.9% | 85.9% | 0.596 | 0.649 |
+| SECONDARY | `all_rows` | Track A | `K_DESIGNATED` | `raw` | `dahr` | 1431 | 59.8% [42.2, 79.2] | 78.8% | 85.3% | 0.722 | 0.742 |
+| SECONDARY | `all_rows` | Track A | `K_DESIGNATED` | `raw` | `bm25` | 1431 | 69.7% [49.4, 84.6] | 88.5% | 93.8% | 0.801 | 0.830 |
+| SECONDARY | `all_rows` | Track B | `mitre` | `indep` | `dahr` | 1431 | 1.3% [0.0, 4.9] | 15.1% | 16.4% | 0.103 | 0.105 |
+| SECONDARY | `all_rows` | Track B | `mitre` | `indep` | `bm25` | 1431 | 1.3% [0.0, 4.9] | 17.6% | 17.7% | 0.124 | 0.113 |
+
+### 5.2 Per-Scenario `dahr` P@1 (`PRIMARY`, Track A `raw`/`K_ALL` & Track B `indep`/`mitre`)
+
+| Scenario | Truth(s) | Primary n (E1/E2/E3/Tot) | Track A DAHR P@1 (E1 / E2 / E3 / Pooled) | Track B DAHR P@1 (E1 / E2 / E3 / Pooled) |
+|---|---|---:|---|---|
+| S1 | `T1190` | 6/6/6/18 | 100.0% / 100.0% / 100.0% / 100.0% | 0.0% / 0.0% / 0.0% / 0.0% |
+| S2 | `T1110` | 12/12/12/36 | 100.0% / 100.0% / 100.0% / 100.0% | 0.0% / 0.0% / 0.0% / 0.0% |
+| S3 | `T1078` | 6/6/6/18 | 100.0% / 100.0% / 100.0% / 100.0% | 0.0% / 0.0% / 0.0% / 0.0% |
+| S4 | `T1212` | 6/6/6/18 | 100.0% / 100.0% / 100.0% / 100.0% | 0.0% / 0.0% / 0.0% / 0.0% |
+| S5 | `T1021` | 6/6/6/18 | 0.0% / 0.0% / 0.0% / 0.0% | 0.0% / 0.0% / 0.0% / 0.0% |
+| S6 | `T1070` | 6/6/6/18 | 100.0% / 0.0% / 0.0% / 33.3% | 0.0% / 0.0% / 0.0% / 0.0% |
+| S7 | `T1078` | 12/12/12/36 | 100.0% / 100.0% / 100.0% / 100.0% | 0.0% / 0.0% / 0.0% / 0.0% |
+| S8 | `T1041` | 14/10/16/40 | 0.0% / 0.0% / 0.0% / 0.0% | 0.0% / 0.0% / 0.0% / 0.0% |
+| S9 | `T1003.008` | 6/6/6/18 | 100.0% / 0.0% / 0.0% / 33.3% | 0.0% / 0.0% / 0.0% / 0.0% |
+| S10 | `T1003.008,T1041,T1078,T1190,T1212` | 36/38/36/110 | 66.7% / 47.4% / 50.0% / 54.5% | 0.0% / 0.0% / 0.0% / 0.0% |
+| S11 | `T1059` | 6/6/6/18 | 100.0% / 100.0% / 50.0% / 83.3% | 0.0% / 0.0% / 0.0% / 0.0% |
+| S12 | `T1552.001` | 12/12/12/36 | 0.0% / 0.0% / 0.0% / 0.0% | 0.0% / 0.0% / 0.0% / 0.0% |
+| S13 | `T1620` | 6/6/6/18 | 0.0% / 0.0% / 0.0% / 0.0% | 0.0% / 0.0% / 0.0% / 0.0% |
+| S14 | `T1055.008` | 6/6/6/18 | 0.0% / 0.0% / 50.0% / 16.7% | 0.0% / 0.0% / 0.0% / 0.0% |
+| S15 | `T1557.002` | 6/6/6/18 | 0.0% / 0.0% / 0.0% / 0.0% | 0.0% / 0.0% / 0.0% / 0.0% |
+| S16 | `T1485` | 30/30/30/90 | 100.0% / 100.0% / 100.0% / 100.0% | 0.0% / 0.0% / 0.0% / 0.0% |
+| S17 | `T1059.004` | 6/6/6/18 | 0.0% / 0.0% / 0.0% / 0.0% | 0.0% / 0.0% / 0.0% / 0.0% |
+| S18 | `T1053.003` | 24/24/24/72 | 0.0% / 0.0% / 0.0% / 0.0% | 0.0% / 0.0% / 0.0% / 0.0% |
+| S19 | `T1546.004` | 12/12/12/36 | 0.0% / 0.0% / 0.0% / 0.0% | 0.0% / 0.0% / 0.0% / 0.0% |
+| S20 | `T1098` | 0/0/0/0 | N/A / N/A / N/A / N/A | N/A / N/A / N/A / N/A |
+| S21 | `T1548.001` | 6/6/6/18 | 100.0% / 100.0% / 100.0% / 100.0% | 0.0% / 0.0% / 0.0% / 0.0% |
+| S22 | `T1020` | 6/6/6/18 | 100.0% / 100.0% / 100.0% / 100.0% | 0.0% / 0.0% / 0.0% / 0.0% |
+| S23 | `T1098.004` | 6/6/6/18 | 0.0% / 0.0% / 0.0% / 0.0% | 100.0% / 100.0% / 100.0% / 100.0% |
+| S24 | `T1083` | 6/6/6/18 | 0.0% / 0.0% / 0.0% / 0.0% | 0.0% / 0.0% / 0.0% / 0.0% |
+| S25 | `T1059` | 6/6/6/18 | 100.0% / 100.0% / 100.0% / 100.0% | 0.0% / 0.0% / 0.0% / 0.0% |
+| S26 | `T1564.001` | 0/0/0/0 | N/A / N/A / N/A / N/A | N/A / N/A / N/A / N/A |
+| S27 | `T1132` | 12/12/12/36 | 100.0% / 100.0% / 100.0% / 100.0% | 0.0% / 0.0% / 0.0% / 0.0% |
+| S28 | `T1070` | 12/12/12/36 | 41.7% / 50.0% / 0.0% / 30.6% | 0.0% / 0.0% / 0.0% / 0.0% |
+| S29 | `T1611` | 6/6/6/18 | 0.0% / 0.0% / 0.0% / 0.0% | 0.0% / 0.0% / 0.0% / 0.0% |
+
+### 5.3 Secondary Cross-Environment `3×3` Matrix (Track A `raw`, regenerated `(X, subnet)` `K_ALL` -> `Y` `PRIMARY`)
+
+| Method | KB Env X \ Alert Env Y | E1 P@1 mean [min–max] | E2 P@1 mean [min–max] | E3 P@1 mean [min–max] |
+|---|---|---|---|---|
+| `dahr` | E1 | 53.6% [53.6%–53.6%] | 47.8% [47.8%–47.8%] | 45.0% [45.0%–45.0%] |
+| `dahr` | E2 | 49.3% [49.3%–49.3%] | 54.3% [54.3%–54.3%] | 47.1% [47.1%–47.1%] |
+| `dahr` | E3 | 49.3% [49.3%–49.3%] | 50.0% [50.0%–50.0%] | 51.4% [51.4%–51.4%] |
+| `bm25` | E1 | 59.0% [59.0%–59.0%] | 56.5% [56.5%–56.5%] | 59.3% [59.3%–59.3%] |
+| `bm25` | E2 | 56.8% [56.8%–56.8%] | 58.7% [58.7%–58.7%] | 59.3% [59.3%–59.3%] |
+| `bm25` | E3 | 56.8% [56.8%–56.8%] | 56.5% [56.5%–56.5%] | 61.4% [61.4%–61.4%] |
+
+**Capture-matched diagonal** (each capture scored using its own deployed `(env, subnet)` rule set):
+
+| Method | Env | n | P@1 [95% CI] | R@5 | MRR | nDCG@5 |
+|---|---|---:|---|---:|---:|---:|
+| `dahr` | E1 | 278 | 53.6% [33.3, 72.1] | 91.4% | 0.689 | 0.738 |
+| `dahr` | E2 | 276 | 54.3% [34.2, 72.5] | 91.3% | 0.693 | 0.740 |
+| `dahr` | E3 | 280 | 51.4% [31.1, 70.8] | 91.1% | 0.676 | 0.728 |
+| `dahr` | POOLED | 834 | 53.1% [33.1, 71.6] | 91.2% | 0.686 | 0.735 |
+| `bm25` | E1 | 278 | 59.0% [35.9, 79.2] | 82.7% | 0.690 | 0.706 |
+| `bm25` | E2 | 276 | 58.7% [35.2, 79.0] | 87.0% | 0.690 | 0.720 |
+| `bm25` | E3 | 280 | 61.4% [38.2, 81.6] | 86.1% | 0.704 | 0.727 |
+| `bm25` | POOLED | 834 | 59.7% [36.9, 79.9] | 85.3% | 0.695 | 0.718 |
+
+## 6. P4 — Leave-One-Technique-Out (LOTO)
+
+- **Coverage**: `23` active techniques in `PRIMARY` (`S20`/`T1098` and `S26`/`T1564.001` have 0 PRIMARY rows). For each held-out technique `t`, all rules for `t` are removed from `K_ALL` (`38d1d3deff261b990d3b5fd94bc0e8b0bdfc4601ddcdee8b74f3bf4dcc230baa`), reverting `t`'s KB record to base MITRE corpus text with zero FieldChannel rules.
+- **Track B**: Track B uses the unmodified MITRE ATT&CK corpus ('mitre') with use_field=False and zero generated detector knowledge; therefore Track B is completely unaffected by LOTO knowledge removal and retains its P3 performance unchanged.
+- **Pooled summary** (`one_way_technique_clusters` bootstrap, `B=4000`, seed `20261201`):
+
+| Scope | Method | n (techs) | P@1 [95% CI] | R@3 [95% CI] | R@5 [95% CI] | MRR [95% CI] | nDCG@5 [95% CI] |
+|---|---|---:|---|---|---|---|---|
+| E1 | `dahr` | 278 (23) | 0.0% [0.0, 0.0] | 0.0% [0.0, 0.0] | 0.0% [0.0, 0.0] | 0.031 [0.019, 0.045] | 0.000 [0.000, 0.000] |
+| E1 | `bm25` | 278 (23) | 15.1% [0.0, 34.5] | 15.1% [0.0, 34.5] | 15.1% [0.0, 34.5] | 0.176 [0.031, 0.365] | 0.151 [0.000, 0.345] |
+| E2 | `dahr` | 276 (23) | 0.0% [0.0, 0.0] | 0.0% [0.0, 0.0] | 0.0% [0.0, 0.0] | 0.032 [0.020, 0.046] | 0.000 [0.000, 0.000] |
+| E2 | `bm25` | 276 (23) | 15.2% [0.0, 34.8] | 15.2% [0.0, 34.8] | 15.2% [0.0, 34.8] | 0.178 [0.032, 0.367] | 0.152 [0.000, 0.348] |
+| E3 | `dahr` | 280 (23) | 0.0% [0.0, 0.0] | 0.0% [0.0, 0.0] | 0.0% [0.0, 0.0] | 0.031 [0.019, 0.045] | 0.000 [0.000, 0.000] |
+| E3 | `bm25` | 280 (23) | 15.0% [0.0, 34.2] | 15.0% [0.0, 34.2] | 15.0% [0.0, 34.2] | 0.175 [0.031, 0.363] | 0.150 [0.000, 0.342] |
+| POOLED | `dahr` | 834 (23) | 0.0% [0.0, 0.0] | 0.0% [0.0, 0.0] | 0.0% [0.0, 0.0] | 0.031 [0.020, 0.045] | 0.000 [0.000, 0.000] |
+| POOLED | `bm25` | 834 (23) | 15.1% [0.0, 34.5] | 15.1% [0.0, 34.5] | 15.1% [0.0, 34.5] | 0.176 [0.032, 0.365] | 0.151 [0.000, 0.345] |
+
+### 6.1 Per-Technique LOTO Summary (23 techniques, Track A `raw`)
+
+| Technique | Scenario(s) | n | Rules removed | DAHR P@1 | DAHR R@5 | DAHR MRR | BM25 P@1 | BM25 MRR |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| `T1003.008` | S10,S9 | 36 | 1 | 0.0% | 0.0% | 0.125 | 100.0% | 1.000 |
+| `T1020` | S22 | 18 | 1 | 0.0% | 0.0% | 0.002 | 0.0% | 0.002 |
+| `T1021` | S5 | 18 | 1 | 0.0% | 0.0% | 0.009 | 0.0% | 0.009 |
+| `T1041` | S10,S8 | 78 | 1 | 0.0% | 0.0% | 0.010 | 0.0% | 0.009 |
+| `T1053.003` | S18 | 72 | 1 | 0.0% | 0.0% | 0.071 | 100.0% | 1.000 |
+| `T1055.008` | S14 | 18 | 1 | 0.0% | 0.0% | 0.024 | 0.0% | 0.011 |
+| `T1059` | S11,S25 | 36 | 13 | 0.0% | 0.0% | 0.028 | 0.0% | 0.033 |
+| `T1059.004` | S17 | 18 | 2 | 0.0% | 0.0% | 0.038 | 0.0% | 0.038 |
+| `T1070` | S28,S6 | 54 | 3 | 0.0% | 0.0% | 0.027 | 0.0% | 0.030 |
+| `T1078` | S10,S3,S7 | 72 | 2 | 0.0% | 0.0% | 0.003 | 0.0% | 0.004 |
+| `T1083` | S24 | 18 | 1 | 0.0% | 0.0% | 0.011 | 0.0% | 0.010 |
+| `T1098.004` | S23 | 18 | 1 | 0.0% | 0.0% | 0.055 | 0.0% | 0.112 |
+| `T1110` | S2 | 36 | 1 | 0.0% | 0.0% | 0.018 | 0.0% | 0.021 |
+| `T1132` | S27 | 36 | 1 | 0.0% | 0.0% | 0.022 | 0.0% | 0.016 |
+| `T1190` | S1,S10 | 36 | 3 | 0.0% | 0.0% | 0.004 | 0.0% | 0.004 |
+| `T1212` | S10,S4 | 36 | 1 | 0.0% | 0.0% | 0.008 | 0.0% | 0.009 |
+| `T1485` | S16 | 90 | 1 | 0.0% | 0.0% | 0.032 | 0.0% | 0.043 |
+| `T1546.004` | S19 | 36 | 2 | 0.0% | 0.0% | 0.040 | 0.0% | 0.049 |
+| `T1548.001` | S21 | 18 | 2 | 0.0% | 0.0% | 0.071 | 100.0% | 1.000 |
+| `T1552.001` | S12 | 36 | 1 | 0.0% | 0.0% | 0.038 | 0.0% | 0.068 |
+| `T1557.002` | S15 | 18 | 1 | 0.0% | 0.0% | 0.004 | 0.0% | 0.003 |
+| `T1611` | S29 | 18 | 8 | 0.0% | 0.0% | 0.049 | 0.0% | 0.125 |
+| `T1620` | S13 | 18 | 1 | 0.0% | 0.0% | 0.035 | 0.0% | 0.091 |
+
+## 7. Predictions 1 & 2 (Section 8)
+
+### 7.1 Prediction 1 — Verdict: `held`
+- Statement: Track B top-1 stays below 5% in every environment.
+- Decided on `dahr` (Track B, `mitre` + `indep`, `PRIMARY`): E1=`2.2%`, E2=`2.2%`, E3=`2.1%`, Pooled=`2.2%`.
+
+| Track B Method | E1 P@1 | E2 P@1 | E3 P@1 | Pooled P@1 | All Envs < 5% |
+|---|---:|---:|---:|---:|:---:|
+| `dahr` | 2.2% | 2.2% | 2.1% | 2.2% | True |
+| `bm25` | 2.2% | 2.2% | 2.1% | 2.2% | True |
+| `attack_bert` | 6.5% | 9.4% | 11.4% | 9.1% | False |
+| `attack_bert_windowed` | 21.6% | 23.9% | 25.7% | 23.7% | False |
+| `tram_exact_all` | 0.0% | 0.0% | 0.0% | 0.0% | True |
+| `tram_exact_covered` | 0.0% | 0.0% | 0.0% | 0.0% | True |
+| `tram_parent_all` | 2.2% | 2.2% | 2.1% | 2.2% | True |
+| `tram_parent_covered` | 3.2% | 3.2% | 3.2% | 3.2% | True |
+
+### 7.2 Prediction 2 — Verdict: `first_clause_not_met_in_all_envs_second_untestable_directly`
+- Statement: Detector-aware retrieval (DAHR, Track A primary form raw, K_ALL) stays above 90% top-1 for scenarios whose rule parses, and is lower for rules without generated knowledge.
+- Parsed-rules clause (`DAHR` Track A `raw`, `K_ALL`, `PRIMARY` > 90%): E1=`53.6%`, E2=`47.8%`, E3=`45.0%`, Pooled=`48.8%` (`above_90pct_all_envs=False`).
+- Unparsed-rules clause: Every deployed lab and stock Falco rule parsed with 0 unknown leaves, and all 25 study techniques (all 23 active PRIMARY techniques) have generated knowledge in K_ALL. The second half ('lower for rules without generated knowledge') therefore cannot be tested directly via unparsed rules; P4 LOTO (withholding each technique's generated knowledge) is the closest direct test. Closest empirical test (P4 LOTO DAHR): pooled `P@1 = 0.0%` (delta `-48.8 pp`).

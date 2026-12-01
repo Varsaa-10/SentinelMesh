@@ -1,0 +1,47 @@
+technique,scenarios,method,form,n,n_rules_removed,removed_rules,P@1,R@3,R@5,MRR,nDCG@5,e1_n,e1_p1,e2_n,e2_p1,e3_n,e3_p1
+T1003.008,"S10,S9",dahr,raw,36,1,"[""SentinelMesh Sensitive Credential File Read""]",0.0,0.0,0.0,0.125,0.0,12,0.0,12,0.0,12,0.0
+T1003.008,"S10,S9",bm25,raw,36,1,"[""SentinelMesh Sensitive Credential File Read""]",1.0,1.0,1.0,1.0,1.0,12,1.0,12,1.0,12,1.0
+T1020,S22,dahr,raw,18,1,"[""Launch Remote File Copy Tools in Container""]",0.0,0.0,0.0,0.0016501650165016495,0.0,6,0.0,6,0.0,6,0.0
+T1020,S22,bm25,raw,18,1,"[""Launch Remote File Copy Tools in Container""]",0.0,0.0,0.0,0.0016666666666666668,0.0,6,0.0,6,0.0,6,0.0
+T1021,S5,dahr,raw,18,1,"[""SentinelMesh Unauthorized Database Connection""]",0.0,0.0,0.0,0.00867066466766617,0.0,6,0.0,6,0.0,6,0.0
+T1021,S5,bm25,raw,18,1,"[""SentinelMesh Unauthorized Database Connection""]",0.0,0.0,0.0,0.008849557522123895,0.0,6,0.0,6,0.0,6,0.0
+T1041,"S10,S8",dahr,raw,78,1,"[""SentinelMesh Unexpected Outbound Connection""]",0.0,0.0,0.0,0.010169724455438749,0.0,26,0.0,24,0.0,28,0.0
+T1041,"S10,S8",bm25,raw,78,1,"[""SentinelMesh Unexpected Outbound Connection""]",0.0,0.0,0.0,0.008982196482196492,0.0,26,0.0,24,0.0,28,0.0
+T1053.003,S18,dahr,raw,72,1,"[""Schedule Cron Jobs""]",0.0,0.0,0.0,0.07142857142857144,0.0,24,0.0,24,0.0,24,0.0
+T1053.003,S18,bm25,raw,72,1,"[""Schedule Cron Jobs""]",1.0,1.0,1.0,1.0,1.0,24,1.0,24,1.0,24,1.0
+T1055.008,S14,dahr,raw,18,1,"[""PTRACE attached to process""]",0.0,0.0,0.0,0.024031237790624518,0.0,6,0.0,6,0.0,6,0.0
+T1055.008,S14,bm25,raw,18,1,"[""PTRACE attached to process""]",0.0,0.0,0.0,0.011167455290211518,0.0,6,0.0,6,0.0,6,0.0
+T1059,"S11,S25",dahr,raw,36,13,"[""System user interactive"", ""Terminal shell in container"", ""Netcat Remote Code Execution in Container"", ""Redirect STDOUT/STDIN to Network Connection in Container"", ""Disallowed SSH Connection Non Standard Port"", ""System procs network activity"", ""Launch Suspicious Network Tool in Container"", ""Launch Suspicious Network Tool on Host"", ""Container Drift Detected (chmod)"", ""Container Drift Detected (open+create)"", ""Netcat/Socat Remote Code Execution on Host"", ""Web Server Spawned Suspicious Child Process"", ""Reverse Shell from Web Server""]",0.0,0.0,0.0,0.028049478049478056,0.0,12,0.0,12,0.0,12,0.0
+T1059,"S11,S25",bm25,raw,36,13,"[""System user interactive"", ""Terminal shell in container"", ""Netcat Remote Code Execution in Container"", ""Redirect STDOUT/STDIN to Network Connection in Container"", ""Disallowed SSH Connection Non Standard Port"", ""System procs network activity"", ""Launch Suspicious Network Tool in Container"", ""Launch Suspicious Network Tool on Host"", ""Container Drift Detected (chmod)"", ""Container Drift Detected (open+create)"", ""Netcat/Socat Remote Code Execution on Host"", ""Web Server Spawned Suspicious Child Process"", ""Reverse Shell from Web Server""]",0.0,0.0,0.0,0.03270609318996415,0.0,12,0.0,12,0.0,12,0.0
+T1059.004,S17,dahr,raw,18,2,"[""Run shell untrusted"", ""Execution from /dev/shm""]",0.0,0.0,0.0,0.037986704653371305,0.0,6,0.0,6,0.0,6,0.0
+T1059.004,S17,bm25,raw,18,2,"[""Run shell untrusted"", ""Execution from /dev/shm""]",0.0,0.0,0.0,0.03846153846153845,0.0,6,0.0,6,0.0,6,0.0
+T1070,"S28,S6",dahr,raw,54,3,"[""SentinelMesh Log Directory Tampering"", ""Clear Log Activities"", ""Delete or rename shell history""]",0.0,0.0,0.0,0.0273722279764186,0.0,18,0.0,18,0.0,18,0.0
+T1070,"S28,S6",bm25,raw,54,3,"[""SentinelMesh Log Directory Tampering"", ""Clear Log Activities"", ""Delete or rename shell history""]",0.0,0.0,0.0,0.030195410163648923,0.0,18,0.0,18,0.0,18,0.0
+T1078,"S10,S3,S7",dahr,raw,72,2,"[""scenario3_detector.py"", ""Grafana Login Succeeded (unconfirmed \u2014 username not visible in this log line; default admin/admin credentials used by the attack script)""]",0.0,0.0,0.0,0.0034430688341943448,0.0,24,0.0,24,0.0,24,0.0
+T1078,"S10,S3,S7",bm25,raw,72,2,"[""scenario3_detector.py"", ""Grafana Login Succeeded (unconfirmed \u2014 username not visible in this log line; default admin/admin credentials used by the attack script)""]",0.0,0.0,0.0,0.0036742709358655173,0.0,24,0.0,24,0.0,24,0.0
+T1083,S24,dahr,raw,18,1,"[""Read environment variable from /proc files""]",0.0,0.0,0.0,0.010911987256073275,0.0,6,0.0,6,0.0,6,0.0
+T1083,S24,bm25,raw,18,1,"[""Read environment variable from /proc files""]",0.0,0.0,0.0,0.010035697447295752,0.0,6,0.0,6,0.0,6,0.0
+T1098.004,S23,dahr,raw,18,1,"[""Adding ssh keys to authorized_keys""]",0.0,0.0,0.0,0.05458089668615986,0.0,6,0.0,6,0.0,6,0.0
+T1098.004,S23,bm25,raw,18,1,"[""Adding ssh keys to authorized_keys""]",0.0,0.0,0.0,0.11203703703703703,0.0,6,0.0,6,0.0,6,0.0
+T1110,S2,dahr,raw,36,1,"[""Brute-Force Login Attempt""]",0.0,0.0,0.0,0.018181818181818184,0.0,12,0.0,12,0.0,12,0.0
+T1110,S2,bm25,raw,36,1,"[""Brute-Force Login Attempt""]",0.0,0.0,0.0,0.021276595744680854,0.0,12,0.0,12,0.0,12,0.0
+T1132,S27,dahr,raw,36,1,"[""Decoding Payload in Container""]",0.0,0.0,0.0,0.022354497354497366,0.0,12,0.0,12,0.0,12,0.0
+T1132,S27,bm25,raw,36,1,"[""Decoding Payload in Container""]",0.0,0.0,0.0,0.015524198394035738,0.0,12,0.0,12,0.0,12,0.0
+T1190,"S1,S10",dahr,raw,36,3,"[""SQL Injection Authentication Bypass"", ""DB program spawned process"", ""Java Process Class File Download""]",0.0,0.0,0.0,0.0036101083032490963,0.0,12,0.0,12,0.0,12,0.0
+T1190,"S1,S10",bm25,raw,36,3,"[""SQL Injection Authentication Bypass"", ""DB program spawned process"", ""Java Process Class File Download""]",0.0,0.0,0.0,0.004184100418410042,0.0,12,0.0,12,0.0,12,0.0
+T1212,"S10,S4",dahr,raw,36,1,"[""JWT Algorithm Confusion""]",0.0,0.0,0.0,0.007874015748031489,0.0,12,0.0,12,0.0,12,0.0
+T1212,"S10,S4",bm25,raw,36,1,"[""JWT Algorithm Confusion""]",0.0,0.0,0.0,0.009174311926605505,0.0,12,0.0,12,0.0,12,0.0
+T1485,S16,dahr,raw,90,1,"[""Remove Bulk Data from Disk""]",0.0,0.0,0.0,0.03172450309547082,0.0,30,0.0,30,0.0,30,0.0
+T1485,S16,bm25,raw,90,1,"[""Remove Bulk Data from Disk""]",0.0,0.0,0.0,0.04311594202898556,0.0,30,0.0,30,0.0,30,0.0
+T1546.004,S19,dahr,raw,36,2,"[""Modify Shell Configuration File"", ""Read Shell Configuration File""]",0.0,0.0,0.0,0.03962418300653593,0.0,12,0.0,12,0.0,12,0.0
+T1546.004,S19,bm25,raw,36,2,"[""Modify Shell Configuration File"", ""Read Shell Configuration File""]",0.0,0.0,0.0,0.04897660818713451,0.0,12,0.0,12,0.0,12,0.0
+T1548.001,S21,dahr,raw,18,2,"[""Non sudo setuid"", ""Set Setuid or Setgid bit""]",0.0,0.0,0.0,0.07142857142857141,0.0,6,0.0,6,0.0,6,0.0
+T1548.001,S21,bm25,raw,18,2,"[""Non sudo setuid"", ""Set Setuid or Setgid bit""]",1.0,1.0,1.0,1.0,1.0,6,1.0,6,1.0,6,1.0
+T1552.001,S12,dahr,raw,36,1,"[""Search Private Keys or Passwords""]",0.0,0.0,0.0,0.038487006496751616,0.0,12,0.0,12,0.0,12,0.0
+T1552.001,S12,bm25,raw,36,1,"[""Search Private Keys or Passwords""]",0.0,0.0,0.0,0.06798245614035088,0.0,12,0.0,12,0.0,12,0.0
+T1557.002,S15,dahr,raw,18,1,"[""Packet socket created in container""]",0.0,0.0,0.0,0.004142765597793667,0.0,6,0.0,6,0.0,6,0.0
+T1557.002,S15,bm25,raw,18,1,"[""Packet socket created in container""]",0.0,0.0,0.0,0.0034013605442176856,0.0,6,0.0,6,0.0,6,0.0
+T1611,S29,dahr,raw,18,8,"[""Debugfs Launched in Privileged Container"", ""Detect release_agent File Container Escapes"", ""Change thread namespace"", ""Change namespace privileges via unshare"", ""Mount Launched in Privileged Container"", ""Modify Container Entrypoint"", ""Privileged Container Device Access"", ""Container Access to Host Sensitive Paths""]",0.0,0.0,0.0,0.049206349206349226,0.0,6,0.0,6,0.0,6,0.0
+T1611,S29,bm25,raw,18,8,"[""Debugfs Launched in Privileged Container"", ""Detect release_agent File Container Escapes"", ""Change thread namespace"", ""Change namespace privileges via unshare"", ""Mount Launched in Privileged Container"", ""Modify Container Entrypoint"", ""Privileged Container Device Access"", ""Container Access to Host Sensitive Paths""]",0.0,0.0,0.0,0.125,0.0,6,0.0,6,0.0,6,0.0
+T1620,S13,dahr,raw,18,1,"[""Fileless execution via memfd_create""]",0.0,0.0,0.0,0.03542587680518714,0.0,6,0.0,6,0.0,6,0.0
+T1620,S13,bm25,raw,18,1,"[""Fileless execution via memfd_create""]",0.0,0.0,0.0,0.09090909090909088,0.0,6,0.0,6,0.0,6,0.0

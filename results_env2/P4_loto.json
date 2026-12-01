@@ -1,0 +1,1487 @@
+{
+  "metadata": {
+    "row_set": "PRIMARY",
+    "form": "raw",
+    "kb_base": "K_ALL",
+    "kb_base_hash": "38d1d3deff261b990d3b5fd94bc0e8b0bdfc4601ddcdee8b74f3bf4dcc230baa",
+    "active_techniques_count": 23,
+    "active_techniques": [
+      "T1003.008",
+      "T1020",
+      "T1021",
+      "T1041",
+      "T1053.003",
+      "T1055.008",
+      "T1059",
+      "T1059.004",
+      "T1070",
+      "T1078",
+      "T1083",
+      "T1098.004",
+      "T1110",
+      "T1132",
+      "T1190",
+      "T1212",
+      "T1485",
+      "T1546.004",
+      "T1548.001",
+      "T1552.001",
+      "T1557.002",
+      "T1611",
+      "T1620"
+    ],
+    "absent_study_techniques": [
+      "T1098",
+      "T1564.001"
+    ],
+    "absent_scenarios_note": "S20 (T1098) and S26 (T1564.001) fired 0 designated alerts and have no PRIMARY rows.",
+    "track_b_note": "Track B uses the unmodified MITRE ATT&CK corpus ('mitre') with use_field=False and zero generated detector knowledge; therefore Track B is completely unaffected by LOTO knowledge removal and retains its P3 performance unchanged.",
+    "track_a_dahr_config": {
+      "w_f": 0.55,
+      "w_s": 0.1,
+      "w_b": 0.2,
+      "w_h": 0.0,
+      "top_m": 5,
+      "adaptive": false,
+      "use_field": true,
+      "use_sem": true,
+      "use_bm25": true,
+      "use_hier": true
+    },
+    "bootstrap_draws": 4000,
+    "bootstrap_seed": 20261201,
+    "elapsed_seconds": 17.628
+  },
+  "summary_rows": [
+    {
+      "scope": "E1",
+      "method": "dahr",
+      "track": "A",
+      "kb": "K_ALL_LOTO",
+      "form": "raw",
+      "row_set": "PRIMARY",
+      "n": 278,
+      "n_techniques": 23,
+      "bootstrap_mode": "one_way_technique_clusters",
+      "draws": 4000,
+      "seed": 20261201,
+      "P@1": 0.0,
+      "P@1_ci95": [
+        0.0,
+        0.0
+      ],
+      "R@3": 0.0,
+      "R@3_ci95": [
+        0.0,
+        0.0
+      ],
+      "R@5": 0.0,
+      "R@5_ci95": [
+        0.0,
+        0.0
+      ],
+      "MRR": 0.030976272053780573,
+      "MRR_ci95": [
+        0.01941444799783118,
+        0.04501713722474667
+      ],
+      "nDCG@5": 0.0,
+      "nDCG@5_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "scope": "E1",
+      "method": "bm25",
+      "track": "A",
+      "kb": "K_ALL_LOTO",
+      "form": "raw",
+      "row_set": "PRIMARY",
+      "n": 278,
+      "n_techniques": 23,
+      "bootstrap_mode": "one_way_technique_clusters",
+      "draws": 4000,
+      "seed": 20261201,
+      "P@1": 0.1510791366906475,
+      "P@1_ci95": [
+        0.0,
+        0.34547202797202803
+      ],
+      "R@3": 0.1510791366906475,
+      "R@3_ci95": [
+        0.0,
+        0.34547202797202803
+      ],
+      "R@5": 0.1510791366906475,
+      "R@5_ci95": [
+        0.0,
+        0.34547202797202803
+      ],
+      "MRR": 0.17576334658800072,
+      "MRR_ci95": [
+        0.03099003072676717,
+        0.3648890331036507
+      ],
+      "nDCG@5": 0.1510791366906475,
+      "nDCG@5_ci95": [
+        0.0,
+        0.34547202797202803
+      ]
+    },
+    {
+      "scope": "E2",
+      "method": "dahr",
+      "track": "A",
+      "kb": "K_ALL_LOTO",
+      "form": "raw",
+      "row_set": "PRIMARY",
+      "n": 276,
+      "n_techniques": 23,
+      "bootstrap_mode": "one_way_technique_clusters",
+      "draws": 4000,
+      "seed": 20261201,
+      "P@1": 0.0,
+      "P@1_ci95": [
+        0.0,
+        0.0
+      ],
+      "R@3": 0.0,
+      "R@3_ci95": [
+        0.0,
+        0.0
+      ],
+      "R@5": 0.0,
+      "R@5_ci95": [
+        0.0,
+        0.0
+      ],
+      "MRR": 0.031804296291013175,
+      "MRR_ci95": [
+        0.02017879500535109,
+        0.045863653165004174
+      ],
+      "nDCG@5": 0.0,
+      "nDCG@5_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "scope": "E2",
+      "method": "bm25",
+      "track": "A",
+      "kb": "K_ALL_LOTO",
+      "form": "raw",
+      "row_set": "PRIMARY",
+      "n": 276,
+      "n_techniques": 23,
+      "bootstrap_mode": "one_way_technique_clusters",
+      "draws": 4000,
+      "seed": 20261201,
+      "P@1": 0.15217391304347827,
+      "P@1_ci95": [
+        0.0,
+        0.34782608695652173
+      ],
+      "R@3": 0.15217391304347827,
+      "R@3_ci95": [
+        0.0,
+        0.34782608695652173
+      ],
+      "R@5": 0.15217391304347827,
+      "R@5_ci95": [
+        0.0,
+        0.34782608695652173
+      ],
+      "MRR": 0.1777019416300323,
+      "MRR_ci95": [
+        0.03209164981466999,
+        0.3668771010382485
+      ],
+      "nDCG@5": 0.15217391304347827,
+      "nDCG@5_ci95": [
+        0.0,
+        0.34782608695652173
+      ]
+    },
+    {
+      "scope": "E3",
+      "method": "dahr",
+      "track": "A",
+      "kb": "K_ALL_LOTO",
+      "form": "raw",
+      "row_set": "PRIMARY",
+      "n": 280,
+      "n_techniques": 23,
+      "bootstrap_mode": "one_way_technique_clusters",
+      "draws": 4000,
+      "seed": 20261201,
+      "P@1": 0.0,
+      "P@1_ci95": [
+        0.0,
+        0.0
+      ],
+      "R@3": 0.0,
+      "R@3_ci95": [
+        0.0,
+        0.0
+      ],
+      "R@5": 0.0,
+      "R@5_ci95": [
+        0.0,
+        0.0
+      ],
+      "MRR": 0.031025237819621822,
+      "MRR_ci95": [
+        0.019331357734642104,
+        0.04517126717280181
+      ],
+      "nDCG@5": 0.0,
+      "nDCG@5_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "scope": "E3",
+      "method": "bm25",
+      "track": "A",
+      "kb": "K_ALL_LOTO",
+      "form": "raw",
+      "row_set": "PRIMARY",
+      "n": 280,
+      "n_techniques": 23,
+      "bootstrap_mode": "one_way_technique_clusters",
+      "draws": 4000,
+      "seed": 20261201,
+      "P@1": 0.15,
+      "P@1_ci95": [
+        0.0,
+        0.3417804796802132
+      ],
+      "R@3": 0.15,
+      "R@3_ci95": [
+        0.0,
+        0.3417804796802132
+      ],
+      "R@5": 0.15,
+      "R@5_ci95": [
+        0.0,
+        0.3417804796802132
+      ],
+      "MRR": 0.17496209963191503,
+      "MRR_ci95": [
+        0.03143984539870639,
+        0.3634433281313961
+      ],
+      "nDCG@5": 0.15,
+      "nDCG@5_ci95": [
+        0.0,
+        0.3417804796802132
+      ]
+    },
+    {
+      "scope": "POOLED",
+      "method": "dahr",
+      "track": "A",
+      "kb": "K_ALL_LOTO",
+      "form": "raw",
+      "row_set": "PRIMARY",
+      "n": 834,
+      "n_techniques": 23,
+      "bootstrap_mode": "one_way_technique_clusters",
+      "draws": 4000,
+      "seed": 20261201,
+      "P@1": 0.0,
+      "P@1_ci95": [
+        0.0,
+        0.0
+      ],
+      "R@3": 0.0,
+      "R@3_ci95": [
+        0.0,
+        0.0
+      ],
+      "R@5": 0.0,
+      "R@5_ci95": [
+        0.0,
+        0.0
+      ],
+      "MRR": 0.031266733809070656,
+      "MRR_ci95": [
+        0.019700638474089382,
+        0.04543675307457821
+      ],
+      "nDCG@5": 0.0,
+      "nDCG@5_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "scope": "POOLED",
+      "method": "bm25",
+      "track": "A",
+      "kb": "K_ALL_LOTO",
+      "form": "raw",
+      "row_set": "PRIMARY",
+      "n": 834,
+      "n_techniques": 23,
+      "bootstrap_mode": "one_way_technique_clusters",
+      "draws": 4000,
+      "seed": 20261201,
+      "P@1": 0.1510791366906475,
+      "P@1_ci95": [
+        0.0,
+        0.34547202797202803
+      ],
+      "R@3": 0.1510791366906475,
+      "R@3_ci95": [
+        0.0,
+        0.34547202797202803
+      ],
+      "R@5": 0.1510791366906475,
+      "R@5_ci95": [
+        0.0,
+        0.34547202797202803
+      ],
+      "MRR": 0.17613589225214482,
+      "MRR_ci95": [
+        0.031625161656084255,
+        0.3647680539712367
+      ],
+      "nDCG@5": 0.1510791366906475,
+      "nDCG@5_ci95": [
+        0.0,
+        0.34547202797202803
+      ]
+    }
+  ],
+  "paired_rows": [
+    {
+      "scope": "E1",
+      "method_a": "dahr_loto",
+      "method_b": "bm25_loto",
+      "form": "raw",
+      "n": 278,
+      "acc_a": 0.0,
+      "acc_b": 0.1510791366906475,
+      "diff": -0.1510791366906475,
+      "n_a_only": 0,
+      "n_b_only": 42,
+      "n_discordant": 42,
+      "p_mcnemar_exact": 4.547473508864641e-13
+    },
+    {
+      "scope": "E2",
+      "method_a": "dahr_loto",
+      "method_b": "bm25_loto",
+      "form": "raw",
+      "n": 276,
+      "acc_a": 0.0,
+      "acc_b": 0.15217391304347827,
+      "diff": -0.15217391304347827,
+      "n_a_only": 0,
+      "n_b_only": 42,
+      "n_discordant": 42,
+      "p_mcnemar_exact": 4.547473508864641e-13
+    },
+    {
+      "scope": "E3",
+      "method_a": "dahr_loto",
+      "method_b": "bm25_loto",
+      "form": "raw",
+      "n": 280,
+      "acc_a": 0.0,
+      "acc_b": 0.15,
+      "diff": -0.15,
+      "n_a_only": 0,
+      "n_b_only": 42,
+      "n_discordant": 42,
+      "p_mcnemar_exact": 4.547473508864641e-13
+    },
+    {
+      "scope": "POOLED",
+      "method_a": "dahr_loto",
+      "method_b": "bm25_loto",
+      "form": "raw",
+      "n": 834,
+      "acc_a": 0.0,
+      "acc_b": 0.1510791366906475,
+      "diff": -0.1510791366906475,
+      "n_a_only": 0,
+      "n_b_only": 126,
+      "n_discordant": 126,
+      "p_mcnemar_exact": 2.350988701644575e-38
+    }
+  ],
+  "per_technique_rows": [
+    {
+      "technique": "T1003.008",
+      "scenarios": "S10,S9",
+      "method": "dahr",
+      "form": "raw",
+      "n": 36,
+      "n_rules_removed": 1,
+      "removed_rules": [
+        "SentinelMesh Sensitive Credential File Read"
+      ],
+      "P@1": 0.0,
+      "R@3": 0.0,
+      "R@5": 0.0,
+      "MRR": 0.125,
+      "nDCG@5": 0.0,
+      "e1_p1": 0.0,
+      "e1_n": 12,
+      "e2_p1": 0.0,
+      "e2_n": 12,
+      "e3_p1": 0.0,
+      "e3_n": 12
+    },
+    {
+      "technique": "T1003.008",
+      "scenarios": "S10,S9",
+      "method": "bm25",
+      "form": "raw",
+      "n": 36,
+      "n_rules_removed": 1,
+      "removed_rules": [
+        "SentinelMesh Sensitive Credential File Read"
+      ],
+      "P@1": 1.0,
+      "R@3": 1.0,
+      "R@5": 1.0,
+      "MRR": 1.0,
+      "nDCG@5": 1.0,
+      "e1_p1": 1.0,
+      "e1_n": 12,
+      "e2_p1": 1.0,
+      "e2_n": 12,
+      "e3_p1": 1.0,
+      "e3_n": 12
+    },
+    {
+      "technique": "T1020",
+      "scenarios": "S22",
+      "method": "dahr",
+      "form": "raw",
+      "n": 18,
+      "n_rules_removed": 1,
+      "removed_rules": [
+        "Launch Remote File Copy Tools in Container"
+      ],
+      "P@1": 0.0,
+      "R@3": 0.0,
+      "R@5": 0.0,
+      "MRR": 0.0016501650165016495,
+      "nDCG@5": 0.0,
+      "e1_p1": 0.0,
+      "e1_n": 6,
+      "e2_p1": 0.0,
+      "e2_n": 6,
+      "e3_p1": 0.0,
+      "e3_n": 6
+    },
+    {
+      "technique": "T1020",
+      "scenarios": "S22",
+      "method": "bm25",
+      "form": "raw",
+      "n": 18,
+      "n_rules_removed": 1,
+      "removed_rules": [
+        "Launch Remote File Copy Tools in Container"
+      ],
+      "P@1": 0.0,
+      "R@3": 0.0,
+      "R@5": 0.0,
+      "MRR": 0.0016666666666666668,
+      "nDCG@5": 0.0,
+      "e1_p1": 0.0,
+      "e1_n": 6,
+      "e2_p1": 0.0,
+      "e2_n": 6,
+      "e3_p1": 0.0,
+      "e3_n": 6
+    },
+    {
+      "technique": "T1021",
+      "scenarios": "S5",
+      "method": "dahr",
+      "form": "raw",
+      "n": 18,
+      "n_rules_removed": 1,
+      "removed_rules": [
+        "SentinelMesh Unauthorized Database Connection"
+      ],
+      "P@1": 0.0,
+      "R@3": 0.0,
+      "R@5": 0.0,
+      "MRR": 0.00867066466766617,
+      "nDCG@5": 0.0,
+      "e1_p1": 0.0,
+      "e1_n": 6,
+      "e2_p1": 0.0,
+      "e2_n": 6,
+      "e3_p1": 0.0,
+      "e3_n": 6
+    },
+    {
+      "technique": "T1021",
+      "scenarios": "S5",
+      "method": "bm25",
+      "form": "raw",
+      "n": 18,
+      "n_rules_removed": 1,
+      "removed_rules": [
+        "SentinelMesh Unauthorized Database Connection"
+      ],
+      "P@1": 0.0,
+      "R@3": 0.0,
+      "R@5": 0.0,
+      "MRR": 0.008849557522123895,
+      "nDCG@5": 0.0,
+      "e1_p1": 0.0,
+      "e1_n": 6,
+      "e2_p1": 0.0,
+      "e2_n": 6,
+      "e3_p1": 0.0,
+      "e3_n": 6
+    },
+    {
+      "technique": "T1041",
+      "scenarios": "S10,S8",
+      "method": "dahr",
+      "form": "raw",
+      "n": 78,
+      "n_rules_removed": 1,
+      "removed_rules": [
+        "SentinelMesh Unexpected Outbound Connection"
+      ],
+      "P@1": 0.0,
+      "R@3": 0.0,
+      "R@5": 0.0,
+      "MRR": 0.010169724455438749,
+      "nDCG@5": 0.0,
+      "e1_p1": 0.0,
+      "e1_n": 26,
+      "e2_p1": 0.0,
+      "e2_n": 24,
+      "e3_p1": 0.0,
+      "e3_n": 28
+    },
+    {
+      "technique": "T1041",
+      "scenarios": "S10,S8",
+      "method": "bm25",
+      "form": "raw",
+      "n": 78,
+      "n_rules_removed": 1,
+      "removed_rules": [
+        "SentinelMesh Unexpected Outbound Connection"
+      ],
+      "P@1": 0.0,
+      "R@3": 0.0,
+      "R@5": 0.0,
+      "MRR": 0.008982196482196492,
+      "nDCG@5": 0.0,
+      "e1_p1": 0.0,
+      "e1_n": 26,
+      "e2_p1": 0.0,
+      "e2_n": 24,
+      "e3_p1": 0.0,
+      "e3_n": 28
+    },
+    {
+      "technique": "T1053.003",
+      "scenarios": "S18",
+      "method": "dahr",
+      "form": "raw",
+      "n": 72,
+      "n_rules_removed": 1,
+      "removed_rules": [
+        "Schedule Cron Jobs"
+      ],
+      "P@1": 0.0,
+      "R@3": 0.0,
+      "R@5": 0.0,
+      "MRR": 0.07142857142857144,
+      "nDCG@5": 0.0,
+      "e1_p1": 0.0,
+      "e1_n": 24,
+      "e2_p1": 0.0,
+      "e2_n": 24,
+      "e3_p1": 0.0,
+      "e3_n": 24
+    },
+    {
+      "technique": "T1053.003",
+      "scenarios": "S18",
+      "method": "bm25",
+      "form": "raw",
+      "n": 72,
+      "n_rules_removed": 1,
+      "removed_rules": [
+        "Schedule Cron Jobs"
+      ],
+      "P@1": 1.0,
+      "R@3": 1.0,
+      "R@5": 1.0,
+      "MRR": 1.0,
+      "nDCG@5": 1.0,
+      "e1_p1": 1.0,
+      "e1_n": 24,
+      "e2_p1": 1.0,
+      "e2_n": 24,
+      "e3_p1": 1.0,
+      "e3_n": 24
+    },
+    {
+      "technique": "T1055.008",
+      "scenarios": "S14",
+      "method": "dahr",
+      "form": "raw",
+      "n": 18,
+      "n_rules_removed": 1,
+      "removed_rules": [
+        "PTRACE attached to process"
+      ],
+      "P@1": 0.0,
+      "R@3": 0.0,
+      "R@5": 0.0,
+      "MRR": 0.024031237790624518,
+      "nDCG@5": 0.0,
+      "e1_p1": 0.0,
+      "e1_n": 6,
+      "e2_p1": 0.0,
+      "e2_n": 6,
+      "e3_p1": 0.0,
+      "e3_n": 6
+    },
+    {
+      "technique": "T1055.008",
+      "scenarios": "S14",
+      "method": "bm25",
+      "form": "raw",
+      "n": 18,
+      "n_rules_removed": 1,
+      "removed_rules": [
+        "PTRACE attached to process"
+      ],
+      "P@1": 0.0,
+      "R@3": 0.0,
+      "R@5": 0.0,
+      "MRR": 0.011167455290211518,
+      "nDCG@5": 0.0,
+      "e1_p1": 0.0,
+      "e1_n": 6,
+      "e2_p1": 0.0,
+      "e2_n": 6,
+      "e3_p1": 0.0,
+      "e3_n": 6
+    },
+    {
+      "technique": "T1059",
+      "scenarios": "S11,S25",
+      "method": "dahr",
+      "form": "raw",
+      "n": 36,
+      "n_rules_removed": 13,
+      "removed_rules": [
+        "System user interactive",
+        "Terminal shell in container",
+        "Netcat Remote Code Execution in Container",
+        "Redirect STDOUT/STDIN to Network Connection in Container",
+        "Disallowed SSH Connection Non Standard Port",
+        "System procs network activity",
+        "Launch Suspicious Network Tool in Container",
+        "Launch Suspicious Network Tool on Host",
+        "Container Drift Detected (chmod)",
+        "Container Drift Detected (open+create)",
+        "Netcat/Socat Remote Code Execution on Host",
+        "Web Server Spawned Suspicious Child Process",
+        "Reverse Shell from Web Server"
+      ],
+      "P@1": 0.0,
+      "R@3": 0.0,
+      "R@5": 0.0,
+      "MRR": 0.028049478049478056,
+      "nDCG@5": 0.0,
+      "e1_p1": 0.0,
+      "e1_n": 12,
+      "e2_p1": 0.0,
+      "e2_n": 12,
+      "e3_p1": 0.0,
+      "e3_n": 12
+    },
+    {
+      "technique": "T1059",
+      "scenarios": "S11,S25",
+      "method": "bm25",
+      "form": "raw",
+      "n": 36,
+      "n_rules_removed": 13,
+      "removed_rules": [
+        "System user interactive",
+        "Terminal shell in container",
+        "Netcat Remote Code Execution in Container",
+        "Redirect STDOUT/STDIN to Network Connection in Container",
+        "Disallowed SSH Connection Non Standard Port",
+        "System procs network activity",
+        "Launch Suspicious Network Tool in Container",
+        "Launch Suspicious Network Tool on Host",
+        "Container Drift Detected (chmod)",
+        "Container Drift Detected (open+create)",
+        "Netcat/Socat Remote Code Execution on Host",
+        "Web Server Spawned Suspicious Child Process",
+        "Reverse Shell from Web Server"
+      ],
+      "P@1": 0.0,
+      "R@3": 0.0,
+      "R@5": 0.0,
+      "MRR": 0.03270609318996415,
+      "nDCG@5": 0.0,
+      "e1_p1": 0.0,
+      "e1_n": 12,
+      "e2_p1": 0.0,
+      "e2_n": 12,
+      "e3_p1": 0.0,
+      "e3_n": 12
+    },
+    {
+      "technique": "T1059.004",
+      "scenarios": "S17",
+      "method": "dahr",
+      "form": "raw",
+      "n": 18,
+      "n_rules_removed": 2,
+      "removed_rules": [
+        "Run shell untrusted",
+        "Execution from /dev/shm"
+      ],
+      "P@1": 0.0,
+      "R@3": 0.0,
+      "R@5": 0.0,
+      "MRR": 0.037986704653371305,
+      "nDCG@5": 0.0,
+      "e1_p1": 0.0,
+      "e1_n": 6,
+      "e2_p1": 0.0,
+      "e2_n": 6,
+      "e3_p1": 0.0,
+      "e3_n": 6
+    },
+    {
+      "technique": "T1059.004",
+      "scenarios": "S17",
+      "method": "bm25",
+      "form": "raw",
+      "n": 18,
+      "n_rules_removed": 2,
+      "removed_rules": [
+        "Run shell untrusted",
+        "Execution from /dev/shm"
+      ],
+      "P@1": 0.0,
+      "R@3": 0.0,
+      "R@5": 0.0,
+      "MRR": 0.03846153846153845,
+      "nDCG@5": 0.0,
+      "e1_p1": 0.0,
+      "e1_n": 6,
+      "e2_p1": 0.0,
+      "e2_n": 6,
+      "e3_p1": 0.0,
+      "e3_n": 6
+    },
+    {
+      "technique": "T1070",
+      "scenarios": "S28,S6",
+      "method": "dahr",
+      "form": "raw",
+      "n": 54,
+      "n_rules_removed": 3,
+      "removed_rules": [
+        "SentinelMesh Log Directory Tampering",
+        "Clear Log Activities",
+        "Delete or rename shell history"
+      ],
+      "P@1": 0.0,
+      "R@3": 0.0,
+      "R@5": 0.0,
+      "MRR": 0.0273722279764186,
+      "nDCG@5": 0.0,
+      "e1_p1": 0.0,
+      "e1_n": 18,
+      "e2_p1": 0.0,
+      "e2_n": 18,
+      "e3_p1": 0.0,
+      "e3_n": 18
+    },
+    {
+      "technique": "T1070",
+      "scenarios": "S28,S6",
+      "method": "bm25",
+      "form": "raw",
+      "n": 54,
+      "n_rules_removed": 3,
+      "removed_rules": [
+        "SentinelMesh Log Directory Tampering",
+        "Clear Log Activities",
+        "Delete or rename shell history"
+      ],
+      "P@1": 0.0,
+      "R@3": 0.0,
+      "R@5": 0.0,
+      "MRR": 0.030195410163648923,
+      "nDCG@5": 0.0,
+      "e1_p1": 0.0,
+      "e1_n": 18,
+      "e2_p1": 0.0,
+      "e2_n": 18,
+      "e3_p1": 0.0,
+      "e3_n": 18
+    },
+    {
+      "technique": "T1078",
+      "scenarios": "S10,S3,S7",
+      "method": "dahr",
+      "form": "raw",
+      "n": 72,
+      "n_rules_removed": 2,
+      "removed_rules": [
+        "scenario3_detector.py",
+        "Grafana Login Succeeded (unconfirmed \u2014 username not visible in this log line; default admin/admin credentials used by the attack script)"
+      ],
+      "P@1": 0.0,
+      "R@3": 0.0,
+      "R@5": 0.0,
+      "MRR": 0.0034430688341943448,
+      "nDCG@5": 0.0,
+      "e1_p1": 0.0,
+      "e1_n": 24,
+      "e2_p1": 0.0,
+      "e2_n": 24,
+      "e3_p1": 0.0,
+      "e3_n": 24
+    },
+    {
+      "technique": "T1078",
+      "scenarios": "S10,S3,S7",
+      "method": "bm25",
+      "form": "raw",
+      "n": 72,
+      "n_rules_removed": 2,
+      "removed_rules": [
+        "scenario3_detector.py",
+        "Grafana Login Succeeded (unconfirmed \u2014 username not visible in this log line; default admin/admin credentials used by the attack script)"
+      ],
+      "P@1": 0.0,
+      "R@3": 0.0,
+      "R@5": 0.0,
+      "MRR": 0.0036742709358655173,
+      "nDCG@5": 0.0,
+      "e1_p1": 0.0,
+      "e1_n": 24,
+      "e2_p1": 0.0,
+      "e2_n": 24,
+      "e3_p1": 0.0,
+      "e3_n": 24
+    },
+    {
+      "technique": "T1083",
+      "scenarios": "S24",
+      "method": "dahr",
+      "form": "raw",
+      "n": 18,
+      "n_rules_removed": 1,
+      "removed_rules": [
+        "Read environment variable from /proc files"
+      ],
+      "P@1": 0.0,
+      "R@3": 0.0,
+      "R@5": 0.0,
+      "MRR": 0.010911987256073275,
+      "nDCG@5": 0.0,
+      "e1_p1": 0.0,
+      "e1_n": 6,
+      "e2_p1": 0.0,
+      "e2_n": 6,
+      "e3_p1": 0.0,
+      "e3_n": 6
+    },
+    {
+      "technique": "T1083",
+      "scenarios": "S24",
+      "method": "bm25",
+      "form": "raw",
+      "n": 18,
+      "n_rules_removed": 1,
+      "removed_rules": [
+        "Read environment variable from /proc files"
+      ],
+      "P@1": 0.0,
+      "R@3": 0.0,
+      "R@5": 0.0,
+      "MRR": 0.010035697447295752,
+      "nDCG@5": 0.0,
+      "e1_p1": 0.0,
+      "e1_n": 6,
+      "e2_p1": 0.0,
+      "e2_n": 6,
+      "e3_p1": 0.0,
+      "e3_n": 6
+    },
+    {
+      "technique": "T1098.004",
+      "scenarios": "S23",
+      "method": "dahr",
+      "form": "raw",
+      "n": 18,
+      "n_rules_removed": 1,
+      "removed_rules": [
+        "Adding ssh keys to authorized_keys"
+      ],
+      "P@1": 0.0,
+      "R@3": 0.0,
+      "R@5": 0.0,
+      "MRR": 0.05458089668615986,
+      "nDCG@5": 0.0,
+      "e1_p1": 0.0,
+      "e1_n": 6,
+      "e2_p1": 0.0,
+      "e2_n": 6,
+      "e3_p1": 0.0,
+      "e3_n": 6
+    },
+    {
+      "technique": "T1098.004",
+      "scenarios": "S23",
+      "method": "bm25",
+      "form": "raw",
+      "n": 18,
+      "n_rules_removed": 1,
+      "removed_rules": [
+        "Adding ssh keys to authorized_keys"
+      ],
+      "P@1": 0.0,
+      "R@3": 0.0,
+      "R@5": 0.0,
+      "MRR": 0.11203703703703703,
+      "nDCG@5": 0.0,
+      "e1_p1": 0.0,
+      "e1_n": 6,
+      "e2_p1": 0.0,
+      "e2_n": 6,
+      "e3_p1": 0.0,
+      "e3_n": 6
+    },
+    {
+      "technique": "T1110",
+      "scenarios": "S2",
+      "method": "dahr",
+      "form": "raw",
+      "n": 36,
+      "n_rules_removed": 1,
+      "removed_rules": [
+        "Brute-Force Login Attempt"
+      ],
+      "P@1": 0.0,
+      "R@3": 0.0,
+      "R@5": 0.0,
+      "MRR": 0.018181818181818184,
+      "nDCG@5": 0.0,
+      "e1_p1": 0.0,
+      "e1_n": 12,
+      "e2_p1": 0.0,
+      "e2_n": 12,
+      "e3_p1": 0.0,
+      "e3_n": 12
+    },
+    {
+      "technique": "T1110",
+      "scenarios": "S2",
+      "method": "bm25",
+      "form": "raw",
+      "n": 36,
+      "n_rules_removed": 1,
+      "removed_rules": [
+        "Brute-Force Login Attempt"
+      ],
+      "P@1": 0.0,
+      "R@3": 0.0,
+      "R@5": 0.0,
+      "MRR": 0.021276595744680854,
+      "nDCG@5": 0.0,
+      "e1_p1": 0.0,
+      "e1_n": 12,
+      "e2_p1": 0.0,
+      "e2_n": 12,
+      "e3_p1": 0.0,
+      "e3_n": 12
+    },
+    {
+      "technique": "T1132",
+      "scenarios": "S27",
+      "method": "dahr",
+      "form": "raw",
+      "n": 36,
+      "n_rules_removed": 1,
+      "removed_rules": [
+        "Decoding Payload in Container"
+      ],
+      "P@1": 0.0,
+      "R@3": 0.0,
+      "R@5": 0.0,
+      "MRR": 0.022354497354497366,
+      "nDCG@5": 0.0,
+      "e1_p1": 0.0,
+      "e1_n": 12,
+      "e2_p1": 0.0,
+      "e2_n": 12,
+      "e3_p1": 0.0,
+      "e3_n": 12
+    },
+    {
+      "technique": "T1132",
+      "scenarios": "S27",
+      "method": "bm25",
+      "form": "raw",
+      "n": 36,
+      "n_rules_removed": 1,
+      "removed_rules": [
+        "Decoding Payload in Container"
+      ],
+      "P@1": 0.0,
+      "R@3": 0.0,
+      "R@5": 0.0,
+      "MRR": 0.015524198394035738,
+      "nDCG@5": 0.0,
+      "e1_p1": 0.0,
+      "e1_n": 12,
+      "e2_p1": 0.0,
+      "e2_n": 12,
+      "e3_p1": 0.0,
+      "e3_n": 12
+    },
+    {
+      "technique": "T1190",
+      "scenarios": "S1,S10",
+      "method": "dahr",
+      "form": "raw",
+      "n": 36,
+      "n_rules_removed": 3,
+      "removed_rules": [
+        "SQL Injection Authentication Bypass",
+        "DB program spawned process",
+        "Java Process Class File Download"
+      ],
+      "P@1": 0.0,
+      "R@3": 0.0,
+      "R@5": 0.0,
+      "MRR": 0.0036101083032490963,
+      "nDCG@5": 0.0,
+      "e1_p1": 0.0,
+      "e1_n": 12,
+      "e2_p1": 0.0,
+      "e2_n": 12,
+      "e3_p1": 0.0,
+      "e3_n": 12
+    },
+    {
+      "technique": "T1190",
+      "scenarios": "S1,S10",
+      "method": "bm25",
+      "form": "raw",
+      "n": 36,
+      "n_rules_removed": 3,
+      "removed_rules": [
+        "SQL Injection Authentication Bypass",
+        "DB program spawned process",
+        "Java Process Class File Download"
+      ],
+      "P@1": 0.0,
+      "R@3": 0.0,
+      "R@5": 0.0,
+      "MRR": 0.004184100418410042,
+      "nDCG@5": 0.0,
+      "e1_p1": 0.0,
+      "e1_n": 12,
+      "e2_p1": 0.0,
+      "e2_n": 12,
+      "e3_p1": 0.0,
+      "e3_n": 12
+    },
+    {
+      "technique": "T1212",
+      "scenarios": "S10,S4",
+      "method": "dahr",
+      "form": "raw",
+      "n": 36,
+      "n_rules_removed": 1,
+      "removed_rules": [
+        "JWT Algorithm Confusion"
+      ],
+      "P@1": 0.0,
+      "R@3": 0.0,
+      "R@5": 0.0,
+      "MRR": 0.007874015748031489,
+      "nDCG@5": 0.0,
+      "e1_p1": 0.0,
+      "e1_n": 12,
+      "e2_p1": 0.0,
+      "e2_n": 12,
+      "e3_p1": 0.0,
+      "e3_n": 12
+    },
+    {
+      "technique": "T1212",
+      "scenarios": "S10,S4",
+      "method": "bm25",
+      "form": "raw",
+      "n": 36,
+      "n_rules_removed": 1,
+      "removed_rules": [
+        "JWT Algorithm Confusion"
+      ],
+      "P@1": 0.0,
+      "R@3": 0.0,
+      "R@5": 0.0,
+      "MRR": 0.009174311926605505,
+      "nDCG@5": 0.0,
+      "e1_p1": 0.0,
+      "e1_n": 12,
+      "e2_p1": 0.0,
+      "e2_n": 12,
+      "e3_p1": 0.0,
+      "e3_n": 12
+    },
+    {
+      "technique": "T1485",
+      "scenarios": "S16",
+      "method": "dahr",
+      "form": "raw",
+      "n": 90,
+      "n_rules_removed": 1,
+      "removed_rules": [
+        "Remove Bulk Data from Disk"
+      ],
+      "P@1": 0.0,
+      "R@3": 0.0,
+      "R@5": 0.0,
+      "MRR": 0.03172450309547082,
+      "nDCG@5": 0.0,
+      "e1_p1": 0.0,
+      "e1_n": 30,
+      "e2_p1": 0.0,
+      "e2_n": 30,
+      "e3_p1": 0.0,
+      "e3_n": 30
+    },
+    {
+      "technique": "T1485",
+      "scenarios": "S16",
+      "method": "bm25",
+      "form": "raw",
+      "n": 90,
+      "n_rules_removed": 1,
+      "removed_rules": [
+        "Remove Bulk Data from Disk"
+      ],
+      "P@1": 0.0,
+      "R@3": 0.0,
+      "R@5": 0.0,
+      "MRR": 0.04311594202898556,
+      "nDCG@5": 0.0,
+      "e1_p1": 0.0,
+      "e1_n": 30,
+      "e2_p1": 0.0,
+      "e2_n": 30,
+      "e3_p1": 0.0,
+      "e3_n": 30
+    },
+    {
+      "technique": "T1546.004",
+      "scenarios": "S19",
+      "method": "dahr",
+      "form": "raw",
+      "n": 36,
+      "n_rules_removed": 2,
+      "removed_rules": [
+        "Modify Shell Configuration File",
+        "Read Shell Configuration File"
+      ],
+      "P@1": 0.0,
+      "R@3": 0.0,
+      "R@5": 0.0,
+      "MRR": 0.03962418300653593,
+      "nDCG@5": 0.0,
+      "e1_p1": 0.0,
+      "e1_n": 12,
+      "e2_p1": 0.0,
+      "e2_n": 12,
+      "e3_p1": 0.0,
+      "e3_n": 12
+    },
+    {
+      "technique": "T1546.004",
+      "scenarios": "S19",
+      "method": "bm25",
+      "form": "raw",
+      "n": 36,
+      "n_rules_removed": 2,
+      "removed_rules": [
+        "Modify Shell Configuration File",
+        "Read Shell Configuration File"
+      ],
+      "P@1": 0.0,
+      "R@3": 0.0,
+      "R@5": 0.0,
+      "MRR": 0.04897660818713451,
+      "nDCG@5": 0.0,
+      "e1_p1": 0.0,
+      "e1_n": 12,
+      "e2_p1": 0.0,
+      "e2_n": 12,
+      "e3_p1": 0.0,
+      "e3_n": 12
+    },
+    {
+      "technique": "T1548.001",
+      "scenarios": "S21",
+      "method": "dahr",
+      "form": "raw",
+      "n": 18,
+      "n_rules_removed": 2,
+      "removed_rules": [
+        "Non sudo setuid",
+        "Set Setuid or Setgid bit"
+      ],
+      "P@1": 0.0,
+      "R@3": 0.0,
+      "R@5": 0.0,
+      "MRR": 0.07142857142857141,
+      "nDCG@5": 0.0,
+      "e1_p1": 0.0,
+      "e1_n": 6,
+      "e2_p1": 0.0,
+      "e2_n": 6,
+      "e3_p1": 0.0,
+      "e3_n": 6
+    },
+    {
+      "technique": "T1548.001",
+      "scenarios": "S21",
+      "method": "bm25",
+      "form": "raw",
+      "n": 18,
+      "n_rules_removed": 2,
+      "removed_rules": [
+        "Non sudo setuid",
+        "Set Setuid or Setgid bit"
+      ],
+      "P@1": 1.0,
+      "R@3": 1.0,
+      "R@5": 1.0,
+      "MRR": 1.0,
+      "nDCG@5": 1.0,
+      "e1_p1": 1.0,
+      "e1_n": 6,
+      "e2_p1": 1.0,
+      "e2_n": 6,
+      "e3_p1": 1.0,
+      "e3_n": 6
+    },
+    {
+      "technique": "T1552.001",
+      "scenarios": "S12",
+      "method": "dahr",
+      "form": "raw",
+      "n": 36,
+      "n_rules_removed": 1,
+      "removed_rules": [
+        "Search Private Keys or Passwords"
+      ],
+      "P@1": 0.0,
+      "R@3": 0.0,
+      "R@5": 0.0,
+      "MRR": 0.038487006496751616,
+      "nDCG@5": 0.0,
+      "e1_p1": 0.0,
+      "e1_n": 12,
+      "e2_p1": 0.0,
+      "e2_n": 12,
+      "e3_p1": 0.0,
+      "e3_n": 12
+    },
+    {
+      "technique": "T1552.001",
+      "scenarios": "S12",
+      "method": "bm25",
+      "form": "raw",
+      "n": 36,
+      "n_rules_removed": 1,
+      "removed_rules": [
+        "Search Private Keys or Passwords"
+      ],
+      "P@1": 0.0,
+      "R@3": 0.0,
+      "R@5": 0.0,
+      "MRR": 0.06798245614035088,
+      "nDCG@5": 0.0,
+      "e1_p1": 0.0,
+      "e1_n": 12,
+      "e2_p1": 0.0,
+      "e2_n": 12,
+      "e3_p1": 0.0,
+      "e3_n": 12
+    },
+    {
+      "technique": "T1557.002",
+      "scenarios": "S15",
+      "method": "dahr",
+      "form": "raw",
+      "n": 18,
+      "n_rules_removed": 1,
+      "removed_rules": [
+        "Packet socket created in container"
+      ],
+      "P@1": 0.0,
+      "R@3": 0.0,
+      "R@5": 0.0,
+      "MRR": 0.004142765597793667,
+      "nDCG@5": 0.0,
+      "e1_p1": 0.0,
+      "e1_n": 6,
+      "e2_p1": 0.0,
+      "e2_n": 6,
+      "e3_p1": 0.0,
+      "e3_n": 6
+    },
+    {
+      "technique": "T1557.002",
+      "scenarios": "S15",
+      "method": "bm25",
+      "form": "raw",
+      "n": 18,
+      "n_rules_removed": 1,
+      "removed_rules": [
+        "Packet socket created in container"
+      ],
+      "P@1": 0.0,
+      "R@3": 0.0,
+      "R@5": 0.0,
+      "MRR": 0.0034013605442176856,
+      "nDCG@5": 0.0,
+      "e1_p1": 0.0,
+      "e1_n": 6,
+      "e2_p1": 0.0,
+      "e2_n": 6,
+      "e3_p1": 0.0,
+      "e3_n": 6
+    },
+    {
+      "technique": "T1611",
+      "scenarios": "S29",
+      "method": "dahr",
+      "form": "raw",
+      "n": 18,
+      "n_rules_removed": 8,
+      "removed_rules": [
+        "Debugfs Launched in Privileged Container",
+        "Detect release_agent File Container Escapes",
+        "Change thread namespace",
+        "Change namespace privileges via unshare",
+        "Mount Launched in Privileged Container",
+        "Modify Container Entrypoint",
+        "Privileged Container Device Access",
+        "Container Access to Host Sensitive Paths"
+      ],
+      "P@1": 0.0,
+      "R@3": 0.0,
+      "R@5": 0.0,
+      "MRR": 0.049206349206349226,
+      "nDCG@5": 0.0,
+      "e1_p1": 0.0,
+      "e1_n": 6,
+      "e2_p1": 0.0,
+      "e2_n": 6,
+      "e3_p1": 0.0,
+      "e3_n": 6
+    },
+    {
+      "technique": "T1611",
+      "scenarios": "S29",
+      "method": "bm25",
+      "form": "raw",
+      "n": 18,
+      "n_rules_removed": 8,
+      "removed_rules": [
+        "Debugfs Launched in Privileged Container",
+        "Detect release_agent File Container Escapes",
+        "Change thread namespace",
+        "Change namespace privileges via unshare",
+        "Mount Launched in Privileged Container",
+        "Modify Container Entrypoint",
+        "Privileged Container Device Access",
+        "Container Access to Host Sensitive Paths"
+      ],
+      "P@1": 0.0,
+      "R@3": 0.0,
+      "R@5": 0.0,
+      "MRR": 0.125,
+      "nDCG@5": 0.0,
+      "e1_p1": 0.0,
+      "e1_n": 6,
+      "e2_p1": 0.0,
+      "e2_n": 6,
+      "e3_p1": 0.0,
+      "e3_n": 6
+    },
+    {
+      "technique": "T1620",
+      "scenarios": "S13",
+      "method": "dahr",
+      "form": "raw",
+      "n": 18,
+      "n_rules_removed": 1,
+      "removed_rules": [
+        "Fileless execution via memfd_create"
+      ],
+      "P@1": 0.0,
+      "R@3": 0.0,
+      "R@5": 0.0,
+      "MRR": 0.03542587680518714,
+      "nDCG@5": 0.0,
+      "e1_p1": 0.0,
+      "e1_n": 6,
+      "e2_p1": 0.0,
+      "e2_n": 6,
+      "e3_p1": 0.0,
+      "e3_n": 6
+    },
+    {
+      "technique": "T1620",
+      "scenarios": "S13",
+      "method": "bm25",
+      "form": "raw",
+      "n": 18,
+      "n_rules_removed": 1,
+      "removed_rules": [
+        "Fileless execution via memfd_create"
+      ],
+      "P@1": 0.0,
+      "R@3": 0.0,
+      "R@5": 0.0,
+      "MRR": 0.09090909090909088,
+      "nDCG@5": 0.0,
+      "e1_p1": 0.0,
+      "e1_n": 6,
+      "e2_p1": 0.0,
+      "e2_n": 6,
+      "e3_p1": 0.0,
+      "e3_n": 6
+    }
+  ]
+}
