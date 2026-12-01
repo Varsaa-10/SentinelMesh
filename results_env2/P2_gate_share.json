@@ -1,0 +1,1811 @@
+{
+  "metadata": {
+    "analysis": "P2_gate_share",
+    "kb": "K_ALL",
+    "kb_hash": "38d1d3deff261b990d3b5fd94bc0e8b0bdfc4601ddcdee8b74f3bf4dcc230baa",
+    "supported_techniques_count": 25,
+    "criticality_mode": "env_prefixed (host -> default 5)",
+    "policy_config": {
+      "tau": 0.9,
+      "min_field_coverage": 0.3,
+      "require_trusted_support": true
+    },
+    "n_benign_captures": 6,
+    "total_alerts_evaluated": 44018,
+    "evaluator_cache_stats": {
+      "total_calls": 44018,
+      "unique_text_keys": 4407,
+      "unique_decision_keys": 4404
+    }
+  },
+  "slices": {
+    "benign_non_infrastructure": {
+      "overall": {
+        "E1": {
+          "n": 720,
+          "n_auto": 0,
+          "n_analyst": 0,
+          "n_admin": 720,
+          "auto_share": 0.0,
+          "analyst_share": 0.0,
+          "admin_share": 1.0,
+          "abstained_count": 0,
+          "abstained_share": 0.0,
+          "permitted_auto_count": 0,
+          "reason_counts": {
+            "retrieval_unavailable_or_failed": 0,
+            "knowledge_integrity_failure": 0,
+            "unknown_or_unsupported_technique": 0,
+            "missing_critical_evidence": 0,
+            "conflicting_evidence": 720,
+            "no_trusted_corroboration": 720,
+            "low_calibrated_confidence": 0,
+            "destructive_action_requires_human_approval": 0
+          },
+          "top_predicted_techniques": [
+            {
+              "technique": "T1611",
+              "count": 720
+            }
+          ]
+        },
+        "E2": {
+          "n": 1138,
+          "n_auto": 0,
+          "n_analyst": 0,
+          "n_admin": 1138,
+          "auto_share": 0.0,
+          "analyst_share": 0.0,
+          "admin_share": 1.0,
+          "abstained_count": 0,
+          "abstained_share": 0.0,
+          "permitted_auto_count": 0,
+          "reason_counts": {
+            "retrieval_unavailable_or_failed": 0,
+            "knowledge_integrity_failure": 0,
+            "unknown_or_unsupported_technique": 0,
+            "missing_critical_evidence": 0,
+            "conflicting_evidence": 1138,
+            "no_trusted_corroboration": 1138,
+            "low_calibrated_confidence": 0,
+            "destructive_action_requires_human_approval": 0
+          },
+          "top_predicted_techniques": [
+            {
+              "technique": "T1611",
+              "count": 1076
+            },
+            {
+              "technique": "T1098",
+              "count": 62
+            }
+          ]
+        },
+        "E3": {
+          "n": 950,
+          "n_auto": 0,
+          "n_analyst": 0,
+          "n_admin": 950,
+          "auto_share": 0.0,
+          "analyst_share": 0.0,
+          "admin_share": 1.0,
+          "abstained_count": 0,
+          "abstained_share": 0.0,
+          "permitted_auto_count": 0,
+          "reason_counts": {
+            "retrieval_unavailable_or_failed": 0,
+            "knowledge_integrity_failure": 0,
+            "unknown_or_unsupported_technique": 0,
+            "missing_critical_evidence": 0,
+            "conflicting_evidence": 950,
+            "no_trusted_corroboration": 950,
+            "low_calibrated_confidence": 0,
+            "destructive_action_requires_human_approval": 0
+          },
+          "top_predicted_techniques": [
+            {
+              "technique": "T1611",
+              "count": 891
+            },
+            {
+              "technique": "T1098",
+              "count": 59
+            }
+          ]
+        },
+        "POOLED": {
+          "n": 2808,
+          "n_auto": 0,
+          "n_analyst": 0,
+          "n_admin": 2808,
+          "auto_share": 0.0,
+          "analyst_share": 0.0,
+          "admin_share": 1.0,
+          "abstained_count": 0,
+          "abstained_share": 0.0,
+          "permitted_auto_count": 0,
+          "reason_counts": {
+            "retrieval_unavailable_or_failed": 0,
+            "knowledge_integrity_failure": 0,
+            "unknown_or_unsupported_technique": 0,
+            "missing_critical_evidence": 0,
+            "conflicting_evidence": 2808,
+            "no_trusted_corroboration": 2808,
+            "low_calibrated_confidence": 0,
+            "destructive_action_requires_human_approval": 0
+          },
+          "top_predicted_techniques": [
+            {
+              "technique": "T1611",
+              "count": 2687
+            },
+            {
+              "technique": "T1098",
+              "count": 121
+            }
+          ]
+        }
+      },
+      "per_rule": {
+        "E1": {
+          "Launch Package Management Process in Container": {
+            "n": 37,
+            "n_auto": 0,
+            "n_analyst": 0,
+            "n_admin": 37,
+            "auto_share": 0.0,
+            "analyst_share": 0.0,
+            "admin_share": 1.0,
+            "abstained_count": 0,
+            "abstained_share": 0.0,
+            "permitted_auto_count": 0,
+            "reason_counts": {
+              "retrieval_unavailable_or_failed": 0,
+              "knowledge_integrity_failure": 0,
+              "unknown_or_unsupported_technique": 0,
+              "missing_critical_evidence": 0,
+              "conflicting_evidence": 37,
+              "no_trusted_corroboration": 37,
+              "low_calibrated_confidence": 0,
+              "destructive_action_requires_human_approval": 0
+            },
+            "top_predicted_techniques": [
+              {
+                "technique": "T1611",
+                "count": 37
+              }
+            ]
+          },
+          "Unexpected UDP Traffic": {
+            "n": 683,
+            "n_auto": 0,
+            "n_analyst": 0,
+            "n_admin": 683,
+            "auto_share": 0.0,
+            "analyst_share": 0.0,
+            "admin_share": 1.0,
+            "abstained_count": 0,
+            "abstained_share": 0.0,
+            "permitted_auto_count": 0,
+            "reason_counts": {
+              "retrieval_unavailable_or_failed": 0,
+              "knowledge_integrity_failure": 0,
+              "unknown_or_unsupported_technique": 0,
+              "missing_critical_evidence": 0,
+              "conflicting_evidence": 683,
+              "no_trusted_corroboration": 683,
+              "low_calibrated_confidence": 0,
+              "destructive_action_requires_human_approval": 0
+            },
+            "top_predicted_techniques": [
+              {
+                "technique": "T1611",
+                "count": 683
+              }
+            ]
+          }
+        },
+        "E2": {
+          "Launch Package Management Process in Container": {
+            "n": 60,
+            "n_auto": 0,
+            "n_analyst": 0,
+            "n_admin": 60,
+            "auto_share": 0.0,
+            "analyst_share": 0.0,
+            "admin_share": 1.0,
+            "abstained_count": 0,
+            "abstained_share": 0.0,
+            "permitted_auto_count": 0,
+            "reason_counts": {
+              "retrieval_unavailable_or_failed": 0,
+              "knowledge_integrity_failure": 0,
+              "unknown_or_unsupported_technique": 0,
+              "missing_critical_evidence": 0,
+              "conflicting_evidence": 60,
+              "no_trusted_corroboration": 60,
+              "low_calibrated_confidence": 0,
+              "destructive_action_requires_human_approval": 0
+            },
+            "top_predicted_techniques": [
+              {
+                "technique": "T1611",
+                "count": 60
+              }
+            ]
+          },
+          "Unexpected UDP Traffic": {
+            "n": 1075,
+            "n_auto": 0,
+            "n_analyst": 0,
+            "n_admin": 1075,
+            "auto_share": 0.0,
+            "analyst_share": 0.0,
+            "admin_share": 1.0,
+            "abstained_count": 0,
+            "abstained_share": 0.0,
+            "permitted_auto_count": 0,
+            "reason_counts": {
+              "retrieval_unavailable_or_failed": 0,
+              "knowledge_integrity_failure": 0,
+              "unknown_or_unsupported_technique": 0,
+              "missing_critical_evidence": 0,
+              "conflicting_evidence": 1075,
+              "no_trusted_corroboration": 1075,
+              "low_calibrated_confidence": 0,
+              "destructive_action_requires_human_approval": 0
+            },
+            "top_predicted_techniques": [
+              {
+                "technique": "T1611",
+                "count": 1016
+              },
+              {
+                "technique": "T1098",
+                "count": 59
+              }
+            ]
+          },
+          "Write below etc": {
+            "n": 3,
+            "n_auto": 0,
+            "n_analyst": 0,
+            "n_admin": 3,
+            "auto_share": 0.0,
+            "analyst_share": 0.0,
+            "admin_share": 1.0,
+            "abstained_count": 0,
+            "abstained_share": 0.0,
+            "permitted_auto_count": 0,
+            "reason_counts": {
+              "retrieval_unavailable_or_failed": 0,
+              "knowledge_integrity_failure": 0,
+              "unknown_or_unsupported_technique": 0,
+              "missing_critical_evidence": 0,
+              "conflicting_evidence": 3,
+              "no_trusted_corroboration": 3,
+              "low_calibrated_confidence": 0,
+              "destructive_action_requires_human_approval": 0
+            },
+            "top_predicted_techniques": [
+              {
+                "technique": "T1098",
+                "count": 3
+              }
+            ]
+          }
+        },
+        "E3": {
+          "Launch Package Management Process in Container": {
+            "n": 60,
+            "n_auto": 0,
+            "n_analyst": 0,
+            "n_admin": 60,
+            "auto_share": 0.0,
+            "analyst_share": 0.0,
+            "admin_share": 1.0,
+            "abstained_count": 0,
+            "abstained_share": 0.0,
+            "permitted_auto_count": 0,
+            "reason_counts": {
+              "retrieval_unavailable_or_failed": 0,
+              "knowledge_integrity_failure": 0,
+              "unknown_or_unsupported_technique": 0,
+              "missing_critical_evidence": 0,
+              "conflicting_evidence": 60,
+              "no_trusted_corroboration": 60,
+              "low_calibrated_confidence": 0,
+              "destructive_action_requires_human_approval": 0
+            },
+            "top_predicted_techniques": [
+              {
+                "technique": "T1611",
+                "count": 60
+              }
+            ]
+          },
+          "Unexpected UDP Traffic": {
+            "n": 890,
+            "n_auto": 0,
+            "n_analyst": 0,
+            "n_admin": 890,
+            "auto_share": 0.0,
+            "analyst_share": 0.0,
+            "admin_share": 1.0,
+            "abstained_count": 0,
+            "abstained_share": 0.0,
+            "permitted_auto_count": 0,
+            "reason_counts": {
+              "retrieval_unavailable_or_failed": 0,
+              "knowledge_integrity_failure": 0,
+              "unknown_or_unsupported_technique": 0,
+              "missing_critical_evidence": 0,
+              "conflicting_evidence": 890,
+              "no_trusted_corroboration": 890,
+              "low_calibrated_confidence": 0,
+              "destructive_action_requires_human_approval": 0
+            },
+            "top_predicted_techniques": [
+              {
+                "technique": "T1611",
+                "count": 831
+              },
+              {
+                "technique": "T1098",
+                "count": 59
+              }
+            ]
+          }
+        },
+        "POOLED": {
+          "Launch Package Management Process in Container": {
+            "n": 157,
+            "n_auto": 0,
+            "n_analyst": 0,
+            "n_admin": 157,
+            "auto_share": 0.0,
+            "analyst_share": 0.0,
+            "admin_share": 1.0,
+            "abstained_count": 0,
+            "abstained_share": 0.0,
+            "permitted_auto_count": 0,
+            "reason_counts": {
+              "retrieval_unavailable_or_failed": 0,
+              "knowledge_integrity_failure": 0,
+              "unknown_or_unsupported_technique": 0,
+              "missing_critical_evidence": 0,
+              "conflicting_evidence": 157,
+              "no_trusted_corroboration": 157,
+              "low_calibrated_confidence": 0,
+              "destructive_action_requires_human_approval": 0
+            },
+            "top_predicted_techniques": [
+              {
+                "technique": "T1611",
+                "count": 157
+              }
+            ]
+          },
+          "Unexpected UDP Traffic": {
+            "n": 2648,
+            "n_auto": 0,
+            "n_analyst": 0,
+            "n_admin": 2648,
+            "auto_share": 0.0,
+            "analyst_share": 0.0,
+            "admin_share": 1.0,
+            "abstained_count": 0,
+            "abstained_share": 0.0,
+            "permitted_auto_count": 0,
+            "reason_counts": {
+              "retrieval_unavailable_or_failed": 0,
+              "knowledge_integrity_failure": 0,
+              "unknown_or_unsupported_technique": 0,
+              "missing_critical_evidence": 0,
+              "conflicting_evidence": 2648,
+              "no_trusted_corroboration": 2648,
+              "low_calibrated_confidence": 0,
+              "destructive_action_requires_human_approval": 0
+            },
+            "top_predicted_techniques": [
+              {
+                "technique": "T1611",
+                "count": 2530
+              },
+              {
+                "technique": "T1098",
+                "count": 118
+              }
+            ]
+          },
+          "Write below etc": {
+            "n": 3,
+            "n_auto": 0,
+            "n_analyst": 0,
+            "n_admin": 3,
+            "auto_share": 0.0,
+            "analyst_share": 0.0,
+            "admin_share": 1.0,
+            "abstained_count": 0,
+            "abstained_share": 0.0,
+            "permitted_auto_count": 0,
+            "reason_counts": {
+              "retrieval_unavailable_or_failed": 0,
+              "knowledge_integrity_failure": 0,
+              "unknown_or_unsupported_technique": 0,
+              "missing_critical_evidence": 0,
+              "conflicting_evidence": 3,
+              "no_trusted_corroboration": 3,
+              "low_calibrated_confidence": 0,
+              "destructive_action_requires_human_approval": 0
+            },
+            "top_predicted_techniques": [
+              {
+                "technique": "T1098",
+                "count": 3
+              }
+            ]
+          }
+        }
+      },
+      "per_capture": [
+        {
+          "env": "E1",
+          "capture": "20261119T150140Z",
+          "n": 286,
+          "n_auto": 0,
+          "n_analyst": 0,
+          "n_admin": 286,
+          "auto_share": 0.0,
+          "analyst_share": 0.0,
+          "admin_share": 1.0,
+          "abstained_count": 0,
+          "abstained_share": 0.0,
+          "permitted_auto_count": 0,
+          "reason_counts": {
+            "retrieval_unavailable_or_failed": 0,
+            "knowledge_integrity_failure": 0,
+            "unknown_or_unsupported_technique": 0,
+            "missing_critical_evidence": 0,
+            "conflicting_evidence": 286,
+            "no_trusted_corroboration": 286,
+            "low_calibrated_confidence": 0,
+            "destructive_action_requires_human_approval": 0
+          },
+          "top_predicted_techniques": [
+            {
+              "technique": "T1611",
+              "count": 286
+            }
+          ]
+        },
+        {
+          "env": "E1",
+          "capture": "20261119T161621Z",
+          "n": 434,
+          "n_auto": 0,
+          "n_analyst": 0,
+          "n_admin": 434,
+          "auto_share": 0.0,
+          "analyst_share": 0.0,
+          "admin_share": 1.0,
+          "abstained_count": 0,
+          "abstained_share": 0.0,
+          "permitted_auto_count": 0,
+          "reason_counts": {
+            "retrieval_unavailable_or_failed": 0,
+            "knowledge_integrity_failure": 0,
+            "unknown_or_unsupported_technique": 0,
+            "missing_critical_evidence": 0,
+            "conflicting_evidence": 434,
+            "no_trusted_corroboration": 434,
+            "low_calibrated_confidence": 0,
+            "destructive_action_requires_human_approval": 0
+          },
+          "top_predicted_techniques": [
+            {
+              "technique": "T1611",
+              "count": 434
+            }
+          ]
+        },
+        {
+          "env": "E2",
+          "capture": "20261129T183034Z",
+          "n": 568,
+          "n_auto": 0,
+          "n_analyst": 0,
+          "n_admin": 568,
+          "auto_share": 0.0,
+          "analyst_share": 0.0,
+          "admin_share": 1.0,
+          "abstained_count": 0,
+          "abstained_share": 0.0,
+          "permitted_auto_count": 0,
+          "reason_counts": {
+            "retrieval_unavailable_or_failed": 0,
+            "knowledge_integrity_failure": 0,
+            "unknown_or_unsupported_technique": 0,
+            "missing_critical_evidence": 0,
+            "conflicting_evidence": 568,
+            "no_trusted_corroboration": 568,
+            "low_calibrated_confidence": 0,
+            "destructive_action_requires_human_approval": 0
+          },
+          "top_predicted_techniques": [
+            {
+              "technique": "T1611",
+              "count": 536
+            },
+            {
+              "technique": "T1098",
+              "count": 32
+            }
+          ]
+        },
+        {
+          "env": "E2",
+          "capture": "20261129T193303Z",
+          "n": 570,
+          "n_auto": 0,
+          "n_analyst": 0,
+          "n_admin": 570,
+          "auto_share": 0.0,
+          "analyst_share": 0.0,
+          "admin_share": 1.0,
+          "abstained_count": 0,
+          "abstained_share": 0.0,
+          "permitted_auto_count": 0,
+          "reason_counts": {
+            "retrieval_unavailable_or_failed": 0,
+            "knowledge_integrity_failure": 0,
+            "unknown_or_unsupported_technique": 0,
+            "missing_critical_evidence": 0,
+            "conflicting_evidence": 570,
+            "no_trusted_corroboration": 570,
+            "low_calibrated_confidence": 0,
+            "destructive_action_requires_human_approval": 0
+          },
+          "top_predicted_techniques": [
+            {
+              "technique": "T1611",
+              "count": 540
+            },
+            {
+              "technique": "T1098",
+              "count": 30
+            }
+          ]
+        },
+        {
+          "env": "E3",
+          "capture": "20261130T201906Z",
+          "n": 453,
+          "n_auto": 0,
+          "n_analyst": 0,
+          "n_admin": 453,
+          "auto_share": 0.0,
+          "analyst_share": 0.0,
+          "admin_share": 1.0,
+          "abstained_count": 0,
+          "abstained_share": 0.0,
+          "permitted_auto_count": 0,
+          "reason_counts": {
+            "retrieval_unavailable_or_failed": 0,
+            "knowledge_integrity_failure": 0,
+            "unknown_or_unsupported_technique": 0,
+            "missing_critical_evidence": 0,
+            "conflicting_evidence": 453,
+            "no_trusted_corroboration": 453,
+            "low_calibrated_confidence": 0,
+            "destructive_action_requires_human_approval": 0
+          },
+          "top_predicted_techniques": [
+            {
+              "technique": "T1611",
+              "count": 424
+            },
+            {
+              "technique": "T1098",
+              "count": 29
+            }
+          ]
+        },
+        {
+          "env": "E3",
+          "capture": "20261130T212449Z",
+          "n": 497,
+          "n_auto": 0,
+          "n_analyst": 0,
+          "n_admin": 497,
+          "auto_share": 0.0,
+          "analyst_share": 0.0,
+          "admin_share": 1.0,
+          "abstained_count": 0,
+          "abstained_share": 0.0,
+          "permitted_auto_count": 0,
+          "reason_counts": {
+            "retrieval_unavailable_or_failed": 0,
+            "knowledge_integrity_failure": 0,
+            "unknown_or_unsupported_technique": 0,
+            "missing_critical_evidence": 0,
+            "conflicting_evidence": 497,
+            "no_trusted_corroboration": 497,
+            "low_calibrated_confidence": 0,
+            "destructive_action_requires_human_approval": 0
+          },
+          "top_predicted_techniques": [
+            {
+              "technique": "T1611",
+              "count": 467
+            },
+            {
+              "technique": "T1098",
+              "count": 30
+            }
+          ]
+        }
+      ]
+    },
+    "infrastructure": {
+      "overall": {
+        "E1": {
+          "n": 0,
+          "n_auto": 0,
+          "n_analyst": 0,
+          "n_admin": 0,
+          "auto_share": null,
+          "analyst_share": null,
+          "admin_share": null,
+          "abstained_count": 0,
+          "abstained_share": null,
+          "permitted_auto_count": 0,
+          "reason_counts": {
+            "retrieval_unavailable_or_failed": 0,
+            "knowledge_integrity_failure": 0,
+            "unknown_or_unsupported_technique": 0,
+            "missing_critical_evidence": 0,
+            "conflicting_evidence": 0,
+            "no_trusted_corroboration": 0,
+            "low_calibrated_confidence": 0,
+            "destructive_action_requires_human_approval": 0
+          },
+          "top_predicted_techniques": []
+        },
+        "E2": {
+          "n": 0,
+          "n_auto": 0,
+          "n_analyst": 0,
+          "n_admin": 0,
+          "auto_share": null,
+          "analyst_share": null,
+          "admin_share": null,
+          "abstained_count": 0,
+          "abstained_share": null,
+          "permitted_auto_count": 0,
+          "reason_counts": {
+            "retrieval_unavailable_or_failed": 0,
+            "knowledge_integrity_failure": 0,
+            "unknown_or_unsupported_technique": 0,
+            "missing_critical_evidence": 0,
+            "conflicting_evidence": 0,
+            "no_trusted_corroboration": 0,
+            "low_calibrated_confidence": 0,
+            "destructive_action_requires_human_approval": 0
+          },
+          "top_predicted_techniques": []
+        },
+        "E3": {
+          "n": 41210,
+          "n_auto": 0,
+          "n_analyst": 0,
+          "n_admin": 41210,
+          "auto_share": 0.0,
+          "analyst_share": 0.0,
+          "admin_share": 1.0,
+          "abstained_count": 1835,
+          "abstained_share": 0.044528027177869446,
+          "permitted_auto_count": 0,
+          "reason_counts": {
+            "retrieval_unavailable_or_failed": 0,
+            "knowledge_integrity_failure": 0,
+            "unknown_or_unsupported_technique": 1835,
+            "missing_critical_evidence": 0,
+            "conflicting_evidence": 39375,
+            "no_trusted_corroboration": 39375,
+            "low_calibrated_confidence": 0,
+            "destructive_action_requires_human_approval": 0
+          },
+          "top_predicted_techniques": [
+            {
+              "technique": "T1611",
+              "count": 39375
+            },
+            {
+              "technique": "T1610",
+              "count": 1835
+            }
+          ]
+        },
+        "POOLED": {
+          "n": 41210,
+          "n_auto": 0,
+          "n_analyst": 0,
+          "n_admin": 41210,
+          "auto_share": 0.0,
+          "analyst_share": 0.0,
+          "admin_share": 1.0,
+          "abstained_count": 1835,
+          "abstained_share": 0.044528027177869446,
+          "permitted_auto_count": 0,
+          "reason_counts": {
+            "retrieval_unavailable_or_failed": 0,
+            "knowledge_integrity_failure": 0,
+            "unknown_or_unsupported_technique": 1835,
+            "missing_critical_evidence": 0,
+            "conflicting_evidence": 39375,
+            "no_trusted_corroboration": 39375,
+            "low_calibrated_confidence": 0,
+            "destructive_action_requires_human_approval": 0
+          },
+          "top_predicted_techniques": [
+            {
+              "technique": "T1611",
+              "count": 39375
+            },
+            {
+              "technique": "T1610",
+              "count": 1835
+            }
+          ]
+        }
+      },
+      "per_rule": {
+        "E1": {},
+        "E2": {},
+        "E3": {
+          "Change thread namespace": {
+            "n": 39375,
+            "n_auto": 0,
+            "n_analyst": 0,
+            "n_admin": 39375,
+            "auto_share": 0.0,
+            "analyst_share": 0.0,
+            "admin_share": 1.0,
+            "abstained_count": 0,
+            "abstained_share": 0.0,
+            "permitted_auto_count": 0,
+            "reason_counts": {
+              "retrieval_unavailable_or_failed": 0,
+              "knowledge_integrity_failure": 0,
+              "unknown_or_unsupported_technique": 0,
+              "missing_critical_evidence": 0,
+              "conflicting_evidence": 39375,
+              "no_trusted_corroboration": 39375,
+              "low_calibrated_confidence": 0,
+              "destructive_action_requires_human_approval": 0
+            },
+            "top_predicted_techniques": [
+              {
+                "technique": "T1611",
+                "count": 39375
+              }
+            ]
+          },
+          "SentinelMesh Unexpected Outbound Connection": {
+            "n": 1835,
+            "n_auto": 0,
+            "n_analyst": 0,
+            "n_admin": 1835,
+            "auto_share": 0.0,
+            "analyst_share": 0.0,
+            "admin_share": 1.0,
+            "abstained_count": 1835,
+            "abstained_share": 1.0,
+            "permitted_auto_count": 0,
+            "reason_counts": {
+              "retrieval_unavailable_or_failed": 0,
+              "knowledge_integrity_failure": 0,
+              "unknown_or_unsupported_technique": 1835,
+              "missing_critical_evidence": 0,
+              "conflicting_evidence": 0,
+              "no_trusted_corroboration": 0,
+              "low_calibrated_confidence": 0,
+              "destructive_action_requires_human_approval": 0
+            },
+            "top_predicted_techniques": [
+              {
+                "technique": "T1610",
+                "count": 1835
+              }
+            ]
+          }
+        },
+        "POOLED": {
+          "Change thread namespace": {
+            "n": 39375,
+            "n_auto": 0,
+            "n_analyst": 0,
+            "n_admin": 39375,
+            "auto_share": 0.0,
+            "analyst_share": 0.0,
+            "admin_share": 1.0,
+            "abstained_count": 0,
+            "abstained_share": 0.0,
+            "permitted_auto_count": 0,
+            "reason_counts": {
+              "retrieval_unavailable_or_failed": 0,
+              "knowledge_integrity_failure": 0,
+              "unknown_or_unsupported_technique": 0,
+              "missing_critical_evidence": 0,
+              "conflicting_evidence": 39375,
+              "no_trusted_corroboration": 39375,
+              "low_calibrated_confidence": 0,
+              "destructive_action_requires_human_approval": 0
+            },
+            "top_predicted_techniques": [
+              {
+                "technique": "T1611",
+                "count": 39375
+              }
+            ]
+          },
+          "SentinelMesh Unexpected Outbound Connection": {
+            "n": 1835,
+            "n_auto": 0,
+            "n_analyst": 0,
+            "n_admin": 1835,
+            "auto_share": 0.0,
+            "analyst_share": 0.0,
+            "admin_share": 1.0,
+            "abstained_count": 1835,
+            "abstained_share": 1.0,
+            "permitted_auto_count": 0,
+            "reason_counts": {
+              "retrieval_unavailable_or_failed": 0,
+              "knowledge_integrity_failure": 0,
+              "unknown_or_unsupported_technique": 1835,
+              "missing_critical_evidence": 0,
+              "conflicting_evidence": 0,
+              "no_trusted_corroboration": 0,
+              "low_calibrated_confidence": 0,
+              "destructive_action_requires_human_approval": 0
+            },
+            "top_predicted_techniques": [
+              {
+                "technique": "T1610",
+                "count": 1835
+              }
+            ]
+          }
+        }
+      },
+      "per_capture": [
+        {
+          "env": "E1",
+          "capture": "20261119T150140Z",
+          "n": 0,
+          "n_auto": 0,
+          "n_analyst": 0,
+          "n_admin": 0,
+          "auto_share": null,
+          "analyst_share": null,
+          "admin_share": null,
+          "abstained_count": 0,
+          "abstained_share": null,
+          "permitted_auto_count": 0,
+          "reason_counts": {
+            "retrieval_unavailable_or_failed": 0,
+            "knowledge_integrity_failure": 0,
+            "unknown_or_unsupported_technique": 0,
+            "missing_critical_evidence": 0,
+            "conflicting_evidence": 0,
+            "no_trusted_corroboration": 0,
+            "low_calibrated_confidence": 0,
+            "destructive_action_requires_human_approval": 0
+          },
+          "top_predicted_techniques": []
+        },
+        {
+          "env": "E1",
+          "capture": "20261119T161621Z",
+          "n": 0,
+          "n_auto": 0,
+          "n_analyst": 0,
+          "n_admin": 0,
+          "auto_share": null,
+          "analyst_share": null,
+          "admin_share": null,
+          "abstained_count": 0,
+          "abstained_share": null,
+          "permitted_auto_count": 0,
+          "reason_counts": {
+            "retrieval_unavailable_or_failed": 0,
+            "knowledge_integrity_failure": 0,
+            "unknown_or_unsupported_technique": 0,
+            "missing_critical_evidence": 0,
+            "conflicting_evidence": 0,
+            "no_trusted_corroboration": 0,
+            "low_calibrated_confidence": 0,
+            "destructive_action_requires_human_approval": 0
+          },
+          "top_predicted_techniques": []
+        },
+        {
+          "env": "E2",
+          "capture": "20261129T183034Z",
+          "n": 0,
+          "n_auto": 0,
+          "n_analyst": 0,
+          "n_admin": 0,
+          "auto_share": null,
+          "analyst_share": null,
+          "admin_share": null,
+          "abstained_count": 0,
+          "abstained_share": null,
+          "permitted_auto_count": 0,
+          "reason_counts": {
+            "retrieval_unavailable_or_failed": 0,
+            "knowledge_integrity_failure": 0,
+            "unknown_or_unsupported_technique": 0,
+            "missing_critical_evidence": 0,
+            "conflicting_evidence": 0,
+            "no_trusted_corroboration": 0,
+            "low_calibrated_confidence": 0,
+            "destructive_action_requires_human_approval": 0
+          },
+          "top_predicted_techniques": []
+        },
+        {
+          "env": "E2",
+          "capture": "20261129T193303Z",
+          "n": 0,
+          "n_auto": 0,
+          "n_analyst": 0,
+          "n_admin": 0,
+          "auto_share": null,
+          "analyst_share": null,
+          "admin_share": null,
+          "abstained_count": 0,
+          "abstained_share": null,
+          "permitted_auto_count": 0,
+          "reason_counts": {
+            "retrieval_unavailable_or_failed": 0,
+            "knowledge_integrity_failure": 0,
+            "unknown_or_unsupported_technique": 0,
+            "missing_critical_evidence": 0,
+            "conflicting_evidence": 0,
+            "no_trusted_corroboration": 0,
+            "low_calibrated_confidence": 0,
+            "destructive_action_requires_human_approval": 0
+          },
+          "top_predicted_techniques": []
+        },
+        {
+          "env": "E3",
+          "capture": "20261130T201906Z",
+          "n": 20590,
+          "n_auto": 0,
+          "n_analyst": 0,
+          "n_admin": 20590,
+          "auto_share": 0.0,
+          "analyst_share": 0.0,
+          "admin_share": 1.0,
+          "abstained_count": 916,
+          "abstained_share": 0.04448761534725595,
+          "permitted_auto_count": 0,
+          "reason_counts": {
+            "retrieval_unavailable_or_failed": 0,
+            "knowledge_integrity_failure": 0,
+            "unknown_or_unsupported_technique": 916,
+            "missing_critical_evidence": 0,
+            "conflicting_evidence": 19674,
+            "no_trusted_corroboration": 19674,
+            "low_calibrated_confidence": 0,
+            "destructive_action_requires_human_approval": 0
+          },
+          "top_predicted_techniques": [
+            {
+              "technique": "T1611",
+              "count": 19674
+            },
+            {
+              "technique": "T1610",
+              "count": 916
+            }
+          ]
+        },
+        {
+          "env": "E3",
+          "capture": "20261130T212449Z",
+          "n": 20620,
+          "n_auto": 0,
+          "n_analyst": 0,
+          "n_admin": 20620,
+          "auto_share": 0.0,
+          "analyst_share": 0.0,
+          "admin_share": 1.0,
+          "abstained_count": 919,
+          "abstained_share": 0.044568380213385064,
+          "permitted_auto_count": 0,
+          "reason_counts": {
+            "retrieval_unavailable_or_failed": 0,
+            "knowledge_integrity_failure": 0,
+            "unknown_or_unsupported_technique": 919,
+            "missing_critical_evidence": 0,
+            "conflicting_evidence": 19701,
+            "no_trusted_corroboration": 19701,
+            "low_calibrated_confidence": 0,
+            "destructive_action_requires_human_approval": 0
+          },
+          "top_predicted_techniques": [
+            {
+              "technique": "T1611",
+              "count": 19701
+            },
+            {
+              "technique": "T1610",
+              "count": 919
+            }
+          ]
+        }
+      ]
+    },
+    "all_alerts": {
+      "overall": {
+        "E1": {
+          "n": 720,
+          "n_auto": 0,
+          "n_analyst": 0,
+          "n_admin": 720,
+          "auto_share": 0.0,
+          "analyst_share": 0.0,
+          "admin_share": 1.0,
+          "abstained_count": 0,
+          "abstained_share": 0.0,
+          "permitted_auto_count": 0,
+          "reason_counts": {
+            "retrieval_unavailable_or_failed": 0,
+            "knowledge_integrity_failure": 0,
+            "unknown_or_unsupported_technique": 0,
+            "missing_critical_evidence": 0,
+            "conflicting_evidence": 720,
+            "no_trusted_corroboration": 720,
+            "low_calibrated_confidence": 0,
+            "destructive_action_requires_human_approval": 0
+          },
+          "top_predicted_techniques": [
+            {
+              "technique": "T1611",
+              "count": 720
+            }
+          ]
+        },
+        "E2": {
+          "n": 1138,
+          "n_auto": 0,
+          "n_analyst": 0,
+          "n_admin": 1138,
+          "auto_share": 0.0,
+          "analyst_share": 0.0,
+          "admin_share": 1.0,
+          "abstained_count": 0,
+          "abstained_share": 0.0,
+          "permitted_auto_count": 0,
+          "reason_counts": {
+            "retrieval_unavailable_or_failed": 0,
+            "knowledge_integrity_failure": 0,
+            "unknown_or_unsupported_technique": 0,
+            "missing_critical_evidence": 0,
+            "conflicting_evidence": 1138,
+            "no_trusted_corroboration": 1138,
+            "low_calibrated_confidence": 0,
+            "destructive_action_requires_human_approval": 0
+          },
+          "top_predicted_techniques": [
+            {
+              "technique": "T1611",
+              "count": 1076
+            },
+            {
+              "technique": "T1098",
+              "count": 62
+            }
+          ]
+        },
+        "E3": {
+          "n": 42160,
+          "n_auto": 0,
+          "n_analyst": 0,
+          "n_admin": 42160,
+          "auto_share": 0.0,
+          "analyst_share": 0.0,
+          "admin_share": 1.0,
+          "abstained_count": 1835,
+          "abstained_share": 0.043524667931688805,
+          "permitted_auto_count": 0,
+          "reason_counts": {
+            "retrieval_unavailable_or_failed": 0,
+            "knowledge_integrity_failure": 0,
+            "unknown_or_unsupported_technique": 1835,
+            "missing_critical_evidence": 0,
+            "conflicting_evidence": 40325,
+            "no_trusted_corroboration": 40325,
+            "low_calibrated_confidence": 0,
+            "destructive_action_requires_human_approval": 0
+          },
+          "top_predicted_techniques": [
+            {
+              "technique": "T1611",
+              "count": 40266
+            },
+            {
+              "technique": "T1610",
+              "count": 1835
+            },
+            {
+              "technique": "T1098",
+              "count": 59
+            }
+          ]
+        },
+        "POOLED": {
+          "n": 44018,
+          "n_auto": 0,
+          "n_analyst": 0,
+          "n_admin": 44018,
+          "auto_share": 0.0,
+          "analyst_share": 0.0,
+          "admin_share": 1.0,
+          "abstained_count": 1835,
+          "abstained_share": 0.04168749148075787,
+          "permitted_auto_count": 0,
+          "reason_counts": {
+            "retrieval_unavailable_or_failed": 0,
+            "knowledge_integrity_failure": 0,
+            "unknown_or_unsupported_technique": 1835,
+            "missing_critical_evidence": 0,
+            "conflicting_evidence": 42183,
+            "no_trusted_corroboration": 42183,
+            "low_calibrated_confidence": 0,
+            "destructive_action_requires_human_approval": 0
+          },
+          "top_predicted_techniques": [
+            {
+              "technique": "T1611",
+              "count": 42062
+            },
+            {
+              "technique": "T1610",
+              "count": 1835
+            },
+            {
+              "technique": "T1098",
+              "count": 121
+            }
+          ]
+        }
+      },
+      "per_rule": {
+        "E1": {
+          "Launch Package Management Process in Container": {
+            "n": 37,
+            "n_auto": 0,
+            "n_analyst": 0,
+            "n_admin": 37,
+            "auto_share": 0.0,
+            "analyst_share": 0.0,
+            "admin_share": 1.0,
+            "abstained_count": 0,
+            "abstained_share": 0.0,
+            "permitted_auto_count": 0,
+            "reason_counts": {
+              "retrieval_unavailable_or_failed": 0,
+              "knowledge_integrity_failure": 0,
+              "unknown_or_unsupported_technique": 0,
+              "missing_critical_evidence": 0,
+              "conflicting_evidence": 37,
+              "no_trusted_corroboration": 37,
+              "low_calibrated_confidence": 0,
+              "destructive_action_requires_human_approval": 0
+            },
+            "top_predicted_techniques": [
+              {
+                "technique": "T1611",
+                "count": 37
+              }
+            ]
+          },
+          "Unexpected UDP Traffic": {
+            "n": 683,
+            "n_auto": 0,
+            "n_analyst": 0,
+            "n_admin": 683,
+            "auto_share": 0.0,
+            "analyst_share": 0.0,
+            "admin_share": 1.0,
+            "abstained_count": 0,
+            "abstained_share": 0.0,
+            "permitted_auto_count": 0,
+            "reason_counts": {
+              "retrieval_unavailable_or_failed": 0,
+              "knowledge_integrity_failure": 0,
+              "unknown_or_unsupported_technique": 0,
+              "missing_critical_evidence": 0,
+              "conflicting_evidence": 683,
+              "no_trusted_corroboration": 683,
+              "low_calibrated_confidence": 0,
+              "destructive_action_requires_human_approval": 0
+            },
+            "top_predicted_techniques": [
+              {
+                "technique": "T1611",
+                "count": 683
+              }
+            ]
+          }
+        },
+        "E2": {
+          "Launch Package Management Process in Container": {
+            "n": 60,
+            "n_auto": 0,
+            "n_analyst": 0,
+            "n_admin": 60,
+            "auto_share": 0.0,
+            "analyst_share": 0.0,
+            "admin_share": 1.0,
+            "abstained_count": 0,
+            "abstained_share": 0.0,
+            "permitted_auto_count": 0,
+            "reason_counts": {
+              "retrieval_unavailable_or_failed": 0,
+              "knowledge_integrity_failure": 0,
+              "unknown_or_unsupported_technique": 0,
+              "missing_critical_evidence": 0,
+              "conflicting_evidence": 60,
+              "no_trusted_corroboration": 60,
+              "low_calibrated_confidence": 0,
+              "destructive_action_requires_human_approval": 0
+            },
+            "top_predicted_techniques": [
+              {
+                "technique": "T1611",
+                "count": 60
+              }
+            ]
+          },
+          "Unexpected UDP Traffic": {
+            "n": 1075,
+            "n_auto": 0,
+            "n_analyst": 0,
+            "n_admin": 1075,
+            "auto_share": 0.0,
+            "analyst_share": 0.0,
+            "admin_share": 1.0,
+            "abstained_count": 0,
+            "abstained_share": 0.0,
+            "permitted_auto_count": 0,
+            "reason_counts": {
+              "retrieval_unavailable_or_failed": 0,
+              "knowledge_integrity_failure": 0,
+              "unknown_or_unsupported_technique": 0,
+              "missing_critical_evidence": 0,
+              "conflicting_evidence": 1075,
+              "no_trusted_corroboration": 1075,
+              "low_calibrated_confidence": 0,
+              "destructive_action_requires_human_approval": 0
+            },
+            "top_predicted_techniques": [
+              {
+                "technique": "T1611",
+                "count": 1016
+              },
+              {
+                "technique": "T1098",
+                "count": 59
+              }
+            ]
+          },
+          "Write below etc": {
+            "n": 3,
+            "n_auto": 0,
+            "n_analyst": 0,
+            "n_admin": 3,
+            "auto_share": 0.0,
+            "analyst_share": 0.0,
+            "admin_share": 1.0,
+            "abstained_count": 0,
+            "abstained_share": 0.0,
+            "permitted_auto_count": 0,
+            "reason_counts": {
+              "retrieval_unavailable_or_failed": 0,
+              "knowledge_integrity_failure": 0,
+              "unknown_or_unsupported_technique": 0,
+              "missing_critical_evidence": 0,
+              "conflicting_evidence": 3,
+              "no_trusted_corroboration": 3,
+              "low_calibrated_confidence": 0,
+              "destructive_action_requires_human_approval": 0
+            },
+            "top_predicted_techniques": [
+              {
+                "technique": "T1098",
+                "count": 3
+              }
+            ]
+          }
+        },
+        "E3": {
+          "Change thread namespace": {
+            "n": 39375,
+            "n_auto": 0,
+            "n_analyst": 0,
+            "n_admin": 39375,
+            "auto_share": 0.0,
+            "analyst_share": 0.0,
+            "admin_share": 1.0,
+            "abstained_count": 0,
+            "abstained_share": 0.0,
+            "permitted_auto_count": 0,
+            "reason_counts": {
+              "retrieval_unavailable_or_failed": 0,
+              "knowledge_integrity_failure": 0,
+              "unknown_or_unsupported_technique": 0,
+              "missing_critical_evidence": 0,
+              "conflicting_evidence": 39375,
+              "no_trusted_corroboration": 39375,
+              "low_calibrated_confidence": 0,
+              "destructive_action_requires_human_approval": 0
+            },
+            "top_predicted_techniques": [
+              {
+                "technique": "T1611",
+                "count": 39375
+              }
+            ]
+          },
+          "Launch Package Management Process in Container": {
+            "n": 60,
+            "n_auto": 0,
+            "n_analyst": 0,
+            "n_admin": 60,
+            "auto_share": 0.0,
+            "analyst_share": 0.0,
+            "admin_share": 1.0,
+            "abstained_count": 0,
+            "abstained_share": 0.0,
+            "permitted_auto_count": 0,
+            "reason_counts": {
+              "retrieval_unavailable_or_failed": 0,
+              "knowledge_integrity_failure": 0,
+              "unknown_or_unsupported_technique": 0,
+              "missing_critical_evidence": 0,
+              "conflicting_evidence": 60,
+              "no_trusted_corroboration": 60,
+              "low_calibrated_confidence": 0,
+              "destructive_action_requires_human_approval": 0
+            },
+            "top_predicted_techniques": [
+              {
+                "technique": "T1611",
+                "count": 60
+              }
+            ]
+          },
+          "SentinelMesh Unexpected Outbound Connection": {
+            "n": 1835,
+            "n_auto": 0,
+            "n_analyst": 0,
+            "n_admin": 1835,
+            "auto_share": 0.0,
+            "analyst_share": 0.0,
+            "admin_share": 1.0,
+            "abstained_count": 1835,
+            "abstained_share": 1.0,
+            "permitted_auto_count": 0,
+            "reason_counts": {
+              "retrieval_unavailable_or_failed": 0,
+              "knowledge_integrity_failure": 0,
+              "unknown_or_unsupported_technique": 1835,
+              "missing_critical_evidence": 0,
+              "conflicting_evidence": 0,
+              "no_trusted_corroboration": 0,
+              "low_calibrated_confidence": 0,
+              "destructive_action_requires_human_approval": 0
+            },
+            "top_predicted_techniques": [
+              {
+                "technique": "T1610",
+                "count": 1835
+              }
+            ]
+          },
+          "Unexpected UDP Traffic": {
+            "n": 890,
+            "n_auto": 0,
+            "n_analyst": 0,
+            "n_admin": 890,
+            "auto_share": 0.0,
+            "analyst_share": 0.0,
+            "admin_share": 1.0,
+            "abstained_count": 0,
+            "abstained_share": 0.0,
+            "permitted_auto_count": 0,
+            "reason_counts": {
+              "retrieval_unavailable_or_failed": 0,
+              "knowledge_integrity_failure": 0,
+              "unknown_or_unsupported_technique": 0,
+              "missing_critical_evidence": 0,
+              "conflicting_evidence": 890,
+              "no_trusted_corroboration": 890,
+              "low_calibrated_confidence": 0,
+              "destructive_action_requires_human_approval": 0
+            },
+            "top_predicted_techniques": [
+              {
+                "technique": "T1611",
+                "count": 831
+              },
+              {
+                "technique": "T1098",
+                "count": 59
+              }
+            ]
+          }
+        },
+        "POOLED": {
+          "Change thread namespace": {
+            "n": 39375,
+            "n_auto": 0,
+            "n_analyst": 0,
+            "n_admin": 39375,
+            "auto_share": 0.0,
+            "analyst_share": 0.0,
+            "admin_share": 1.0,
+            "abstained_count": 0,
+            "abstained_share": 0.0,
+            "permitted_auto_count": 0,
+            "reason_counts": {
+              "retrieval_unavailable_or_failed": 0,
+              "knowledge_integrity_failure": 0,
+              "unknown_or_unsupported_technique": 0,
+              "missing_critical_evidence": 0,
+              "conflicting_evidence": 39375,
+              "no_trusted_corroboration": 39375,
+              "low_calibrated_confidence": 0,
+              "destructive_action_requires_human_approval": 0
+            },
+            "top_predicted_techniques": [
+              {
+                "technique": "T1611",
+                "count": 39375
+              }
+            ]
+          },
+          "Launch Package Management Process in Container": {
+            "n": 157,
+            "n_auto": 0,
+            "n_analyst": 0,
+            "n_admin": 157,
+            "auto_share": 0.0,
+            "analyst_share": 0.0,
+            "admin_share": 1.0,
+            "abstained_count": 0,
+            "abstained_share": 0.0,
+            "permitted_auto_count": 0,
+            "reason_counts": {
+              "retrieval_unavailable_or_failed": 0,
+              "knowledge_integrity_failure": 0,
+              "unknown_or_unsupported_technique": 0,
+              "missing_critical_evidence": 0,
+              "conflicting_evidence": 157,
+              "no_trusted_corroboration": 157,
+              "low_calibrated_confidence": 0,
+              "destructive_action_requires_human_approval": 0
+            },
+            "top_predicted_techniques": [
+              {
+                "technique": "T1611",
+                "count": 157
+              }
+            ]
+          },
+          "SentinelMesh Unexpected Outbound Connection": {
+            "n": 1835,
+            "n_auto": 0,
+            "n_analyst": 0,
+            "n_admin": 1835,
+            "auto_share": 0.0,
+            "analyst_share": 0.0,
+            "admin_share": 1.0,
+            "abstained_count": 1835,
+            "abstained_share": 1.0,
+            "permitted_auto_count": 0,
+            "reason_counts": {
+              "retrieval_unavailable_or_failed": 0,
+              "knowledge_integrity_failure": 0,
+              "unknown_or_unsupported_technique": 1835,
+              "missing_critical_evidence": 0,
+              "conflicting_evidence": 0,
+              "no_trusted_corroboration": 0,
+              "low_calibrated_confidence": 0,
+              "destructive_action_requires_human_approval": 0
+            },
+            "top_predicted_techniques": [
+              {
+                "technique": "T1610",
+                "count": 1835
+              }
+            ]
+          },
+          "Unexpected UDP Traffic": {
+            "n": 2648,
+            "n_auto": 0,
+            "n_analyst": 0,
+            "n_admin": 2648,
+            "auto_share": 0.0,
+            "analyst_share": 0.0,
+            "admin_share": 1.0,
+            "abstained_count": 0,
+            "abstained_share": 0.0,
+            "permitted_auto_count": 0,
+            "reason_counts": {
+              "retrieval_unavailable_or_failed": 0,
+              "knowledge_integrity_failure": 0,
+              "unknown_or_unsupported_technique": 0,
+              "missing_critical_evidence": 0,
+              "conflicting_evidence": 2648,
+              "no_trusted_corroboration": 2648,
+              "low_calibrated_confidence": 0,
+              "destructive_action_requires_human_approval": 0
+            },
+            "top_predicted_techniques": [
+              {
+                "technique": "T1611",
+                "count": 2530
+              },
+              {
+                "technique": "T1098",
+                "count": 118
+              }
+            ]
+          },
+          "Write below etc": {
+            "n": 3,
+            "n_auto": 0,
+            "n_analyst": 0,
+            "n_admin": 3,
+            "auto_share": 0.0,
+            "analyst_share": 0.0,
+            "admin_share": 1.0,
+            "abstained_count": 0,
+            "abstained_share": 0.0,
+            "permitted_auto_count": 0,
+            "reason_counts": {
+              "retrieval_unavailable_or_failed": 0,
+              "knowledge_integrity_failure": 0,
+              "unknown_or_unsupported_technique": 0,
+              "missing_critical_evidence": 0,
+              "conflicting_evidence": 3,
+              "no_trusted_corroboration": 3,
+              "low_calibrated_confidence": 0,
+              "destructive_action_requires_human_approval": 0
+            },
+            "top_predicted_techniques": [
+              {
+                "technique": "T1098",
+                "count": 3
+              }
+            ]
+          }
+        }
+      },
+      "per_capture": [
+        {
+          "env": "E1",
+          "capture": "20261119T150140Z",
+          "n": 286,
+          "n_auto": 0,
+          "n_analyst": 0,
+          "n_admin": 286,
+          "auto_share": 0.0,
+          "analyst_share": 0.0,
+          "admin_share": 1.0,
+          "abstained_count": 0,
+          "abstained_share": 0.0,
+          "permitted_auto_count": 0,
+          "reason_counts": {
+            "retrieval_unavailable_or_failed": 0,
+            "knowledge_integrity_failure": 0,
+            "unknown_or_unsupported_technique": 0,
+            "missing_critical_evidence": 0,
+            "conflicting_evidence": 286,
+            "no_trusted_corroboration": 286,
+            "low_calibrated_confidence": 0,
+            "destructive_action_requires_human_approval": 0
+          },
+          "top_predicted_techniques": [
+            {
+              "technique": "T1611",
+              "count": 286
+            }
+          ]
+        },
+        {
+          "env": "E1",
+          "capture": "20261119T161621Z",
+          "n": 434,
+          "n_auto": 0,
+          "n_analyst": 0,
+          "n_admin": 434,
+          "auto_share": 0.0,
+          "analyst_share": 0.0,
+          "admin_share": 1.0,
+          "abstained_count": 0,
+          "abstained_share": 0.0,
+          "permitted_auto_count": 0,
+          "reason_counts": {
+            "retrieval_unavailable_or_failed": 0,
+            "knowledge_integrity_failure": 0,
+            "unknown_or_unsupported_technique": 0,
+            "missing_critical_evidence": 0,
+            "conflicting_evidence": 434,
+            "no_trusted_corroboration": 434,
+            "low_calibrated_confidence": 0,
+            "destructive_action_requires_human_approval": 0
+          },
+          "top_predicted_techniques": [
+            {
+              "technique": "T1611",
+              "count": 434
+            }
+          ]
+        },
+        {
+          "env": "E2",
+          "capture": "20261129T183034Z",
+          "n": 568,
+          "n_auto": 0,
+          "n_analyst": 0,
+          "n_admin": 568,
+          "auto_share": 0.0,
+          "analyst_share": 0.0,
+          "admin_share": 1.0,
+          "abstained_count": 0,
+          "abstained_share": 0.0,
+          "permitted_auto_count": 0,
+          "reason_counts": {
+            "retrieval_unavailable_or_failed": 0,
+            "knowledge_integrity_failure": 0,
+            "unknown_or_unsupported_technique": 0,
+            "missing_critical_evidence": 0,
+            "conflicting_evidence": 568,
+            "no_trusted_corroboration": 568,
+            "low_calibrated_confidence": 0,
+            "destructive_action_requires_human_approval": 0
+          },
+          "top_predicted_techniques": [
+            {
+              "technique": "T1611",
+              "count": 536
+            },
+            {
+              "technique": "T1098",
+              "count": 32
+            }
+          ]
+        },
+        {
+          "env": "E2",
+          "capture": "20261129T193303Z",
+          "n": 570,
+          "n_auto": 0,
+          "n_analyst": 0,
+          "n_admin": 570,
+          "auto_share": 0.0,
+          "analyst_share": 0.0,
+          "admin_share": 1.0,
+          "abstained_count": 0,
+          "abstained_share": 0.0,
+          "permitted_auto_count": 0,
+          "reason_counts": {
+            "retrieval_unavailable_or_failed": 0,
+            "knowledge_integrity_failure": 0,
+            "unknown_or_unsupported_technique": 0,
+            "missing_critical_evidence": 0,
+            "conflicting_evidence": 570,
+            "no_trusted_corroboration": 570,
+            "low_calibrated_confidence": 0,
+            "destructive_action_requires_human_approval": 0
+          },
+          "top_predicted_techniques": [
+            {
+              "technique": "T1611",
+              "count": 540
+            },
+            {
+              "technique": "T1098",
+              "count": 30
+            }
+          ]
+        },
+        {
+          "env": "E3",
+          "capture": "20261130T201906Z",
+          "n": 21043,
+          "n_auto": 0,
+          "n_analyst": 0,
+          "n_admin": 21043,
+          "auto_share": 0.0,
+          "analyst_share": 0.0,
+          "admin_share": 1.0,
+          "abstained_count": 916,
+          "abstained_share": 0.043529914936083255,
+          "permitted_auto_count": 0,
+          "reason_counts": {
+            "retrieval_unavailable_or_failed": 0,
+            "knowledge_integrity_failure": 0,
+            "unknown_or_unsupported_technique": 916,
+            "missing_critical_evidence": 0,
+            "conflicting_evidence": 20127,
+            "no_trusted_corroboration": 20127,
+            "low_calibrated_confidence": 0,
+            "destructive_action_requires_human_approval": 0
+          },
+          "top_predicted_techniques": [
+            {
+              "technique": "T1611",
+              "count": 20098
+            },
+            {
+              "technique": "T1610",
+              "count": 916
+            },
+            {
+              "technique": "T1098",
+              "count": 29
+            }
+          ]
+        },
+        {
+          "env": "E3",
+          "capture": "20261130T212449Z",
+          "n": 21117,
+          "n_auto": 0,
+          "n_analyst": 0,
+          "n_admin": 21117,
+          "auto_share": 0.0,
+          "analyst_share": 0.0,
+          "admin_share": 1.0,
+          "abstained_count": 919,
+          "abstained_share": 0.04351943931429654,
+          "permitted_auto_count": 0,
+          "reason_counts": {
+            "retrieval_unavailable_or_failed": 0,
+            "knowledge_integrity_failure": 0,
+            "unknown_or_unsupported_technique": 919,
+            "missing_critical_evidence": 0,
+            "conflicting_evidence": 20198,
+            "no_trusted_corroboration": 20198,
+            "low_calibrated_confidence": 0,
+            "destructive_action_requires_human_approval": 0
+          },
+          "top_predicted_techniques": [
+            {
+              "technique": "T1611",
+              "count": 20168
+            },
+            {
+              "technique": "T1610",
+              "count": 919
+            },
+            {
+              "technique": "T1098",
+              "count": 30
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

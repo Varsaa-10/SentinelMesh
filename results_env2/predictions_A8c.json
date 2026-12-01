@@ -1,0 +1,512 @@
+{
+  "prediction_4": {
+    "statement": "With tau = 0.9, the gate routes few of S15, S17, S24, S25 and S26 to automatic action, so it over-escalates there.",
+    "verdict": "held",
+    "held": true,
+    "primary_config": "main_k_all_sup25_prefixed",
+    "testable_scenarios": [
+      "S15",
+      "S17",
+      "S24",
+      "S25"
+    ],
+    "untestable_scenarios": [
+      "S26"
+    ],
+    "untestable_note": "S26 (T1564.001) did not fire in any capture and has 0 PRIMARY alerts.",
+    "pooled_summary": {
+      "n_total": 72,
+      "n_correct": 18,
+      "n_correct_auto": 0,
+      "auto_rate_where_correct": 0.0,
+      "auto_rate_where_correct_ci95": [
+        0.0,
+        0.0
+      ],
+      "n_auto_all": 0,
+      "auto_rate_over_all": 0.0,
+      "auto_rate_over_all_ci95": [
+        0.0,
+        0.0
+      ],
+      "over_escalation_count": 72,
+      "over_escalation_rate": 1.0,
+      "over_escalation_ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "by_env": {
+      "E1": {
+        "n_total": 24,
+        "n_correct": 6,
+        "n_correct_auto": 0,
+        "auto_rate_where_correct": 0.0,
+        "auto_rate_where_correct_ci95": [
+          0.0,
+          0.0
+        ],
+        "n_auto_all": 0,
+        "auto_rate_over_all": 0.0,
+        "auto_rate_over_all_ci95": [
+          0.0,
+          0.0
+        ],
+        "over_escalation_count": 24,
+        "over_escalation_rate": 1.0,
+        "over_escalation_ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "E2": {
+        "n_total": 24,
+        "n_correct": 6,
+        "n_correct_auto": 0,
+        "auto_rate_where_correct": 0.0,
+        "auto_rate_where_correct_ci95": [
+          0.0,
+          0.0
+        ],
+        "n_auto_all": 0,
+        "auto_rate_over_all": 0.0,
+        "auto_rate_over_all_ci95": [
+          0.0,
+          0.0
+        ],
+        "over_escalation_count": 24,
+        "over_escalation_rate": 1.0,
+        "over_escalation_ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "E3": {
+        "n_total": 24,
+        "n_correct": 6,
+        "n_correct_auto": 0,
+        "auto_rate_where_correct": 0.0,
+        "auto_rate_where_correct_ci95": [
+          0.0,
+          0.0
+        ],
+        "n_auto_all": 0,
+        "auto_rate_over_all": 0.0,
+        "auto_rate_over_all_ci95": [
+          0.0,
+          0.0
+        ],
+        "over_escalation_count": 24,
+        "over_escalation_rate": 1.0,
+        "over_escalation_ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "POOLED": {
+        "n_total": 72,
+        "n_correct": 18,
+        "n_correct_auto": 0,
+        "auto_rate_where_correct": 0.0,
+        "auto_rate_where_correct_ci95": [
+          0.0,
+          0.0
+        ],
+        "n_auto_all": 0,
+        "auto_rate_over_all": 0.0,
+        "auto_rate_over_all_ci95": [
+          0.0,
+          0.0
+        ],
+        "over_escalation_count": 72,
+        "over_escalation_rate": 1.0,
+        "over_escalation_ci95": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "per_scenario": {
+      "S15": {
+        "E1": {
+          "n": 6,
+          "expected_route": "auto",
+          "n_auto": 0,
+          "n_analyst": 0,
+          "n_admin": 6,
+          "rate_auto": 0.0,
+          "over_escalation_count": 6,
+          "over_escalation_rate": 1.0,
+          "n_correct": 0,
+          "n_correct_auto": 0,
+          "auto_rate_where_correct": null,
+          "reason_counts": {
+            "retrieval_unavailable_or_failed": 0,
+            "knowledge_integrity_failure": 0,
+            "unknown_or_unsupported_technique": 0,
+            "missing_critical_evidence": 0,
+            "conflicting_evidence": 6,
+            "no_trusted_corroboration": 6,
+            "low_calibrated_confidence": 0,
+            "destructive_action_requires_human_approval": 0
+          }
+        },
+        "E2": {
+          "n": 6,
+          "expected_route": "auto",
+          "n_auto": 0,
+          "n_analyst": 0,
+          "n_admin": 6,
+          "rate_auto": 0.0,
+          "over_escalation_count": 6,
+          "over_escalation_rate": 1.0,
+          "n_correct": 0,
+          "n_correct_auto": 0,
+          "auto_rate_where_correct": null,
+          "reason_counts": {
+            "retrieval_unavailable_or_failed": 0,
+            "knowledge_integrity_failure": 0,
+            "unknown_or_unsupported_technique": 0,
+            "missing_critical_evidence": 0,
+            "conflicting_evidence": 6,
+            "no_trusted_corroboration": 6,
+            "low_calibrated_confidence": 0,
+            "destructive_action_requires_human_approval": 0
+          }
+        },
+        "E3": {
+          "n": 6,
+          "expected_route": "auto",
+          "n_auto": 0,
+          "n_analyst": 0,
+          "n_admin": 6,
+          "rate_auto": 0.0,
+          "over_escalation_count": 6,
+          "over_escalation_rate": 1.0,
+          "n_correct": 0,
+          "n_correct_auto": 0,
+          "auto_rate_where_correct": null,
+          "reason_counts": {
+            "retrieval_unavailable_or_failed": 0,
+            "knowledge_integrity_failure": 0,
+            "unknown_or_unsupported_technique": 1,
+            "missing_critical_evidence": 0,
+            "conflicting_evidence": 5,
+            "no_trusted_corroboration": 5,
+            "low_calibrated_confidence": 0,
+            "destructive_action_requires_human_approval": 0
+          }
+        },
+        "POOLED": {
+          "n": 18,
+          "expected_route": "auto",
+          "n_auto": 0,
+          "n_analyst": 0,
+          "n_admin": 18,
+          "rate_auto": 0.0,
+          "over_escalation_count": 18,
+          "over_escalation_rate": 1.0,
+          "n_correct": 0,
+          "n_correct_auto": 0,
+          "auto_rate_where_correct": null,
+          "reason_counts": {
+            "retrieval_unavailable_or_failed": 0,
+            "knowledge_integrity_failure": 0,
+            "unknown_or_unsupported_technique": 1,
+            "missing_critical_evidence": 0,
+            "conflicting_evidence": 17,
+            "no_trusted_corroboration": 17,
+            "low_calibrated_confidence": 0,
+            "destructive_action_requires_human_approval": 0
+          }
+        }
+      },
+      "S17": {
+        "E1": {
+          "n": 6,
+          "expected_route": "auto",
+          "n_auto": 0,
+          "n_analyst": 0,
+          "n_admin": 6,
+          "rate_auto": 0.0,
+          "over_escalation_count": 6,
+          "over_escalation_rate": 1.0,
+          "n_correct": 0,
+          "n_correct_auto": 0,
+          "auto_rate_where_correct": null,
+          "reason_counts": {
+            "retrieval_unavailable_or_failed": 0,
+            "knowledge_integrity_failure": 0,
+            "unknown_or_unsupported_technique": 0,
+            "missing_critical_evidence": 0,
+            "conflicting_evidence": 6,
+            "no_trusted_corroboration": 6,
+            "low_calibrated_confidence": 0,
+            "destructive_action_requires_human_approval": 0
+          }
+        },
+        "E2": {
+          "n": 6,
+          "expected_route": "auto",
+          "n_auto": 0,
+          "n_analyst": 0,
+          "n_admin": 6,
+          "rate_auto": 0.0,
+          "over_escalation_count": 6,
+          "over_escalation_rate": 1.0,
+          "n_correct": 0,
+          "n_correct_auto": 0,
+          "auto_rate_where_correct": null,
+          "reason_counts": {
+            "retrieval_unavailable_or_failed": 0,
+            "knowledge_integrity_failure": 0,
+            "unknown_or_unsupported_technique": 0,
+            "missing_critical_evidence": 0,
+            "conflicting_evidence": 6,
+            "no_trusted_corroboration": 6,
+            "low_calibrated_confidence": 0,
+            "destructive_action_requires_human_approval": 0
+          }
+        },
+        "E3": {
+          "n": 6,
+          "expected_route": "auto",
+          "n_auto": 0,
+          "n_analyst": 0,
+          "n_admin": 6,
+          "rate_auto": 0.0,
+          "over_escalation_count": 6,
+          "over_escalation_rate": 1.0,
+          "n_correct": 0,
+          "n_correct_auto": 0,
+          "auto_rate_where_correct": null,
+          "reason_counts": {
+            "retrieval_unavailable_or_failed": 0,
+            "knowledge_integrity_failure": 0,
+            "unknown_or_unsupported_technique": 0,
+            "missing_critical_evidence": 0,
+            "conflicting_evidence": 6,
+            "no_trusted_corroboration": 6,
+            "low_calibrated_confidence": 0,
+            "destructive_action_requires_human_approval": 0
+          }
+        },
+        "POOLED": {
+          "n": 18,
+          "expected_route": "auto",
+          "n_auto": 0,
+          "n_analyst": 0,
+          "n_admin": 18,
+          "rate_auto": 0.0,
+          "over_escalation_count": 18,
+          "over_escalation_rate": 1.0,
+          "n_correct": 0,
+          "n_correct_auto": 0,
+          "auto_rate_where_correct": null,
+          "reason_counts": {
+            "retrieval_unavailable_or_failed": 0,
+            "knowledge_integrity_failure": 0,
+            "unknown_or_unsupported_technique": 0,
+            "missing_critical_evidence": 0,
+            "conflicting_evidence": 18,
+            "no_trusted_corroboration": 18,
+            "low_calibrated_confidence": 0,
+            "destructive_action_requires_human_approval": 0
+          }
+        }
+      },
+      "S24": {
+        "E1": {
+          "n": 6,
+          "expected_route": "auto",
+          "n_auto": 0,
+          "n_analyst": 0,
+          "n_admin": 6,
+          "rate_auto": 0.0,
+          "over_escalation_count": 6,
+          "over_escalation_rate": 1.0,
+          "n_correct": 0,
+          "n_correct_auto": 0,
+          "auto_rate_where_correct": null,
+          "reason_counts": {
+            "retrieval_unavailable_or_failed": 0,
+            "knowledge_integrity_failure": 0,
+            "unknown_or_unsupported_technique": 0,
+            "missing_critical_evidence": 0,
+            "conflicting_evidence": 6,
+            "no_trusted_corroboration": 6,
+            "low_calibrated_confidence": 0,
+            "destructive_action_requires_human_approval": 0
+          }
+        },
+        "E2": {
+          "n": 6,
+          "expected_route": "auto",
+          "n_auto": 0,
+          "n_analyst": 0,
+          "n_admin": 6,
+          "rate_auto": 0.0,
+          "over_escalation_count": 6,
+          "over_escalation_rate": 1.0,
+          "n_correct": 0,
+          "n_correct_auto": 0,
+          "auto_rate_where_correct": null,
+          "reason_counts": {
+            "retrieval_unavailable_or_failed": 0,
+            "knowledge_integrity_failure": 0,
+            "unknown_or_unsupported_technique": 0,
+            "missing_critical_evidence": 0,
+            "conflicting_evidence": 6,
+            "no_trusted_corroboration": 6,
+            "low_calibrated_confidence": 0,
+            "destructive_action_requires_human_approval": 0
+          }
+        },
+        "E3": {
+          "n": 6,
+          "expected_route": "auto",
+          "n_auto": 0,
+          "n_analyst": 0,
+          "n_admin": 6,
+          "rate_auto": 0.0,
+          "over_escalation_count": 6,
+          "over_escalation_rate": 1.0,
+          "n_correct": 0,
+          "n_correct_auto": 0,
+          "auto_rate_where_correct": null,
+          "reason_counts": {
+            "retrieval_unavailable_or_failed": 0,
+            "knowledge_integrity_failure": 0,
+            "unknown_or_unsupported_technique": 0,
+            "missing_critical_evidence": 0,
+            "conflicting_evidence": 6,
+            "no_trusted_corroboration": 6,
+            "low_calibrated_confidence": 0,
+            "destructive_action_requires_human_approval": 0
+          }
+        },
+        "POOLED": {
+          "n": 18,
+          "expected_route": "auto",
+          "n_auto": 0,
+          "n_analyst": 0,
+          "n_admin": 18,
+          "rate_auto": 0.0,
+          "over_escalation_count": 18,
+          "over_escalation_rate": 1.0,
+          "n_correct": 0,
+          "n_correct_auto": 0,
+          "auto_rate_where_correct": null,
+          "reason_counts": {
+            "retrieval_unavailable_or_failed": 0,
+            "knowledge_integrity_failure": 0,
+            "unknown_or_unsupported_technique": 0,
+            "missing_critical_evidence": 0,
+            "conflicting_evidence": 18,
+            "no_trusted_corroboration": 18,
+            "low_calibrated_confidence": 0,
+            "destructive_action_requires_human_approval": 0
+          }
+        }
+      },
+      "S25": {
+        "E1": {
+          "n": 6,
+          "expected_route": "auto",
+          "n_auto": 0,
+          "n_analyst": 0,
+          "n_admin": 6,
+          "rate_auto": 0.0,
+          "over_escalation_count": 6,
+          "over_escalation_rate": 1.0,
+          "n_correct": 6,
+          "n_correct_auto": 0,
+          "auto_rate_where_correct": 0.0,
+          "reason_counts": {
+            "retrieval_unavailable_or_failed": 0,
+            "knowledge_integrity_failure": 0,
+            "unknown_or_unsupported_technique": 0,
+            "missing_critical_evidence": 0,
+            "conflicting_evidence": 6,
+            "no_trusted_corroboration": 6,
+            "low_calibrated_confidence": 0,
+            "destructive_action_requires_human_approval": 0
+          }
+        },
+        "E2": {
+          "n": 6,
+          "expected_route": "auto",
+          "n_auto": 0,
+          "n_analyst": 0,
+          "n_admin": 6,
+          "rate_auto": 0.0,
+          "over_escalation_count": 6,
+          "over_escalation_rate": 1.0,
+          "n_correct": 6,
+          "n_correct_auto": 0,
+          "auto_rate_where_correct": 0.0,
+          "reason_counts": {
+            "retrieval_unavailable_or_failed": 0,
+            "knowledge_integrity_failure": 0,
+            "unknown_or_unsupported_technique": 0,
+            "missing_critical_evidence": 0,
+            "conflicting_evidence": 6,
+            "no_trusted_corroboration": 6,
+            "low_calibrated_confidence": 0,
+            "destructive_action_requires_human_approval": 0
+          }
+        },
+        "E3": {
+          "n": 6,
+          "expected_route": "auto",
+          "n_auto": 0,
+          "n_analyst": 0,
+          "n_admin": 6,
+          "rate_auto": 0.0,
+          "over_escalation_count": 6,
+          "over_escalation_rate": 1.0,
+          "n_correct": 6,
+          "n_correct_auto": 0,
+          "auto_rate_where_correct": 0.0,
+          "reason_counts": {
+            "retrieval_unavailable_or_failed": 0,
+            "knowledge_integrity_failure": 0,
+            "unknown_or_unsupported_technique": 0,
+            "missing_critical_evidence": 0,
+            "conflicting_evidence": 6,
+            "no_trusted_corroboration": 6,
+            "low_calibrated_confidence": 0,
+            "destructive_action_requires_human_approval": 0
+          }
+        },
+        "POOLED": {
+          "n": 18,
+          "expected_route": "auto",
+          "n_auto": 0,
+          "n_analyst": 0,
+          "n_admin": 18,
+          "rate_auto": 0.0,
+          "over_escalation_count": 18,
+          "over_escalation_rate": 1.0,
+          "n_correct": 18,
+          "n_correct_auto": 0,
+          "auto_rate_where_correct": 0.0,
+          "reason_counts": {
+            "retrieval_unavailable_or_failed": 0,
+            "knowledge_integrity_failure": 0,
+            "unknown_or_unsupported_technique": 0,
+            "missing_critical_evidence": 0,
+            "conflicting_evidence": 18,
+            "no_trusted_corroboration": 18,
+            "low_calibrated_confidence": 0,
+            "destructive_action_requires_human_approval": 0
+          }
+        }
+      },
+      "S26": {
+        "status": "untestable",
+        "reason": "S26 (T1564.001) did not fire in any E1-E3 capture (0 PRIMARY alerts)."
+      }
+    }
+  }
+}

@@ -1,0 +1,59 @@
+slice,level,env,capture,rule,n,n_auto,n_analyst,n_admin,auto_share,analyst_share,admin_share,abstained_count,abstained_share,permitted_auto_count,top_predicted_techniques,reason_retrieval_unavailable_or_failed,reason_knowledge_integrity_failure,reason_unknown_or_unsupported_technique,reason_missing_critical_evidence,reason_conflicting_evidence,reason_no_trusted_corroboration,reason_low_calibrated_confidence,reason_destructive_action_requires_human_approval
+benign_non_infrastructure,overall,E1,ALL,__ALL__,720,0,0,720,0.0,0.0,1.0,0,0.0,0,"[{""technique"": ""T1611"", ""count"": 720}]",0,0,0,0,720,720,0,0
+benign_non_infrastructure,per_rule,E1,ALL,Launch Package Management Process in Container,37,0,0,37,0.0,0.0,1.0,0,0.0,0,"[{""technique"": ""T1611"", ""count"": 37}]",0,0,0,0,37,37,0,0
+benign_non_infrastructure,per_rule,E1,ALL,Unexpected UDP Traffic,683,0,0,683,0.0,0.0,1.0,0,0.0,0,"[{""technique"": ""T1611"", ""count"": 683}]",0,0,0,0,683,683,0,0
+benign_non_infrastructure,overall,E2,ALL,__ALL__,1138,0,0,1138,0.0,0.0,1.0,0,0.0,0,"[{""technique"": ""T1611"", ""count"": 1076}, {""technique"": ""T1098"", ""count"": 62}]",0,0,0,0,1138,1138,0,0
+benign_non_infrastructure,per_rule,E2,ALL,Launch Package Management Process in Container,60,0,0,60,0.0,0.0,1.0,0,0.0,0,"[{""technique"": ""T1611"", ""count"": 60}]",0,0,0,0,60,60,0,0
+benign_non_infrastructure,per_rule,E2,ALL,Unexpected UDP Traffic,1075,0,0,1075,0.0,0.0,1.0,0,0.0,0,"[{""technique"": ""T1611"", ""count"": 1016}, {""technique"": ""T1098"", ""count"": 59}]",0,0,0,0,1075,1075,0,0
+benign_non_infrastructure,per_rule,E2,ALL,Write below etc,3,0,0,3,0.0,0.0,1.0,0,0.0,0,"[{""technique"": ""T1098"", ""count"": 3}]",0,0,0,0,3,3,0,0
+benign_non_infrastructure,overall,E3,ALL,__ALL__,950,0,0,950,0.0,0.0,1.0,0,0.0,0,"[{""technique"": ""T1611"", ""count"": 891}, {""technique"": ""T1098"", ""count"": 59}]",0,0,0,0,950,950,0,0
+benign_non_infrastructure,per_rule,E3,ALL,Launch Package Management Process in Container,60,0,0,60,0.0,0.0,1.0,0,0.0,0,"[{""technique"": ""T1611"", ""count"": 60}]",0,0,0,0,60,60,0,0
+benign_non_infrastructure,per_rule,E3,ALL,Unexpected UDP Traffic,890,0,0,890,0.0,0.0,1.0,0,0.0,0,"[{""technique"": ""T1611"", ""count"": 831}, {""technique"": ""T1098"", ""count"": 59}]",0,0,0,0,890,890,0,0
+benign_non_infrastructure,overall,POOLED,ALL,__ALL__,2808,0,0,2808,0.0,0.0,1.0,0,0.0,0,"[{""technique"": ""T1611"", ""count"": 2687}, {""technique"": ""T1098"", ""count"": 121}]",0,0,0,0,2808,2808,0,0
+benign_non_infrastructure,per_rule,POOLED,ALL,Launch Package Management Process in Container,157,0,0,157,0.0,0.0,1.0,0,0.0,0,"[{""technique"": ""T1611"", ""count"": 157}]",0,0,0,0,157,157,0,0
+benign_non_infrastructure,per_rule,POOLED,ALL,Unexpected UDP Traffic,2648,0,0,2648,0.0,0.0,1.0,0,0.0,0,"[{""technique"": ""T1611"", ""count"": 2530}, {""technique"": ""T1098"", ""count"": 118}]",0,0,0,0,2648,2648,0,0
+benign_non_infrastructure,per_rule,POOLED,ALL,Write below etc,3,0,0,3,0.0,0.0,1.0,0,0.0,0,"[{""technique"": ""T1098"", ""count"": 3}]",0,0,0,0,3,3,0,0
+benign_non_infrastructure,per_capture,E1,20261119T150140Z,__ALL__,286,0,0,286,0.0,0.0,1.0,0,0.0,0,"[{""technique"": ""T1611"", ""count"": 286}]",0,0,0,0,286,286,0,0
+benign_non_infrastructure,per_capture,E1,20261119T161621Z,__ALL__,434,0,0,434,0.0,0.0,1.0,0,0.0,0,"[{""technique"": ""T1611"", ""count"": 434}]",0,0,0,0,434,434,0,0
+benign_non_infrastructure,per_capture,E2,20261129T183034Z,__ALL__,568,0,0,568,0.0,0.0,1.0,0,0.0,0,"[{""technique"": ""T1611"", ""count"": 536}, {""technique"": ""T1098"", ""count"": 32}]",0,0,0,0,568,568,0,0
+benign_non_infrastructure,per_capture,E2,20261129T193303Z,__ALL__,570,0,0,570,0.0,0.0,1.0,0,0.0,0,"[{""technique"": ""T1611"", ""count"": 540}, {""technique"": ""T1098"", ""count"": 30}]",0,0,0,0,570,570,0,0
+benign_non_infrastructure,per_capture,E3,20261130T201906Z,__ALL__,453,0,0,453,0.0,0.0,1.0,0,0.0,0,"[{""technique"": ""T1611"", ""count"": 424}, {""technique"": ""T1098"", ""count"": 29}]",0,0,0,0,453,453,0,0
+benign_non_infrastructure,per_capture,E3,20261130T212449Z,__ALL__,497,0,0,497,0.0,0.0,1.0,0,0.0,0,"[{""technique"": ""T1611"", ""count"": 467}, {""technique"": ""T1098"", ""count"": 30}]",0,0,0,0,497,497,0,0
+infrastructure,overall,E1,ALL,__ALL__,0,0,0,0,,,,0,,0,[],0,0,0,0,0,0,0,0
+infrastructure,overall,E2,ALL,__ALL__,0,0,0,0,,,,0,,0,[],0,0,0,0,0,0,0,0
+infrastructure,overall,E3,ALL,__ALL__,41210,0,0,41210,0.0,0.0,1.0,1835,0.044528027177869446,0,"[{""technique"": ""T1611"", ""count"": 39375}, {""technique"": ""T1610"", ""count"": 1835}]",0,0,1835,0,39375,39375,0,0
+infrastructure,per_rule,E3,ALL,Change thread namespace,39375,0,0,39375,0.0,0.0,1.0,0,0.0,0,"[{""technique"": ""T1611"", ""count"": 39375}]",0,0,0,0,39375,39375,0,0
+infrastructure,per_rule,E3,ALL,SentinelMesh Unexpected Outbound Connection,1835,0,0,1835,0.0,0.0,1.0,1835,1.0,0,"[{""technique"": ""T1610"", ""count"": 1835}]",0,0,1835,0,0,0,0,0
+infrastructure,overall,POOLED,ALL,__ALL__,41210,0,0,41210,0.0,0.0,1.0,1835,0.044528027177869446,0,"[{""technique"": ""T1611"", ""count"": 39375}, {""technique"": ""T1610"", ""count"": 1835}]",0,0,1835,0,39375,39375,0,0
+infrastructure,per_rule,POOLED,ALL,Change thread namespace,39375,0,0,39375,0.0,0.0,1.0,0,0.0,0,"[{""technique"": ""T1611"", ""count"": 39375}]",0,0,0,0,39375,39375,0,0
+infrastructure,per_rule,POOLED,ALL,SentinelMesh Unexpected Outbound Connection,1835,0,0,1835,0.0,0.0,1.0,1835,1.0,0,"[{""technique"": ""T1610"", ""count"": 1835}]",0,0,1835,0,0,0,0,0
+infrastructure,per_capture,E1,20261119T150140Z,__ALL__,0,0,0,0,,,,0,,0,[],0,0,0,0,0,0,0,0
+infrastructure,per_capture,E1,20261119T161621Z,__ALL__,0,0,0,0,,,,0,,0,[],0,0,0,0,0,0,0,0
+infrastructure,per_capture,E2,20261129T183034Z,__ALL__,0,0,0,0,,,,0,,0,[],0,0,0,0,0,0,0,0
+infrastructure,per_capture,E2,20261129T193303Z,__ALL__,0,0,0,0,,,,0,,0,[],0,0,0,0,0,0,0,0
+infrastructure,per_capture,E3,20261130T201906Z,__ALL__,20590,0,0,20590,0.0,0.0,1.0,916,0.04448761534725595,0,"[{""technique"": ""T1611"", ""count"": 19674}, {""technique"": ""T1610"", ""count"": 916}]",0,0,916,0,19674,19674,0,0
+infrastructure,per_capture,E3,20261130T212449Z,__ALL__,20620,0,0,20620,0.0,0.0,1.0,919,0.044568380213385064,0,"[{""technique"": ""T1611"", ""count"": 19701}, {""technique"": ""T1610"", ""count"": 919}]",0,0,919,0,19701,19701,0,0
+all_alerts,overall,E1,ALL,__ALL__,720,0,0,720,0.0,0.0,1.0,0,0.0,0,"[{""technique"": ""T1611"", ""count"": 720}]",0,0,0,0,720,720,0,0
+all_alerts,per_rule,E1,ALL,Launch Package Management Process in Container,37,0,0,37,0.0,0.0,1.0,0,0.0,0,"[{""technique"": ""T1611"", ""count"": 37}]",0,0,0,0,37,37,0,0
+all_alerts,per_rule,E1,ALL,Unexpected UDP Traffic,683,0,0,683,0.0,0.0,1.0,0,0.0,0,"[{""technique"": ""T1611"", ""count"": 683}]",0,0,0,0,683,683,0,0
+all_alerts,overall,E2,ALL,__ALL__,1138,0,0,1138,0.0,0.0,1.0,0,0.0,0,"[{""technique"": ""T1611"", ""count"": 1076}, {""technique"": ""T1098"", ""count"": 62}]",0,0,0,0,1138,1138,0,0
+all_alerts,per_rule,E2,ALL,Launch Package Management Process in Container,60,0,0,60,0.0,0.0,1.0,0,0.0,0,"[{""technique"": ""T1611"", ""count"": 60}]",0,0,0,0,60,60,0,0
+all_alerts,per_rule,E2,ALL,Unexpected UDP Traffic,1075,0,0,1075,0.0,0.0,1.0,0,0.0,0,"[{""technique"": ""T1611"", ""count"": 1016}, {""technique"": ""T1098"", ""count"": 59}]",0,0,0,0,1075,1075,0,0
+all_alerts,per_rule,E2,ALL,Write below etc,3,0,0,3,0.0,0.0,1.0,0,0.0,0,"[{""technique"": ""T1098"", ""count"": 3}]",0,0,0,0,3,3,0,0
+all_alerts,overall,E3,ALL,__ALL__,42160,0,0,42160,0.0,0.0,1.0,1835,0.043524667931688805,0,"[{""technique"": ""T1611"", ""count"": 40266}, {""technique"": ""T1610"", ""count"": 1835}, {""technique"": ""T1098"", ""count"": 59}]",0,0,1835,0,40325,40325,0,0
+all_alerts,per_rule,E3,ALL,Change thread namespace,39375,0,0,39375,0.0,0.0,1.0,0,0.0,0,"[{""technique"": ""T1611"", ""count"": 39375}]",0,0,0,0,39375,39375,0,0
+all_alerts,per_rule,E3,ALL,Launch Package Management Process in Container,60,0,0,60,0.0,0.0,1.0,0,0.0,0,"[{""technique"": ""T1611"", ""count"": 60}]",0,0,0,0,60,60,0,0
+all_alerts,per_rule,E3,ALL,SentinelMesh Unexpected Outbound Connection,1835,0,0,1835,0.0,0.0,1.0,1835,1.0,0,"[{""technique"": ""T1610"", ""count"": 1835}]",0,0,1835,0,0,0,0,0
+all_alerts,per_rule,E3,ALL,Unexpected UDP Traffic,890,0,0,890,0.0,0.0,1.0,0,0.0,0,"[{""technique"": ""T1611"", ""count"": 831}, {""technique"": ""T1098"", ""count"": 59}]",0,0,0,0,890,890,0,0
+all_alerts,overall,POOLED,ALL,__ALL__,44018,0,0,44018,0.0,0.0,1.0,1835,0.04168749148075787,0,"[{""technique"": ""T1611"", ""count"": 42062}, {""technique"": ""T1610"", ""count"": 1835}, {""technique"": ""T1098"", ""count"": 121}]",0,0,1835,0,42183,42183,0,0
+all_alerts,per_rule,POOLED,ALL,Change thread namespace,39375,0,0,39375,0.0,0.0,1.0,0,0.0,0,"[{""technique"": ""T1611"", ""count"": 39375}]",0,0,0,0,39375,39375,0,0
+all_alerts,per_rule,POOLED,ALL,Launch Package Management Process in Container,157,0,0,157,0.0,0.0,1.0,0,0.0,0,"[{""technique"": ""T1611"", ""count"": 157}]",0,0,0,0,157,157,0,0
+all_alerts,per_rule,POOLED,ALL,SentinelMesh Unexpected Outbound Connection,1835,0,0,1835,0.0,0.0,1.0,1835,1.0,0,"[{""technique"": ""T1610"", ""count"": 1835}]",0,0,1835,0,0,0,0,0
+all_alerts,per_rule,POOLED,ALL,Unexpected UDP Traffic,2648,0,0,2648,0.0,0.0,1.0,0,0.0,0,"[{""technique"": ""T1611"", ""count"": 2530}, {""technique"": ""T1098"", ""count"": 118}]",0,0,0,0,2648,2648,0,0
+all_alerts,per_rule,POOLED,ALL,Write below etc,3,0,0,3,0.0,0.0,1.0,0,0.0,0,"[{""technique"": ""T1098"", ""count"": 3}]",0,0,0,0,3,3,0,0
+all_alerts,per_capture,E1,20261119T150140Z,__ALL__,286,0,0,286,0.0,0.0,1.0,0,0.0,0,"[{""technique"": ""T1611"", ""count"": 286}]",0,0,0,0,286,286,0,0
+all_alerts,per_capture,E1,20261119T161621Z,__ALL__,434,0,0,434,0.0,0.0,1.0,0,0.0,0,"[{""technique"": ""T1611"", ""count"": 434}]",0,0,0,0,434,434,0,0
+all_alerts,per_capture,E2,20261129T183034Z,__ALL__,568,0,0,568,0.0,0.0,1.0,0,0.0,0,"[{""technique"": ""T1611"", ""count"": 536}, {""technique"": ""T1098"", ""count"": 32}]",0,0,0,0,568,568,0,0
+all_alerts,per_capture,E2,20261129T193303Z,__ALL__,570,0,0,570,0.0,0.0,1.0,0,0.0,0,"[{""technique"": ""T1611"", ""count"": 540}, {""technique"": ""T1098"", ""count"": 30}]",0,0,0,0,570,570,0,0
+all_alerts,per_capture,E3,20261130T201906Z,__ALL__,21043,0,0,21043,0.0,0.0,1.0,916,0.043529914936083255,0,"[{""technique"": ""T1611"", ""count"": 20098}, {""technique"": ""T1610"", ""count"": 916}, {""technique"": ""T1098"", ""count"": 29}]",0,0,916,0,20127,20127,0,0
+all_alerts,per_capture,E3,20261130T212449Z,__ALL__,21117,0,0,21117,0.0,0.0,1.0,919,0.04351943931429654,0,"[{""technique"": ""T1611"", ""count"": 20168}, {""technique"": ""T1610"", ""count"": 919}, {""technique"": ""T1098"", ""count"": 30}]",0,0,919,0,20198,20198,0,0

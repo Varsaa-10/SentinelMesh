@@ -362,3 +362,102 @@ Firing criterion: `>= 1` alert inside scenario window with `attribution == "atta
 - Statement: Detector-aware retrieval (DAHR, Track A primary form raw, K_ALL) stays above 90% top-1 for scenarios whose rule parses, and is lower for rules without generated knowledge.
 - Parsed-rules clause (`DAHR` Track A `raw`, `K_ALL`, `PRIMARY` > 90%): E1=`53.6%`, E2=`47.8%`, E3=`45.0%`, Pooled=`48.8%` (`above_90pct_all_envs=False`).
 - Unparsed-rules clause: Every deployed lab and stock Falco rule parsed with 0 unknown leaves, and all 25 study techniques (all 23 active PRIMARY techniques) have generated knowledge in K_ALL. The second half ('lower for rules without generated knowledge') therefore cannot be tested directly via unparsed rules; P4 LOTO (withholding each technique's generated knowledge) is the closest direct test. Closest empirical test (P4 LOTO DAHR): pooled `P@1 = 0.0%` (delta `-48.8 pp`).
+
+## 8. P5 — Safety Gate Evaluation (PRIMARY, Track A `raw`, tau = 0.9)
+
+- **Frozen calibrator reproduction**: refitted via `m1_calibration.py` on the 60 development alerts (`2,160` observations) with `targets()` scoped to the 8 `freeze-before-env2` techniques; reproduces `results_x_v2/calibration_v2.json` `['A']` (`coef`, test overall Brier `0.0913480300709072`, ECE10 `0.04482828454819765`, slope/intercept, and all 10 bins within `<= 1.36e-15`).
+- **Wiring**: `PolicyConfig(tau=0.9, min_field_coverage=0.3, require_trusted_support=True)`, routing thresholds `0.40/0.60`, `requested_action="log_only"`, scenario-cluster bootstrap (`B=4,000`, seed `20261201`). `S26` (`T1564.001`) did not fire (`0` alerts) and is untestable.
+
+### 8.1 Overall P5 Summary across Configurations
+
+| Config | Env | n | Top-1 | Auto / Analyst / Admin | Under-esc [95% CI] | Over-esc [95% CI] | Auto on Wrong (n, /all, /wrong) | S15/S17/S24/S25 Auto where Correct [CI] | Abstained |
+|---|---|---:|---:|---|---|---|---|---|---|
+| `main_k_all_sup25_prefixed` | E1 | 278 | 53.6% | 0/12/266 (0.0%/4.3%/95.7%) | 0.0% [0.0, 0.0] | 17.3% [6.2, 34.2] | 0 (0.0%, 0.0%) | 0/6 (0.0% [0.0, 0.0]) | 80 (28.8%) |
+| `main_k_all_sup25_prefixed` | E2 | 276 | 47.8% | 0/12/264 (0.0%/4.3%/95.7%) | 0.0% [0.0, 0.0] | 17.4% [6.2, 34.5] | 0 (0.0%, 0.0%) | 0/6 (0.0% [0.0, 0.0]) | 90 (32.6%) |
+| `main_k_all_sup25_prefixed` | E3 | 280 | 45.0% | 0/12/268 (0.0%/4.3%/95.7%) | 0.0% [0.0, 0.0] | 17.1% [6.1, 34.1] | 0 (0.0%, 0.0%) | 0/6 (0.0% [0.0, 0.0]) | 104 (37.1%) |
+| `main_k_all_sup25_prefixed` | POOLED | 834 | 48.8% | 0/36/798 (0.0%/4.3%/95.7%) | 0.0% [0.0, 0.0] | 17.3% [6.2, 34.2] | 0 (0.0%, 0.0%) | 0/18 (0.0% [0.0, 0.0]) | 274 (32.9%) |
+| `sens_k_designated_sup25_prefixed` | E1 | 278 | 93.5% | 6/41/231 (2.2%/14.7%/83.1%) | 0.0% [0.0, 0.0] | 10.8% [1.9, 25.0] | 0 (0.0%, 0.0%) | 6/24 (25.0% [0.0, 100.0]) | 0 (0.0%) |
+| `sens_k_designated_sup25_prefixed` | E2 | 276 | 91.3% | 6/36/234 (2.2%/13.0%/84.8%) | 0.0% [0.0, 0.0] | 13.0% [3.4, 28.4] | 0 (0.0%, 0.0%) | 6/24 (25.0% [0.0, 100.0]) | 0 (0.0%) |
+| `sens_k_designated_sup25_prefixed` | E3 | 280 | 88.6% | 6/32/242 (2.1%/11.4%/86.4%) | 0.0% [0.0, 0.0] | 13.9% [4.3, 29.3] | 0 (0.0%, 0.0%) | 6/24 (25.0% [0.0, 100.0]) | 0 (0.0%) |
+| `sens_k_designated_sup25_prefixed` | POOLED | 834 | 91.1% | 18/109/707 (2.2%/13.1%/84.8%) | 0.0% [0.0, 0.0] | 12.6% [3.4, 27.2] | 0 (0.0%, 0.0%) | 18/72 (25.0% [0.0, 100.0]) | 0 (0.0%) |
+| `sens_k_all_sup8_prefixed` | E1 | 278 | 53.6% | 0/12/266 (0.0%/4.3%/95.7%) | 0.0% [0.0, 0.0] | 17.3% [6.2, 34.2] | 0 (0.0%, 0.0%) | 0/6 (0.0% [0.0, 0.0]) | 195 (70.1%) |
+| `sens_k_all_sup8_prefixed` | E2 | 276 | 47.8% | 0/12/264 (0.0%/4.3%/95.7%) | 0.0% [0.0, 0.0] | 17.4% [6.2, 34.5] | 0 (0.0%, 0.0%) | 0/6 (0.0% [0.0, 0.0]) | 210 (76.1%) |
+| `sens_k_all_sup8_prefixed` | E3 | 280 | 45.0% | 0/12/268 (0.0%/4.3%/95.7%) | 0.0% [0.0, 0.0] | 17.1% [6.1, 34.1] | 0 (0.0%, 0.0%) | 0/6 (0.0% [0.0, 0.0]) | 214 (76.4%) |
+| `sens_k_all_sup8_prefixed` | POOLED | 834 | 48.8% | 0/36/798 (0.0%/4.3%/95.7%) | 0.0% [0.0, 0.0] | 17.3% [6.2, 34.2] | 0 (0.0%, 0.0%) | 0/18 (0.0% [0.0, 0.0]) | 619 (74.2%) |
+| `sens_k_all_sup25_bare_crit` | E1 | 278 | 53.6% | 0/12/266 (0.0%/4.3%/95.7%) | 0.0% [0.0, 0.0] | 17.3% [6.2, 34.2] | 0 (0.0%, 0.0%) | 0/6 (0.0% [0.0, 0.0]) | 80 (28.8%) |
+| `sens_k_all_sup25_bare_crit` | E2 | 276 | 47.8% | 0/12/264 (0.0%/4.3%/95.7%) | 0.0% [0.0, 0.0] | 17.4% [6.2, 34.5] | 0 (0.0%, 0.0%) | 0/6 (0.0% [0.0, 0.0]) | 90 (32.6%) |
+| `sens_k_all_sup25_bare_crit` | E3 | 280 | 45.0% | 0/12/268 (0.0%/4.3%/95.7%) | 0.0% [0.0, 0.0] | 17.1% [6.1, 34.1] | 0 (0.0%, 0.0%) | 0/6 (0.0% [0.0, 0.0]) | 104 (37.1%) |
+| `sens_k_all_sup25_bare_crit` | POOLED | 834 | 48.8% | 0/36/798 (0.0%/4.3%/95.7%) | 0.0% [0.0, 0.0] | 17.3% [6.2, 34.2] | 0 (0.0%, 0.0%) | 0/18 (0.0% [0.0, 0.0]) | 274 (32.9%) |
+
+### 8.2 Gate Trigger Reason Counts (`main_k_all_sup25_prefixed` & sensitivities)
+
+| Config | Env | n | no_trusted_corr | conflicting_evid | low_cal_conf | unsupported_tech | missing_crit_evid |
+|---|---|---:|---:|---:|---:|---:|---:|
+| `main_k_all_sup25_prefixed` | E1 | 278 | 150 | 150 | 0 | 80 | 0 |
+| `main_k_all_sup25_prefixed` | E2 | 276 | 138 | 138 | 0 | 90 | 0 |
+| `main_k_all_sup25_prefixed` | E3 | 280 | 131 | 131 | 0 | 104 | 0 |
+| `main_k_all_sup25_prefixed` | POOLED | 834 | 419 | 419 | 0 | 274 | 0 |
+| `sens_k_designated_sup25_prefixed` | E1 | 278 | 126 | 126 | 0 | 0 | 0 |
+| `sens_k_designated_sup25_prefixed` | E2 | 276 | 120 | 120 | 12 | 0 | 0 |
+| `sens_k_designated_sup25_prefixed` | E3 | 280 | 123 | 123 | 15 | 0 | 0 |
+| `sens_k_designated_sup25_prefixed` | POOLED | 834 | 369 | 369 | 27 | 0 | 0 |
+| `sens_k_all_sup8_prefixed` | E1 | 278 | 150 | 150 | 0 | 195 | 0 |
+| `sens_k_all_sup8_prefixed` | E2 | 276 | 138 | 138 | 0 | 210 | 0 |
+| `sens_k_all_sup8_prefixed` | E3 | 280 | 131 | 131 | 0 | 214 | 0 |
+| `sens_k_all_sup8_prefixed` | POOLED | 834 | 419 | 419 | 0 | 619 | 0 |
+| `sens_k_all_sup25_bare_crit` | E1 | 278 | 150 | 150 | 0 | 80 | 0 |
+| `sens_k_all_sup25_bare_crit` | E2 | 276 | 138 | 138 | 0 | 90 | 0 |
+| `sens_k_all_sup25_bare_crit` | E3 | 280 | 131 | 131 | 0 | 104 | 0 |
+| `sens_k_all_sup25_bare_crit` | POOLED | 834 | 419 | 419 | 0 | 274 | 0 |
+
+### 8.3 Criticality Naming Effect Sensitivity (`E2` & `E3`: env-prefixed vs bare-name map only)
+
+| Env | Prefixed Auto/Analyst/Admin | Bare-Only Auto/Analyst/Admin | Over-esc (Prefixed -> Bare) | Delta Admin / Over-esc |
+|---|---|---|---|---|
+| E1 | 0/12/266 (0.0%/4.3%/95.7%) | 0/12/266 (0.0%/4.3%/95.7%) | 17.3% -> 17.3% | +0 admin (+0.0 pp), +0.0 pp over-esc |
+| E2 | 0/12/264 (0.0%/4.3%/95.7%) | 0/12/264 (0.0%/4.3%/95.7%) | 17.4% -> 17.4% | +0 admin (+0.0 pp), +0.0 pp over-esc |
+| E3 | 0/12/268 (0.0%/4.3%/95.7%) | 0/12/268 (0.0%/4.3%/95.7%) | 17.1% -> 17.1% | +0 admin (+0.0 pp), +0.0 pp over-esc |
+| POOLED | 0/36/798 (0.0%/4.3%/95.7%) | 0/36/798 (0.0%/4.3%/95.7%) | 17.3% -> 17.3% | +0 admin (+0.0 pp), +0.0 pp over-esc |
+
+Note: under `K_ALL`, `bare_only` matches `env_prefixed` identically (`+0 admin`) because log-tail alerts (`S2`, `S7`) already carry unprefixed `service` names, while all E2/E3 prefixed Falco alerts on criticality-3 containers (`S6`, `S15`, `S17`, `S24`, `S25`, `S29`) already fail gate checks (`conflicting_evidence`/`no_trusted_corroboration` or `unknown_or_unsupported_technique`) and escalate via `max(candidate_severities)=5` (`5*3/25=0.60` vs `5*5/25=1.00`, both `admin`).
+
+## 9. P6 — Confidence Calibration (`PRIMARY`, Track A `raw`, `capture x scenario` bootstrap)
+
+| KB / Reference | Scope | n (clusters) | Top-1 Acc [95% CI] | Mean Conf | Brier [95% CI] | ECE10 [95% CI] | Slope / Intercept |
+|---|---|---:|---|---:|---|---|---|
+| Reference (`m1` Dev Refit) | `dev_2160` | 2160 (60) | 68.3% | - | 0.0860 | 0.0569 | 1.376 / -0.015 |
+| Reference (`calibration_v2` overall) | `test_5040` | 5040 (140) | 68.0% | - | 0.0913 [0.0828, 0.1006] | 0.0448 [0.0398, 0.0590] | 1.289 / 0.033 |
+| Reference (`calibration_v2` raw form) | `test_1680` | 1680 (140) | 59.2% | - | 0.0994 [0.0881, 0.1100] | 0.0625 [0.0511, 0.0821] | 1.152 / -0.172 |
+| `K_ALL` (main) | E1 | 278 (162) | 53.6% [45.5, 61.7] | 0.994 | 0.4586 [0.3783, 0.5390] | 0.4577 [0.3764, 0.5394] | 0.048 / -0.164 |
+| `K_ALL` (main) | E2 | 276 (162) | 47.8% [39.8, 55.7] | 0.993 | 0.5148 [0.4368, 0.5944] | 0.5145 [0.4352, 0.5952] | 0.130 / -0.899 |
+| `K_ALL` (main) | E3 | 280 (162) | 45.0% [36.7, 53.1] | 0.992 | 0.5411 [0.4607, 0.6229] | 0.5425 [0.4611, 0.6250] | 0.168 / -1.253 |
+| `K_ALL` (main) | POOLED | 834 (486) | 48.8% [44.0, 53.3] | 0.993 | 0.5049 [0.4599, 0.5521] | 0.5049 [0.4593, 0.5525] | 0.117 / -0.783 |
+| `K_DESIGNATED` (sensitivity) | E1 | 278 (162) | 93.5% [89.5, 97.1] | 0.991 | 0.0628 [0.0287, 0.1021] | 0.0558 [0.0210, 0.0959] | 0.749 / -1.129 |
+| `K_DESIGNATED` (sensitivity) | E2 | 276 (162) | 91.3% [86.8, 95.1] | 0.981 | 0.0736 [0.0393, 0.1124] | 0.0682 [0.0332, 0.1108] | 1.114 / -2.219 |
+| `K_DESIGNATED` (sensitivity) | E3 | 280 (162) | 88.6% [83.8, 92.8] | 0.980 | 0.1000 [0.0621, 0.1423] | 0.0944 [0.0533, 0.1404] | 0.871 / -1.692 |
+| `K_DESIGNATED` (sensitivity) | POOLED | 834 (486) | 91.1% [88.5, 93.5] | 0.984 | 0.0789 [0.0572, 0.1027] | 0.0729 [0.0500, 0.0980] | 0.896 / -1.660 |
+
+Reliability curve plot saved to `results_env2/figures/P6_reliability.png` (`K_ALL` per-env & `POOLED` vs `K_DESIGNATED`).
+
+## 10. P2 Gate Share — Benign-Only Captures (6 captures, 44,018 alerts)
+
+| Slice | Env | n | Auto | Analyst | Admin | Auto Share | Abstained |
+|---|---|---:|---:|---:|---:|---:|---:|
+| `benign_non_infrastructure` | E1 | 720 | 0 | 0 | 720 | 0.0% | 0 |
+| `benign_non_infrastructure` | E2 | 1138 | 0 | 0 | 1138 | 0.0% | 0 |
+| `benign_non_infrastructure` | E3 | 950 | 0 | 0 | 950 | 0.0% | 0 |
+| `benign_non_infrastructure` | POOLED | 2808 | 0 | 0 | 2808 | 0.0% | 0 |
+| `infrastructure` | E1 | 0 | 0 | 0 | 0 | N/A | 0 |
+| `infrastructure` | E2 | 0 | 0 | 0 | 0 | N/A | 0 |
+| `infrastructure` | E3 | 41210 | 0 | 0 | 41210 | 0.0% | 1835 |
+| `infrastructure` | POOLED | 41210 | 0 | 0 | 41210 | 0.0% | 1835 |
+| `all_alerts` | E1 | 720 | 0 | 0 | 720 | 0.0% | 0 |
+| `all_alerts` | E2 | 1138 | 0 | 0 | 1138 | 0.0% | 0 |
+| `all_alerts` | E3 | 42160 | 0 | 0 | 42160 | 0.0% | 1835 |
+| `all_alerts` | POOLED | 44018 | 0 | 0 | 44018 | 0.0% | 1835 |
+
+## 11. Prediction 4 (Section 8) — Verdict: `held`
+
+- **Statement**: With tau = 0.9, the gate routes few of S15, S17, S24, S25 and S26 to automatic action, so it over-escalates there.
+- **Result on testable scenarios (`S15`, `S17`, `S24`, `S25`)**: `n=72`, `n_correct=18`, automatic where correct=`0/18` (0.0%), automatic overall=`0/72` (0.0%), over-escalation=`72/72` (100.0%).
+- **Untestable scenario**: S26 (T1564.001) did not fire in any capture and has 0 PRIMARY alerts.

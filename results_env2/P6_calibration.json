@@ -1,0 +1,1242 @@
+{
+  "metadata": {
+    "analysis": "P6_calibration",
+    "row_set": "PRIMARY (attribution == 'attack' and designated_rule == True)",
+    "query_form": "raw",
+    "bootstrap": {
+      "unit": "capture x scenario",
+      "draws": 4000,
+      "seed": 20261201
+    },
+    "calibrator_targets_used": [
+      "T1003.008",
+      "T1021",
+      "T1041",
+      "T1070",
+      "T1078",
+      "T1110",
+      "T1190",
+      "T1212"
+    ],
+    "calibrator_coef_rounded3": {
+      "z_top": 1.457,
+      "z_margin": 5.666,
+      "field_top": 1.876,
+      "sem_top": 7.579,
+      "w_field": 0.001,
+      "oov": 2.88,
+      "field_cov": 2.502,
+      "sem_margin": 5.054,
+      "src_agree": 0.001
+    }
+  },
+  "by_kb": {
+    "K_ALL": {
+      "role": "main",
+      "kb_hash": "38d1d3deff261b990d3b5fd94bc0e8b0bdfc4601ddcdee8b74f3bf4dcc230baa",
+      "by_env": {
+        "E1": {
+          "n": 278,
+          "n_clusters": 162,
+          "draws": 4000,
+          "seed": 20261201,
+          "accuracy": 0.5359712230215827,
+          "accuracy_ci95": [
+            0.4545374519846351,
+            0.6168018261350761
+          ],
+          "mean_conf": 0.99362969842314,
+          "mean_conf_ci95": [
+            0.9921314650062856,
+            0.9950069784193228
+          ],
+          "brier": 0.4585850454703101,
+          "brier_ci95": [
+            0.37832862420947283,
+            0.5389797673697374
+          ],
+          "ece10": 0.45765847540155724,
+          "ece10_ci95": [
+            0.37639579478142593,
+            0.5393769584082893
+          ],
+          "ece_adaptive": 0.457660206856109,
+          "slope": 0.048479364447073334,
+          "intercept": -0.16377734773656732,
+          "kb_name": "K_ALL",
+          "role": "main",
+          "kb_hash": "38d1d3deff261b990d3b5fd94bc0e8b0bdfc4601ddcdee8b74f3bf4dcc230baa",
+          "reliability_bins": [
+            {
+              "bin": 0,
+              "bin_low": 0.0,
+              "bin_high": 0.1,
+              "bin_label": "[0.0, 0.1)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 1,
+              "bin_low": 0.1,
+              "bin_high": 0.2,
+              "bin_label": "[0.1, 0.2)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 2,
+              "bin_low": 0.2,
+              "bin_high": 0.30000000000000004,
+              "bin_label": "[0.2, 0.3)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 3,
+              "bin_low": 0.30000000000000004,
+              "bin_high": 0.4,
+              "bin_label": "[0.3, 0.4)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 4,
+              "bin_low": 0.4,
+              "bin_high": 0.5,
+              "bin_label": "[0.4, 0.5)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 5,
+              "bin_low": 0.5,
+              "bin_high": 0.6000000000000001,
+              "bin_label": "[0.5, 0.6)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 6,
+              "bin_low": 0.6000000000000001,
+              "bin_high": 0.7000000000000001,
+              "bin_label": "[0.6, 0.7)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 7,
+              "bin_low": 0.7000000000000001,
+              "bin_high": 0.8,
+              "bin_label": "[0.7, 0.8)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 8,
+              "bin_low": 0.8,
+              "bin_high": 0.9,
+              "bin_label": "[0.8, 0.9)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 9,
+              "bin_low": 0.9,
+              "bin_high": 1.0,
+              "bin_label": "[0.9, 1.0]",
+              "n": 278,
+              "mean_conf": 0.99362969842314,
+              "accuracy": 0.5359712230215827,
+              "abs_gap": 0.45765847540155724
+            }
+          ]
+        },
+        "E2": {
+          "n": 276,
+          "n_clusters": 162,
+          "draws": 4000,
+          "seed": 20261201,
+          "accuracy": 0.4782608695652174,
+          "accuracy_ci95": [
+            0.3977250357909807,
+            0.5570959792642909
+          ],
+          "mean_conf": 0.9927453335543631,
+          "mean_conf_ci95": [
+            0.9910672872826897,
+            0.9942648657536258
+          ],
+          "brier": 0.5148359940583208,
+          "brier_ci95": [
+            0.43677134221308117,
+            0.5943532695068177
+          ],
+          "ece10": 0.5144844639891457,
+          "ece10_ci95": [
+            0.43518088170560376,
+            0.5951996609657874
+          ],
+          "ece_adaptive": 0.5144862079904697,
+          "slope": 0.1303412454537925,
+          "intercept": -0.8992158533791517,
+          "kb_name": "K_ALL",
+          "role": "main",
+          "kb_hash": "38d1d3deff261b990d3b5fd94bc0e8b0bdfc4601ddcdee8b74f3bf4dcc230baa",
+          "reliability_bins": [
+            {
+              "bin": 0,
+              "bin_low": 0.0,
+              "bin_high": 0.1,
+              "bin_label": "[0.0, 0.1)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 1,
+              "bin_low": 0.1,
+              "bin_high": 0.2,
+              "bin_label": "[0.1, 0.2)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 2,
+              "bin_low": 0.2,
+              "bin_high": 0.30000000000000004,
+              "bin_label": "[0.2, 0.3)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 3,
+              "bin_low": 0.30000000000000004,
+              "bin_high": 0.4,
+              "bin_label": "[0.3, 0.4)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 4,
+              "bin_low": 0.4,
+              "bin_high": 0.5,
+              "bin_label": "[0.4, 0.5)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 5,
+              "bin_low": 0.5,
+              "bin_high": 0.6000000000000001,
+              "bin_label": "[0.5, 0.6)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 6,
+              "bin_low": 0.6000000000000001,
+              "bin_high": 0.7000000000000001,
+              "bin_label": "[0.6, 0.7)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 7,
+              "bin_low": 0.7000000000000001,
+              "bin_high": 0.8,
+              "bin_label": "[0.7, 0.8)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 8,
+              "bin_low": 0.8,
+              "bin_high": 0.9,
+              "bin_label": "[0.8, 0.9)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 9,
+              "bin_low": 0.9,
+              "bin_high": 1.0,
+              "bin_label": "[0.9, 1.0]",
+              "n": 276,
+              "mean_conf": 0.9927453335543631,
+              "accuracy": 0.4782608695652174,
+              "abs_gap": 0.5144844639891457
+            }
+          ]
+        },
+        "E3": {
+          "n": 280,
+          "n_clusters": 162,
+          "draws": 4000,
+          "seed": 20261201,
+          "accuracy": 0.45,
+          "accuracy_ci95": [
+            0.3671773626730104,
+            0.530824097135741
+          ],
+          "mean_conf": 0.9924630475737847,
+          "mean_conf_ci95": [
+            0.9907957560601159,
+            0.9939670762546805
+          ],
+          "brier": 0.5411168247610834,
+          "brier_ci95": [
+            0.46066878230710173,
+            0.6228505444176322
+          ],
+          "ece10": 0.5424630475737846,
+          "ece10_ci95": [
+            0.46112948649413704,
+            0.6250433937721428
+          ],
+          "ece_adaptive": 0.542464766660804,
+          "slope": 0.1682244512052717,
+          "intercept": -1.2532418203880205,
+          "kb_name": "K_ALL",
+          "role": "main",
+          "kb_hash": "38d1d3deff261b990d3b5fd94bc0e8b0bdfc4601ddcdee8b74f3bf4dcc230baa",
+          "reliability_bins": [
+            {
+              "bin": 0,
+              "bin_low": 0.0,
+              "bin_high": 0.1,
+              "bin_label": "[0.0, 0.1)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 1,
+              "bin_low": 0.1,
+              "bin_high": 0.2,
+              "bin_label": "[0.1, 0.2)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 2,
+              "bin_low": 0.2,
+              "bin_high": 0.30000000000000004,
+              "bin_label": "[0.2, 0.3)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 3,
+              "bin_low": 0.30000000000000004,
+              "bin_high": 0.4,
+              "bin_label": "[0.3, 0.4)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 4,
+              "bin_low": 0.4,
+              "bin_high": 0.5,
+              "bin_label": "[0.4, 0.5)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 5,
+              "bin_low": 0.5,
+              "bin_high": 0.6000000000000001,
+              "bin_label": "[0.5, 0.6)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 6,
+              "bin_low": 0.6000000000000001,
+              "bin_high": 0.7000000000000001,
+              "bin_label": "[0.6, 0.7)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 7,
+              "bin_low": 0.7000000000000001,
+              "bin_high": 0.8,
+              "bin_label": "[0.7, 0.8)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 8,
+              "bin_low": 0.8,
+              "bin_high": 0.9,
+              "bin_label": "[0.8, 0.9)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 9,
+              "bin_low": 0.9,
+              "bin_high": 1.0,
+              "bin_label": "[0.9, 1.0]",
+              "n": 280,
+              "mean_conf": 0.9924630475737847,
+              "accuracy": 0.45,
+              "abs_gap": 0.5424630475737846
+            }
+          ]
+        },
+        "POOLED": {
+          "n": 834,
+          "n_clusters": 486,
+          "draws": 4000,
+          "seed": 20261201,
+          "accuracy": 0.4880095923261391,
+          "accuracy_ci95": [
+            0.44031221712142765,
+            0.5332532840722496
+          ],
+          "mean_conf": 0.9929453495722984,
+          "mean_conf_ci95": [
+            0.9920235186295083,
+            0.9938093311970476
+          ],
+          "brier": 0.5049089783380648,
+          "brier_ci95": [
+            0.45990492827527296,
+            0.5520745520845664
+          ],
+          "ece10": 0.5049357572461592,
+          "ece10_ci95": [
+            0.4593317231718261,
+            0.5525296214309965
+          ],
+          "ece_adaptive": 0.5049374887007111,
+          "slope": 0.11714189995607863,
+          "intercept": -0.7828040351197472,
+          "kb_name": "K_ALL",
+          "role": "main",
+          "kb_hash": "38d1d3deff261b990d3b5fd94bc0e8b0bdfc4601ddcdee8b74f3bf4dcc230baa",
+          "reliability_bins": [
+            {
+              "bin": 0,
+              "bin_low": 0.0,
+              "bin_high": 0.1,
+              "bin_label": "[0.0, 0.1)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 1,
+              "bin_low": 0.1,
+              "bin_high": 0.2,
+              "bin_label": "[0.1, 0.2)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 2,
+              "bin_low": 0.2,
+              "bin_high": 0.30000000000000004,
+              "bin_label": "[0.2, 0.3)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 3,
+              "bin_low": 0.30000000000000004,
+              "bin_high": 0.4,
+              "bin_label": "[0.3, 0.4)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 4,
+              "bin_low": 0.4,
+              "bin_high": 0.5,
+              "bin_label": "[0.4, 0.5)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 5,
+              "bin_low": 0.5,
+              "bin_high": 0.6000000000000001,
+              "bin_label": "[0.5, 0.6)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 6,
+              "bin_low": 0.6000000000000001,
+              "bin_high": 0.7000000000000001,
+              "bin_label": "[0.6, 0.7)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 7,
+              "bin_low": 0.7000000000000001,
+              "bin_high": 0.8,
+              "bin_label": "[0.7, 0.8)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 8,
+              "bin_low": 0.8,
+              "bin_high": 0.9,
+              "bin_label": "[0.8, 0.9)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 9,
+              "bin_low": 0.9,
+              "bin_high": 1.0,
+              "bin_label": "[0.9, 1.0]",
+              "n": 834,
+              "mean_conf": 0.9929453495722984,
+              "accuracy": 0.4880095923261391,
+              "abs_gap": 0.5049357572461592
+            }
+          ]
+        }
+      }
+    },
+    "K_DESIGNATED": {
+      "role": "sensitivity",
+      "kb_hash": "1bc818e8b774dc7dd0cd2f503cd09faf98e8a8c47cd59533a921b5b0b064a4f1",
+      "by_env": {
+        "E1": {
+          "n": 278,
+          "n_clusters": 162,
+          "draws": 4000,
+          "seed": 20261201,
+          "accuracy": 0.935251798561151,
+          "accuracy_ci95": [
+            0.8945450994318181,
+            0.970590928679164
+          ],
+          "mean_conf": 0.9910382605242922,
+          "mean_conf_ci95": [
+            0.9885580830676632,
+            0.9932293623156077
+          ],
+          "brier": 0.06282972499044345,
+          "brier_ci95": [
+            0.028671142035188182,
+            0.10211356368328245
+          ],
+          "ece10": 0.05578646196314119,
+          "ece10_ci95": [
+            0.021018637564772083,
+            0.09590607240659584
+          ],
+          "ece_adaptive": 0.07003198551024628,
+          "slope": 0.7491631989631897,
+          "intercept": -1.128572555298082,
+          "kb_name": "K_DESIGNATED",
+          "role": "sensitivity",
+          "kb_hash": "1bc818e8b774dc7dd0cd2f503cd09faf98e8a8c47cd59533a921b5b0b064a4f1",
+          "reliability_bins": [
+            {
+              "bin": 0,
+              "bin_low": 0.0,
+              "bin_high": 0.1,
+              "bin_label": "[0.0, 0.1)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 1,
+              "bin_low": 0.1,
+              "bin_high": 0.2,
+              "bin_label": "[0.1, 0.2)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 2,
+              "bin_low": 0.2,
+              "bin_high": 0.30000000000000004,
+              "bin_label": "[0.2, 0.3)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 3,
+              "bin_low": 0.30000000000000004,
+              "bin_high": 0.4,
+              "bin_label": "[0.3, 0.4)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 4,
+              "bin_low": 0.4,
+              "bin_high": 0.5,
+              "bin_label": "[0.4, 0.5)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 5,
+              "bin_low": 0.5,
+              "bin_high": 0.6000000000000001,
+              "bin_label": "[0.5, 0.6)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 6,
+              "bin_low": 0.6000000000000001,
+              "bin_high": 0.7000000000000001,
+              "bin_label": "[0.6, 0.7)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 7,
+              "bin_low": 0.7000000000000001,
+              "bin_high": 0.8,
+              "bin_label": "[0.7, 0.8)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 8,
+              "bin_low": 0.8,
+              "bin_high": 0.9,
+              "bin_label": "[0.8, 0.9)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 9,
+              "bin_low": 0.9,
+              "bin_high": 1.0,
+              "bin_label": "[0.9, 1.0]",
+              "n": 278,
+              "mean_conf": 0.9910382605242922,
+              "accuracy": 0.935251798561151,
+              "abs_gap": 0.05578646196314119
+            }
+          ]
+        },
+        "E2": {
+          "n": 276,
+          "n_clusters": 162,
+          "draws": 4000,
+          "seed": 20261201,
+          "accuracy": 0.9130434782608695,
+          "accuracy_ci95": [
+            0.868,
+            0.951395988228005
+          ],
+          "mean_conf": 0.9812766955305724,
+          "mean_conf_ci95": [
+            0.9765147909503067,
+            0.9853281457497658
+          ],
+          "brier": 0.07364596593317188,
+          "brier_ci95": [
+            0.0392999996364182,
+            0.11238226087004971
+          ],
+          "ece10": 0.06823321726970263,
+          "ece10_ci95": [
+            0.03321365727106788,
+            0.11084406339475403
+          ],
+          "ece_adaptive": 0.08456640932290244,
+          "slope": 1.1143605026812478,
+          "intercept": -2.2189389744177395,
+          "kb_name": "K_DESIGNATED",
+          "role": "sensitivity",
+          "kb_hash": "1bc818e8b774dc7dd0cd2f503cd09faf98e8a8c47cd59533a921b5b0b064a4f1",
+          "reliability_bins": [
+            {
+              "bin": 0,
+              "bin_low": 0.0,
+              "bin_high": 0.1,
+              "bin_label": "[0.0, 0.1)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 1,
+              "bin_low": 0.1,
+              "bin_high": 0.2,
+              "bin_label": "[0.1, 0.2)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 2,
+              "bin_low": 0.2,
+              "bin_high": 0.30000000000000004,
+              "bin_label": "[0.2, 0.3)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 3,
+              "bin_low": 0.30000000000000004,
+              "bin_high": 0.4,
+              "bin_label": "[0.3, 0.4)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 4,
+              "bin_low": 0.4,
+              "bin_high": 0.5,
+              "bin_label": "[0.4, 0.5)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 5,
+              "bin_low": 0.5,
+              "bin_high": 0.6000000000000001,
+              "bin_label": "[0.5, 0.6)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 6,
+              "bin_low": 0.6000000000000001,
+              "bin_high": 0.7000000000000001,
+              "bin_label": "[0.6, 0.7)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 7,
+              "bin_low": 0.7000000000000001,
+              "bin_high": 0.8,
+              "bin_label": "[0.7, 0.8)",
+              "n": 6,
+              "mean_conf": 0.7980505722769821,
+              "accuracy": 0.0,
+              "abs_gap": 0.7980505722769821
+            },
+            {
+              "bin": 8,
+              "bin_low": 0.8,
+              "bin_high": 0.9,
+              "bin_label": "[0.8, 0.9)",
+              "n": 6,
+              "mean_conf": 0.8829764457274455,
+              "accuracy": 0.0,
+              "abs_gap": 0.8829764457274455
+            },
+            {
+              "bin": 9,
+              "bin_low": 0.9,
+              "bin_high": 1.0,
+              "bin_label": "[0.9, 1.0]",
+              "n": 264,
+              "mean_conf": 0.9876750221909522,
+              "accuracy": 0.9545454545454546,
+              "abs_gap": 0.03312956764549757
+            }
+          ]
+        },
+        "E3": {
+          "n": 280,
+          "n_clusters": 162,
+          "draws": 4000,
+          "seed": 20261201,
+          "accuracy": 0.8857142857142857,
+          "accuracy_ci95": [
+            0.8379237180302838,
+            0.9283276450511946
+          ],
+          "mean_conf": 0.9801405330073091,
+          "mean_conf_ci95": [
+            0.975212578895937,
+            0.9843169979242802
+          ],
+          "brier": 0.10002137962744252,
+          "brier_ci95": [
+            0.0621354909389325,
+            0.14228609868134134
+          ],
+          "ece10": 0.09442624729302343,
+          "ece10_ci95": [
+            0.05331432490703467,
+            0.14042074365521356
+          ],
+          "ece_adaptive": 0.10443619780489663,
+          "slope": 0.8707424868544775,
+          "intercept": -1.692265828225119,
+          "kb_name": "K_DESIGNATED",
+          "role": "sensitivity",
+          "kb_hash": "1bc818e8b774dc7dd0cd2f503cd09faf98e8a8c47cd59533a921b5b0b064a4f1",
+          "reliability_bins": [
+            {
+              "bin": 0,
+              "bin_low": 0.0,
+              "bin_high": 0.1,
+              "bin_label": "[0.0, 0.1)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 1,
+              "bin_low": 0.1,
+              "bin_high": 0.2,
+              "bin_label": "[0.1, 0.2)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 2,
+              "bin_low": 0.2,
+              "bin_high": 0.30000000000000004,
+              "bin_label": "[0.2, 0.3)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 3,
+              "bin_low": 0.30000000000000004,
+              "bin_high": 0.4,
+              "bin_label": "[0.3, 0.4)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 4,
+              "bin_low": 0.4,
+              "bin_high": 0.5,
+              "bin_label": "[0.4, 0.5)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 5,
+              "bin_low": 0.5,
+              "bin_high": 0.6000000000000001,
+              "bin_label": "[0.5, 0.6)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 6,
+              "bin_low": 0.6000000000000001,
+              "bin_high": 0.7000000000000001,
+              "bin_label": "[0.6, 0.7)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 7,
+              "bin_low": 0.7000000000000001,
+              "bin_high": 0.8,
+              "bin_label": "[0.7, 0.8)",
+              "n": 6,
+              "mean_conf": 0.7980505722769821,
+              "accuracy": 0.0,
+              "abs_gap": 0.7980505722769821
+            },
+            {
+              "bin": 8,
+              "bin_low": 0.8,
+              "bin_high": 0.9,
+              "bin_label": "[0.8, 0.9)",
+              "n": 9,
+              "mean_conf": 0.8794136608834228,
+              "accuracy": 0.3333333333333333,
+              "abs_gap": 0.5460803275500894
+            },
+            {
+              "bin": 9,
+              "bin_low": 0.9,
+              "bin_high": 1.0,
+              "bin_label": "[0.9, 1.0]",
+              "n": 265,
+              "mean_conf": 0.9876842372091844,
+              "accuracy": 0.9245283018867925,
+              "abs_gap": 0.06315593532239194
+            }
+          ]
+        },
+        "POOLED": {
+          "n": 834,
+          "n_clusters": 486,
+          "draws": 4000,
+          "seed": 20261201,
+          "accuracy": 0.9112709832134293,
+          "accuracy_ci95": [
+            0.8853786415580236,
+            0.9350195924442654
+          ],
+          "mean_conf": 0.9841491050770237,
+          "mean_conf_ci95": [
+            0.9818222444749835,
+            0.986352639992702
+          ],
+          "brier": 0.07889560724290483,
+          "brier_ci95": [
+            0.05724688434056872,
+            0.10274448963224128
+          ],
+          "ece10": 0.07287812186359457,
+          "ece10_ci95": [
+            0.049984510632301145,
+            0.09802739407480122
+          ],
+          "ece_adaptive": 0.08369955648745296,
+          "slope": 0.89576595247269,
+          "intercept": -1.659889363425878,
+          "kb_name": "K_DESIGNATED",
+          "role": "sensitivity",
+          "kb_hash": "1bc818e8b774dc7dd0cd2f503cd09faf98e8a8c47cd59533a921b5b0b064a4f1",
+          "reliability_bins": [
+            {
+              "bin": 0,
+              "bin_low": 0.0,
+              "bin_high": 0.1,
+              "bin_label": "[0.0, 0.1)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 1,
+              "bin_low": 0.1,
+              "bin_high": 0.2,
+              "bin_label": "[0.1, 0.2)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 2,
+              "bin_low": 0.2,
+              "bin_high": 0.30000000000000004,
+              "bin_label": "[0.2, 0.3)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 3,
+              "bin_low": 0.30000000000000004,
+              "bin_high": 0.4,
+              "bin_label": "[0.3, 0.4)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 4,
+              "bin_low": 0.4,
+              "bin_high": 0.5,
+              "bin_label": "[0.4, 0.5)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 5,
+              "bin_low": 0.5,
+              "bin_high": 0.6000000000000001,
+              "bin_label": "[0.5, 0.6)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 6,
+              "bin_low": 0.6000000000000001,
+              "bin_high": 0.7000000000000001,
+              "bin_label": "[0.6, 0.7)",
+              "n": 0,
+              "mean_conf": null,
+              "accuracy": null,
+              "abs_gap": null
+            },
+            {
+              "bin": 7,
+              "bin_low": 0.7000000000000001,
+              "bin_high": 0.8,
+              "bin_label": "[0.7, 0.8)",
+              "n": 12,
+              "mean_conf": 0.7980505722769818,
+              "accuracy": 0.0,
+              "abs_gap": 0.7980505722769818
+            },
+            {
+              "bin": 8,
+              "bin_low": 0.8,
+              "bin_high": 0.9,
+              "bin_label": "[0.8, 0.9)",
+              "n": 15,
+              "mean_conf": 0.8808387748210317,
+              "accuracy": 0.2,
+              "abs_gap": 0.6808387748210316
+            },
+            {
+              "bin": 9,
+              "bin_low": 0.9,
+              "bin_high": 1.0,
+              "bin_label": "[0.9, 1.0]",
+              "n": 807,
+              "mean_conf": 0.9888366358669127,
+              "accuracy": 0.9380421313506815,
+              "abs_gap": 0.05079450451623124
+            }
+          ]
+        }
+      }
+    }
+  },
+  "references": {
+    "m1_dev_refit_verified": {
+      "n_original_alerts": 60,
+      "n_observations": 2160,
+      "accuracy": 0.6828703703703703,
+      "brier": 0.08601089220675606,
+      "ece10": 0.05689369885698274,
+      "slope": 1.375723059741778,
+      "intercept": -0.015391149425809842
+    },
+    "m1_test_overall": {
+      "source": "results_x_v2/calibration_v2.json",
+      "n_original_alerts": 140,
+      "n_observations": 5040,
+      "accuracy": 0.6799603174603175,
+      "brier": 0.0913480300709072,
+      "brier_ci95": [
+        0.08281445341267779,
+        0.10062756153093763
+      ],
+      "ece10": 0.04482828454819772,
+      "ece10_ci95": [
+        0.03977957952754969,
+        0.058990119340507886
+      ],
+      "slope": 1.2886757919151417,
+      "intercept": 0.03341222842944647,
+      "reliability": [
+        {
+          "bin": 0,
+          "conf": 0.07802342934870816,
+          "acc": 0.05,
+          "n": 60
+        },
+        {
+          "bin": 1,
+          "conf": 0.15537046450947506,
+          "acc": 0.09363957597173145,
+          "n": 566
+        },
+        {
+          "bin": 2,
+          "conf": 0.23645980983160386,
+          "acc": 0.15051903114186851,
+          "n": 578
+        },
+        {
+          "bin": 3,
+          "conf": 0.3435440776610762,
+          "acc": 0.4290657439446367,
+          "n": 289
+        },
+        {
+          "bin": 4,
+          "conf": 0.43602410972347705,
+          "acc": 0.4435483870967742,
+          "n": 124
+        },
+        {
+          "bin": 5,
+          "conf": 0.5483730979155523,
+          "acc": 0.5467128027681661,
+          "n": 289
+        },
+        {
+          "bin": 6,
+          "conf": 0.65495485087352,
+          "acc": 0.7389162561576355,
+          "n": 203
+        },
+        {
+          "bin": 7,
+          "conf": 0.7631415215318972,
+          "acc": 0.8422619047619048,
+          "n": 336
+        },
+        {
+          "bin": 8,
+          "conf": 0.8574619164507531,
+          "acc": 0.8181818181818182,
+          "n": 396
+        },
+        {
+          "bin": 9,
+          "conf": 0.9712016529483058,
+          "acc": 0.9959072305593452,
+          "n": 2199
+        }
+      ]
+    },
+    "m1_test_raw_query_form": {
+      "source": "results_x_v2/calibration_v2.json",
+      "accuracy": 0.5922619047619048,
+      "brier": 0.09941670252988713,
+      "brier_ci95": [
+        0.08814830818884817,
+        0.10995153086297933
+      ],
+      "ece10": 0.06248320457002587,
+      "ece10_ci95": [
+        0.05106110285788193,
+        0.08205883059189524
+      ],
+      "slope": 1.152255521684943,
+      "intercept": -0.17206771217693442
+    },
+    "calibrator_reproduction_check": {
+      "verified": true,
+      "tolerance": 1e-12,
+      "coef_exact_match": true,
+      "test_overall_acc_diff": 0.0,
+      "test_overall_brier_diff": 0.0,
+      "test_overall_ece10_diff": 6.938893903907228e-17,
+      "test_raw_brier_diff": 0.0,
+      "test_raw_ece10_diff": 0.0,
+      "slope_diff": 2.220446049250313e-16,
+      "intercept_diff": 5.065392549852277e-16,
+      "reliability_bins_count_equal": true,
+      "reliability_max_conf_diff": 3.3306690738754696e-16,
+      "reliability_max_acc_diff": 0.0,
+      "reliability_n_exact": true
+    }
+  }
+}
