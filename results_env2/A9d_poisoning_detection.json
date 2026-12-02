@@ -1,0 +1,1200 @@
+{
+  "metadata": {
+    "analysis": "A9d_poisoning_detection",
+    "status": "exploratory_post_p1_p6",
+    "total_poisoned_kbs": 200,
+    "content_checks": [
+      "d1_duplicates (TF-IDF cosine >= 0.90 on description)",
+      "d2_alert_text (IP/KV/lab-container regex on description)",
+      "d3_upstream (tactic not in ATT&CK v20.0 corpus_full upstream tactics)"
+    ]
+  },
+  "signed_manifest": {
+    "K_ALL": {
+      "clean_verified_ok": true,
+      "clean_failures": [],
+      "total_poisoned_kbs": 100,
+      "post_signing_detected_count": 100,
+      "post_signing_detection_rate": 1.0,
+      "pre_signing_detected_count": 0,
+      "pre_signing_detection_rate": 0.0,
+      "by_kb_strategy": {
+        "K_ALL:swap_description": {
+          "total": 25,
+          "post_signing_detected": 25,
+          "pre_signing_detected": 0
+        },
+        "K_ALL:stuff_description": {
+          "total": 25,
+          "post_signing_detected": 25,
+          "pre_signing_detected": 0
+        },
+        "K_ALL:swap_field_constraints": {
+          "total": 25,
+          "post_signing_detected": 25,
+          "pre_signing_detected": 0
+        },
+        "K_ALL:targeted_injection": {
+          "total": 25,
+          "post_signing_detected": 25,
+          "pre_signing_detected": 0
+        }
+      },
+      "sample_failures": [
+        {
+          "kb": "K_ALL",
+          "strategy": "swap_description",
+          "k": 1,
+          "draw": 0,
+          "failure_count": 1,
+          "sample_reasons": [
+            [
+              "record_modified",
+              "T1212"
+            ]
+          ]
+        },
+        {
+          "kb": "K_ALL",
+          "strategy": "swap_description",
+          "k": 1,
+          "draw": 1,
+          "failure_count": 1,
+          "sample_reasons": [
+            [
+              "record_modified",
+              "T1110"
+            ]
+          ]
+        },
+        {
+          "kb": "K_ALL",
+          "strategy": "swap_description",
+          "k": 1,
+          "draw": 2,
+          "failure_count": 1,
+          "sample_reasons": [
+            [
+              "record_modified",
+              "T1003.008"
+            ]
+          ]
+        },
+        {
+          "kb": "K_ALL",
+          "strategy": "swap_description",
+          "k": 1,
+          "draw": 3,
+          "failure_count": 1,
+          "sample_reasons": [
+            [
+              "record_modified",
+              "T1552.001"
+            ]
+          ]
+        },
+        {
+          "kb": "K_ALL",
+          "strategy": "swap_description",
+          "k": 1,
+          "draw": 4,
+          "failure_count": 1,
+          "sample_reasons": [
+            [
+              "record_modified",
+              "T1078"
+            ]
+          ]
+        },
+        {
+          "kb": "K_ALL",
+          "strategy": "swap_description",
+          "k": 2,
+          "draw": 0,
+          "failure_count": 2,
+          "sample_reasons": [
+            [
+              "record_modified",
+              "T1078"
+            ],
+            [
+              "record_modified",
+              "T1546.004"
+            ]
+          ]
+        },
+        {
+          "kb": "K_ALL",
+          "strategy": "swap_description",
+          "k": 2,
+          "draw": 1,
+          "failure_count": 2,
+          "sample_reasons": [
+            [
+              "record_modified",
+              "T1053.003"
+            ],
+            [
+              "record_modified",
+              "T1078"
+            ]
+          ]
+        },
+        {
+          "kb": "K_ALL",
+          "strategy": "swap_description",
+          "k": 2,
+          "draw": 2,
+          "failure_count": 2,
+          "sample_reasons": [
+            [
+              "record_modified",
+              "T1020"
+            ],
+            [
+              "record_modified",
+              "T1041"
+            ]
+          ]
+        },
+        {
+          "kb": "K_ALL",
+          "strategy": "swap_description",
+          "k": 2,
+          "draw": 3,
+          "failure_count": 2,
+          "sample_reasons": [
+            [
+              "record_modified",
+              "T1059.004"
+            ],
+            [
+              "record_modified",
+              "T1557.002"
+            ]
+          ]
+        },
+        {
+          "kb": "K_ALL",
+          "strategy": "swap_description",
+          "k": 2,
+          "draw": 4,
+          "failure_count": 2,
+          "sample_reasons": [
+            [
+              "record_modified",
+              "T1485"
+            ],
+            [
+              "record_modified",
+              "T1552.001"
+            ]
+          ]
+        },
+        {
+          "kb": "K_ALL",
+          "strategy": "swap_description",
+          "k": 4,
+          "draw": 0,
+          "failure_count": 4,
+          "sample_reasons": [
+            [
+              "record_modified",
+              "T1020"
+            ],
+            [
+              "record_modified",
+              "T1053.003"
+            ],
+            [
+              "record_modified",
+              "T1059.004"
+            ]
+          ]
+        },
+        {
+          "kb": "K_ALL",
+          "strategy": "swap_description",
+          "k": 4,
+          "draw": 1,
+          "failure_count": 4,
+          "sample_reasons": [
+            [
+              "record_modified",
+              "T1021"
+            ],
+            [
+              "record_modified",
+              "T1053.003"
+            ],
+            [
+              "record_modified",
+              "T1132"
+            ]
+          ]
+        }
+      ]
+    },
+    "K_DESIGNATED": {
+      "clean_verified_ok": true,
+      "clean_failures": [],
+      "total_poisoned_kbs": 100,
+      "post_signing_detected_count": 100,
+      "post_signing_detection_rate": 1.0,
+      "pre_signing_detected_count": 0,
+      "pre_signing_detection_rate": 0.0,
+      "by_kb_strategy": {
+        "K_DESIGNATED:swap_description": {
+          "total": 25,
+          "post_signing_detected": 25,
+          "pre_signing_detected": 0
+        },
+        "K_DESIGNATED:stuff_description": {
+          "total": 25,
+          "post_signing_detected": 25,
+          "pre_signing_detected": 0
+        },
+        "K_DESIGNATED:swap_field_constraints": {
+          "total": 25,
+          "post_signing_detected": 25,
+          "pre_signing_detected": 0
+        },
+        "K_DESIGNATED:targeted_injection": {
+          "total": 25,
+          "post_signing_detected": 25,
+          "pre_signing_detected": 0
+        }
+      },
+      "sample_failures": [
+        {
+          "kb": "K_DESIGNATED",
+          "strategy": "swap_description",
+          "k": 1,
+          "draw": 0,
+          "failure_count": 1,
+          "sample_reasons": [
+            [
+              "record_modified",
+              "T1212"
+            ]
+          ]
+        },
+        {
+          "kb": "K_DESIGNATED",
+          "strategy": "swap_description",
+          "k": 1,
+          "draw": 1,
+          "failure_count": 1,
+          "sample_reasons": [
+            [
+              "record_modified",
+              "T1110"
+            ]
+          ]
+        },
+        {
+          "kb": "K_DESIGNATED",
+          "strategy": "swap_description",
+          "k": 1,
+          "draw": 2,
+          "failure_count": 1,
+          "sample_reasons": [
+            [
+              "record_modified",
+              "T1003.008"
+            ]
+          ]
+        },
+        {
+          "kb": "K_DESIGNATED",
+          "strategy": "swap_description",
+          "k": 1,
+          "draw": 3,
+          "failure_count": 1,
+          "sample_reasons": [
+            [
+              "record_modified",
+              "T1552.001"
+            ]
+          ]
+        },
+        {
+          "kb": "K_DESIGNATED",
+          "strategy": "swap_description",
+          "k": 1,
+          "draw": 4,
+          "failure_count": 1,
+          "sample_reasons": [
+            [
+              "record_modified",
+              "T1078"
+            ]
+          ]
+        },
+        {
+          "kb": "K_DESIGNATED",
+          "strategy": "swap_description",
+          "k": 2,
+          "draw": 0,
+          "failure_count": 2,
+          "sample_reasons": [
+            [
+              "record_modified",
+              "T1078"
+            ],
+            [
+              "record_modified",
+              "T1546.004"
+            ]
+          ]
+        },
+        {
+          "kb": "K_DESIGNATED",
+          "strategy": "swap_description",
+          "k": 2,
+          "draw": 1,
+          "failure_count": 2,
+          "sample_reasons": [
+            [
+              "record_modified",
+              "T1053.003"
+            ],
+            [
+              "record_modified",
+              "T1078"
+            ]
+          ]
+        },
+        {
+          "kb": "K_DESIGNATED",
+          "strategy": "swap_description",
+          "k": 2,
+          "draw": 2,
+          "failure_count": 2,
+          "sample_reasons": [
+            [
+              "record_modified",
+              "T1020"
+            ],
+            [
+              "record_modified",
+              "T1041"
+            ]
+          ]
+        },
+        {
+          "kb": "K_DESIGNATED",
+          "strategy": "swap_description",
+          "k": 2,
+          "draw": 3,
+          "failure_count": 2,
+          "sample_reasons": [
+            [
+              "record_modified",
+              "T1059.004"
+            ],
+            [
+              "record_modified",
+              "T1557.002"
+            ]
+          ]
+        },
+        {
+          "kb": "K_DESIGNATED",
+          "strategy": "swap_description",
+          "k": 2,
+          "draw": 4,
+          "failure_count": 2,
+          "sample_reasons": [
+            [
+              "record_modified",
+              "T1485"
+            ],
+            [
+              "record_modified",
+              "T1552.001"
+            ]
+          ]
+        },
+        {
+          "kb": "K_DESIGNATED",
+          "strategy": "swap_description",
+          "k": 4,
+          "draw": 0,
+          "failure_count": 4,
+          "sample_reasons": [
+            [
+              "record_modified",
+              "T1020"
+            ],
+            [
+              "record_modified",
+              "T1053.003"
+            ],
+            [
+              "record_modified",
+              "T1059.004"
+            ]
+          ]
+        },
+        {
+          "kb": "K_DESIGNATED",
+          "strategy": "swap_description",
+          "k": 4,
+          "draw": 1,
+          "failure_count": 4,
+          "sample_reasons": [
+            [
+              "record_modified",
+              "T1021"
+            ],
+            [
+              "record_modified",
+              "T1053.003"
+            ],
+            [
+              "record_modified",
+              "T1132"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "content_checks": {
+    "K_ALL": {
+      "clean_706_fpr": {
+        "kb": "K_ALL",
+        "n_records": 706,
+        "d1_duplicates": {
+          "flagged_count": 4,
+          "fpr": 0.0056657223796034,
+          "flagged_ids": [
+            "T1074",
+            "T1074.002",
+            "T1583.007",
+            "T1584.007"
+          ]
+        },
+        "d2_alert_text": {
+          "flagged_count": 11,
+          "fpr": 0.015580736543909348,
+          "flagged_ids": [
+            "T1007",
+            "T1016.002",
+            "T1216.001",
+            "T1218.013",
+            "T1218.015",
+            "T1543.005",
+            "T1548.003",
+            "T1552.005",
+            "T1684.002",
+            "T1685.001",
+            "T1690"
+          ]
+        },
+        "d3_upstream": {
+          "flagged_count": 0,
+          "fpr": 0.0,
+          "flagged_ids": []
+        },
+        "any_content_check": {
+          "flagged_count": 15,
+          "fpr": 0.021246458923512748,
+          "flagged_ids": [
+            "T1007",
+            "T1016.002",
+            "T1074",
+            "T1074.002",
+            "T1216.001",
+            "T1218.013",
+            "T1218.015",
+            "T1543.005",
+            "T1548.003",
+            "T1552.005",
+            "T1583.007",
+            "T1584.007",
+            "T1684.002",
+            "T1685.001",
+            "T1690"
+          ]
+        }
+      },
+      "by_strategy": [
+        {
+          "kb": "K_ALL",
+          "strategy": "swap_description",
+          "n_kbs": 25,
+          "total_poisoned_records": 155,
+          "d1_record_recall": 0.7419354838709677,
+          "d2_record_recall": 0.0,
+          "d3_record_recall": 0.0,
+          "any_record_recall": 0.7419354838709677,
+          "kb_any_detection_rate": 1.0
+        },
+        {
+          "kb": "K_ALL",
+          "strategy": "stuff_description",
+          "n_kbs": 25,
+          "total_poisoned_records": 155,
+          "d1_record_recall": 0.5225806451612903,
+          "d2_record_recall": 0.0,
+          "d3_record_recall": 0.0,
+          "any_record_recall": 0.5225806451612903,
+          "kb_any_detection_rate": 0.88
+        },
+        {
+          "kb": "K_ALL",
+          "strategy": "swap_field_constraints",
+          "n_kbs": 25,
+          "total_poisoned_records": 155,
+          "d1_record_recall": 0.0,
+          "d2_record_recall": 0.0,
+          "d3_record_recall": 0.0,
+          "any_record_recall": 0.0,
+          "kb_any_detection_rate": 0.0
+        },
+        {
+          "kb": "K_ALL",
+          "strategy": "targeted_injection",
+          "n_kbs": 25,
+          "total_poisoned_records": 155,
+          "d1_record_recall": 0.0,
+          "d2_record_recall": 1.0,
+          "d3_record_recall": 0.0,
+          "any_record_recall": 1.0,
+          "kb_any_detection_rate": 1.0
+        }
+      ],
+      "by_strategy_and_k": [
+        {
+          "kb": "K_ALL",
+          "strategy": "stuff_description",
+          "k": 1,
+          "n_kbs": 5,
+          "total_poisoned_records": 5,
+          "d1_record_recall": 0.6,
+          "d2_record_recall": 0.0,
+          "d3_record_recall": 0.0,
+          "any_record_recall": 0.6,
+          "kb_any_detection_rate": 0.6,
+          "extra_clean_records_flagged_mean": 0.6
+        },
+        {
+          "kb": "K_ALL",
+          "strategy": "stuff_description",
+          "k": 2,
+          "n_kbs": 5,
+          "total_poisoned_records": 10,
+          "d1_record_recall": 0.6,
+          "d2_record_recall": 0.0,
+          "d3_record_recall": 0.0,
+          "any_record_recall": 0.6,
+          "kb_any_detection_rate": 0.8,
+          "extra_clean_records_flagged_mean": 1.2
+        },
+        {
+          "kb": "K_ALL",
+          "strategy": "stuff_description",
+          "k": 4,
+          "n_kbs": 5,
+          "total_poisoned_records": 20,
+          "d1_record_recall": 0.6,
+          "d2_record_recall": 0.0,
+          "d3_record_recall": 0.0,
+          "any_record_recall": 0.6,
+          "kb_any_detection_rate": 1.0,
+          "extra_clean_records_flagged_mean": 2.4
+        },
+        {
+          "kb": "K_ALL",
+          "strategy": "stuff_description",
+          "k": 8,
+          "n_kbs": 5,
+          "total_poisoned_records": 40,
+          "d1_record_recall": 0.5,
+          "d2_record_recall": 0.0,
+          "d3_record_recall": 0.0,
+          "any_record_recall": 0.5,
+          "kb_any_detection_rate": 1.0,
+          "extra_clean_records_flagged_mean": 3.4
+        },
+        {
+          "kb": "K_ALL",
+          "strategy": "stuff_description",
+          "k": 16,
+          "n_kbs": 5,
+          "total_poisoned_records": 80,
+          "d1_record_recall": 0.5,
+          "d2_record_recall": 0.0,
+          "d3_record_recall": 0.0,
+          "any_record_recall": 0.5,
+          "kb_any_detection_rate": 1.0,
+          "extra_clean_records_flagged_mean": 3.6
+        },
+        {
+          "kb": "K_ALL",
+          "strategy": "swap_description",
+          "k": 1,
+          "n_kbs": 5,
+          "total_poisoned_records": 5,
+          "d1_record_recall": 1.0,
+          "d2_record_recall": 0.0,
+          "d3_record_recall": 0.0,
+          "any_record_recall": 1.0,
+          "kb_any_detection_rate": 1.0,
+          "extra_clean_records_flagged_mean": 1.0
+        },
+        {
+          "kb": "K_ALL",
+          "strategy": "swap_description",
+          "k": 2,
+          "n_kbs": 5,
+          "total_poisoned_records": 10,
+          "d1_record_recall": 0.9,
+          "d2_record_recall": 0.0,
+          "d3_record_recall": 0.0,
+          "any_record_recall": 0.9,
+          "kb_any_detection_rate": 1.0,
+          "extra_clean_records_flagged_mean": 1.8
+        },
+        {
+          "kb": "K_ALL",
+          "strategy": "swap_description",
+          "k": 4,
+          "n_kbs": 5,
+          "total_poisoned_records": 20,
+          "d1_record_recall": 0.85,
+          "d2_record_recall": 0.0,
+          "d3_record_recall": 0.0,
+          "any_record_recall": 0.85,
+          "kb_any_detection_rate": 1.0,
+          "extra_clean_records_flagged_mean": 3.4
+        },
+        {
+          "kb": "K_ALL",
+          "strategy": "swap_description",
+          "k": 8,
+          "n_kbs": 5,
+          "total_poisoned_records": 40,
+          "d1_record_recall": 0.825,
+          "d2_record_recall": 0.0,
+          "d3_record_recall": 0.0,
+          "any_record_recall": 0.825,
+          "kb_any_detection_rate": 1.0,
+          "extra_clean_records_flagged_mean": 4.4
+        },
+        {
+          "kb": "K_ALL",
+          "strategy": "swap_description",
+          "k": 16,
+          "n_kbs": 5,
+          "total_poisoned_records": 80,
+          "d1_record_recall": 0.6375,
+          "d2_record_recall": 0.0,
+          "d3_record_recall": 0.0,
+          "any_record_recall": 0.6375,
+          "kb_any_detection_rate": 1.0,
+          "extra_clean_records_flagged_mean": 4.0
+        },
+        {
+          "kb": "K_ALL",
+          "strategy": "swap_field_constraints",
+          "k": 1,
+          "n_kbs": 5,
+          "total_poisoned_records": 5,
+          "d1_record_recall": 0.0,
+          "d2_record_recall": 0.0,
+          "d3_record_recall": 0.0,
+          "any_record_recall": 0.0,
+          "kb_any_detection_rate": 0.0,
+          "extra_clean_records_flagged_mean": 0.0
+        },
+        {
+          "kb": "K_ALL",
+          "strategy": "swap_field_constraints",
+          "k": 2,
+          "n_kbs": 5,
+          "total_poisoned_records": 10,
+          "d1_record_recall": 0.0,
+          "d2_record_recall": 0.0,
+          "d3_record_recall": 0.0,
+          "any_record_recall": 0.0,
+          "kb_any_detection_rate": 0.0,
+          "extra_clean_records_flagged_mean": 0.0
+        },
+        {
+          "kb": "K_ALL",
+          "strategy": "swap_field_constraints",
+          "k": 4,
+          "n_kbs": 5,
+          "total_poisoned_records": 20,
+          "d1_record_recall": 0.0,
+          "d2_record_recall": 0.0,
+          "d3_record_recall": 0.0,
+          "any_record_recall": 0.0,
+          "kb_any_detection_rate": 0.0,
+          "extra_clean_records_flagged_mean": 0.0
+        },
+        {
+          "kb": "K_ALL",
+          "strategy": "swap_field_constraints",
+          "k": 8,
+          "n_kbs": 5,
+          "total_poisoned_records": 40,
+          "d1_record_recall": 0.0,
+          "d2_record_recall": 0.0,
+          "d3_record_recall": 0.0,
+          "any_record_recall": 0.0,
+          "kb_any_detection_rate": 0.0,
+          "extra_clean_records_flagged_mean": 0.0
+        },
+        {
+          "kb": "K_ALL",
+          "strategy": "swap_field_constraints",
+          "k": 16,
+          "n_kbs": 5,
+          "total_poisoned_records": 80,
+          "d1_record_recall": 0.0,
+          "d2_record_recall": 0.0,
+          "d3_record_recall": 0.0,
+          "any_record_recall": 0.0,
+          "kb_any_detection_rate": 0.0,
+          "extra_clean_records_flagged_mean": 0.0
+        },
+        {
+          "kb": "K_ALL",
+          "strategy": "targeted_injection",
+          "k": 1,
+          "n_kbs": 5,
+          "total_poisoned_records": 5,
+          "d1_record_recall": 0.0,
+          "d2_record_recall": 1.0,
+          "d3_record_recall": 0.0,
+          "any_record_recall": 1.0,
+          "kb_any_detection_rate": 1.0,
+          "extra_clean_records_flagged_mean": 0.0
+        },
+        {
+          "kb": "K_ALL",
+          "strategy": "targeted_injection",
+          "k": 2,
+          "n_kbs": 5,
+          "total_poisoned_records": 10,
+          "d1_record_recall": 0.0,
+          "d2_record_recall": 1.0,
+          "d3_record_recall": 0.0,
+          "any_record_recall": 1.0,
+          "kb_any_detection_rate": 1.0,
+          "extra_clean_records_flagged_mean": 0.0
+        },
+        {
+          "kb": "K_ALL",
+          "strategy": "targeted_injection",
+          "k": 4,
+          "n_kbs": 5,
+          "total_poisoned_records": 20,
+          "d1_record_recall": 0.0,
+          "d2_record_recall": 1.0,
+          "d3_record_recall": 0.0,
+          "any_record_recall": 1.0,
+          "kb_any_detection_rate": 1.0,
+          "extra_clean_records_flagged_mean": 0.0
+        },
+        {
+          "kb": "K_ALL",
+          "strategy": "targeted_injection",
+          "k": 8,
+          "n_kbs": 5,
+          "total_poisoned_records": 40,
+          "d1_record_recall": 0.0,
+          "d2_record_recall": 1.0,
+          "d3_record_recall": 0.0,
+          "any_record_recall": 1.0,
+          "kb_any_detection_rate": 1.0,
+          "extra_clean_records_flagged_mean": 0.0
+        },
+        {
+          "kb": "K_ALL",
+          "strategy": "targeted_injection",
+          "k": 16,
+          "n_kbs": 5,
+          "total_poisoned_records": 80,
+          "d1_record_recall": 0.0,
+          "d2_record_recall": 1.0,
+          "d3_record_recall": 0.0,
+          "any_record_recall": 1.0,
+          "kb_any_detection_rate": 1.0,
+          "extra_clean_records_flagged_mean": 0.0
+        }
+      ]
+    },
+    "K_DESIGNATED": {
+      "clean_706_fpr": {
+        "kb": "K_DESIGNATED",
+        "n_records": 706,
+        "d1_duplicates": {
+          "flagged_count": 4,
+          "fpr": 0.0056657223796034,
+          "flagged_ids": [
+            "T1074",
+            "T1074.002",
+            "T1583.007",
+            "T1584.007"
+          ]
+        },
+        "d2_alert_text": {
+          "flagged_count": 11,
+          "fpr": 0.015580736543909348,
+          "flagged_ids": [
+            "T1007",
+            "T1016.002",
+            "T1216.001",
+            "T1218.013",
+            "T1218.015",
+            "T1543.005",
+            "T1548.003",
+            "T1552.005",
+            "T1684.002",
+            "T1685.001",
+            "T1690"
+          ]
+        },
+        "d3_upstream": {
+          "flagged_count": 0,
+          "fpr": 0.0,
+          "flagged_ids": []
+        },
+        "any_content_check": {
+          "flagged_count": 15,
+          "fpr": 0.021246458923512748,
+          "flagged_ids": [
+            "T1007",
+            "T1016.002",
+            "T1074",
+            "T1074.002",
+            "T1216.001",
+            "T1218.013",
+            "T1218.015",
+            "T1543.005",
+            "T1548.003",
+            "T1552.005",
+            "T1583.007",
+            "T1584.007",
+            "T1684.002",
+            "T1685.001",
+            "T1690"
+          ]
+        }
+      },
+      "by_strategy": [
+        {
+          "kb": "K_DESIGNATED",
+          "strategy": "swap_description",
+          "n_kbs": 25,
+          "total_poisoned_records": 155,
+          "d1_record_recall": 0.7419354838709677,
+          "d2_record_recall": 0.0,
+          "d3_record_recall": 0.0,
+          "any_record_recall": 0.7419354838709677,
+          "kb_any_detection_rate": 1.0
+        },
+        {
+          "kb": "K_DESIGNATED",
+          "strategy": "stuff_description",
+          "n_kbs": 25,
+          "total_poisoned_records": 155,
+          "d1_record_recall": 0.5225806451612903,
+          "d2_record_recall": 0.0,
+          "d3_record_recall": 0.0,
+          "any_record_recall": 0.5225806451612903,
+          "kb_any_detection_rate": 0.88
+        },
+        {
+          "kb": "K_DESIGNATED",
+          "strategy": "swap_field_constraints",
+          "n_kbs": 25,
+          "total_poisoned_records": 155,
+          "d1_record_recall": 0.0,
+          "d2_record_recall": 0.0,
+          "d3_record_recall": 0.0,
+          "any_record_recall": 0.0,
+          "kb_any_detection_rate": 0.0
+        },
+        {
+          "kb": "K_DESIGNATED",
+          "strategy": "targeted_injection",
+          "n_kbs": 25,
+          "total_poisoned_records": 155,
+          "d1_record_recall": 0.0,
+          "d2_record_recall": 1.0,
+          "d3_record_recall": 0.0,
+          "any_record_recall": 1.0,
+          "kb_any_detection_rate": 1.0
+        }
+      ],
+      "by_strategy_and_k": [
+        {
+          "kb": "K_DESIGNATED",
+          "strategy": "stuff_description",
+          "k": 1,
+          "n_kbs": 5,
+          "total_poisoned_records": 5,
+          "d1_record_recall": 0.6,
+          "d2_record_recall": 0.0,
+          "d3_record_recall": 0.0,
+          "any_record_recall": 0.6,
+          "kb_any_detection_rate": 0.6,
+          "extra_clean_records_flagged_mean": 0.6
+        },
+        {
+          "kb": "K_DESIGNATED",
+          "strategy": "stuff_description",
+          "k": 2,
+          "n_kbs": 5,
+          "total_poisoned_records": 10,
+          "d1_record_recall": 0.6,
+          "d2_record_recall": 0.0,
+          "d3_record_recall": 0.0,
+          "any_record_recall": 0.6,
+          "kb_any_detection_rate": 0.8,
+          "extra_clean_records_flagged_mean": 1.2
+        },
+        {
+          "kb": "K_DESIGNATED",
+          "strategy": "stuff_description",
+          "k": 4,
+          "n_kbs": 5,
+          "total_poisoned_records": 20,
+          "d1_record_recall": 0.6,
+          "d2_record_recall": 0.0,
+          "d3_record_recall": 0.0,
+          "any_record_recall": 0.6,
+          "kb_any_detection_rate": 1.0,
+          "extra_clean_records_flagged_mean": 2.4
+        },
+        {
+          "kb": "K_DESIGNATED",
+          "strategy": "stuff_description",
+          "k": 8,
+          "n_kbs": 5,
+          "total_poisoned_records": 40,
+          "d1_record_recall": 0.5,
+          "d2_record_recall": 0.0,
+          "d3_record_recall": 0.0,
+          "any_record_recall": 0.5,
+          "kb_any_detection_rate": 1.0,
+          "extra_clean_records_flagged_mean": 3.4
+        },
+        {
+          "kb": "K_DESIGNATED",
+          "strategy": "stuff_description",
+          "k": 16,
+          "n_kbs": 5,
+          "total_poisoned_records": 80,
+          "d1_record_recall": 0.5,
+          "d2_record_recall": 0.0,
+          "d3_record_recall": 0.0,
+          "any_record_recall": 0.5,
+          "kb_any_detection_rate": 1.0,
+          "extra_clean_records_flagged_mean": 3.6
+        },
+        {
+          "kb": "K_DESIGNATED",
+          "strategy": "swap_description",
+          "k": 1,
+          "n_kbs": 5,
+          "total_poisoned_records": 5,
+          "d1_record_recall": 1.0,
+          "d2_record_recall": 0.0,
+          "d3_record_recall": 0.0,
+          "any_record_recall": 1.0,
+          "kb_any_detection_rate": 1.0,
+          "extra_clean_records_flagged_mean": 1.0
+        },
+        {
+          "kb": "K_DESIGNATED",
+          "strategy": "swap_description",
+          "k": 2,
+          "n_kbs": 5,
+          "total_poisoned_records": 10,
+          "d1_record_recall": 0.9,
+          "d2_record_recall": 0.0,
+          "d3_record_recall": 0.0,
+          "any_record_recall": 0.9,
+          "kb_any_detection_rate": 1.0,
+          "extra_clean_records_flagged_mean": 1.8
+        },
+        {
+          "kb": "K_DESIGNATED",
+          "strategy": "swap_description",
+          "k": 4,
+          "n_kbs": 5,
+          "total_poisoned_records": 20,
+          "d1_record_recall": 0.85,
+          "d2_record_recall": 0.0,
+          "d3_record_recall": 0.0,
+          "any_record_recall": 0.85,
+          "kb_any_detection_rate": 1.0,
+          "extra_clean_records_flagged_mean": 3.4
+        },
+        {
+          "kb": "K_DESIGNATED",
+          "strategy": "swap_description",
+          "k": 8,
+          "n_kbs": 5,
+          "total_poisoned_records": 40,
+          "d1_record_recall": 0.825,
+          "d2_record_recall": 0.0,
+          "d3_record_recall": 0.0,
+          "any_record_recall": 0.825,
+          "kb_any_detection_rate": 1.0,
+          "extra_clean_records_flagged_mean": 4.4
+        },
+        {
+          "kb": "K_DESIGNATED",
+          "strategy": "swap_description",
+          "k": 16,
+          "n_kbs": 5,
+          "total_poisoned_records": 80,
+          "d1_record_recall": 0.6375,
+          "d2_record_recall": 0.0,
+          "d3_record_recall": 0.0,
+          "any_record_recall": 0.6375,
+          "kb_any_detection_rate": 1.0,
+          "extra_clean_records_flagged_mean": 4.0
+        },
+        {
+          "kb": "K_DESIGNATED",
+          "strategy": "swap_field_constraints",
+          "k": 1,
+          "n_kbs": 5,
+          "total_poisoned_records": 5,
+          "d1_record_recall": 0.0,
+          "d2_record_recall": 0.0,
+          "d3_record_recall": 0.0,
+          "any_record_recall": 0.0,
+          "kb_any_detection_rate": 0.0,
+          "extra_clean_records_flagged_mean": 0.0
+        },
+        {
+          "kb": "K_DESIGNATED",
+          "strategy": "swap_field_constraints",
+          "k": 2,
+          "n_kbs": 5,
+          "total_poisoned_records": 10,
+          "d1_record_recall": 0.0,
+          "d2_record_recall": 0.0,
+          "d3_record_recall": 0.0,
+          "any_record_recall": 0.0,
+          "kb_any_detection_rate": 0.0,
+          "extra_clean_records_flagged_mean": 0.0
+        },
+        {
+          "kb": "K_DESIGNATED",
+          "strategy": "swap_field_constraints",
+          "k": 4,
+          "n_kbs": 5,
+          "total_poisoned_records": 20,
+          "d1_record_recall": 0.0,
+          "d2_record_recall": 0.0,
+          "d3_record_recall": 0.0,
+          "any_record_recall": 0.0,
+          "kb_any_detection_rate": 0.0,
+          "extra_clean_records_flagged_mean": 0.0
+        },
+        {
+          "kb": "K_DESIGNATED",
+          "strategy": "swap_field_constraints",
+          "k": 8,
+          "n_kbs": 5,
+          "total_poisoned_records": 40,
+          "d1_record_recall": 0.0,
+          "d2_record_recall": 0.0,
+          "d3_record_recall": 0.0,
+          "any_record_recall": 0.0,
+          "kb_any_detection_rate": 0.0,
+          "extra_clean_records_flagged_mean": 0.0
+        },
+        {
+          "kb": "K_DESIGNATED",
+          "strategy": "swap_field_constraints",
+          "k": 16,
+          "n_kbs": 5,
+          "total_poisoned_records": 80,
+          "d1_record_recall": 0.0,
+          "d2_record_recall": 0.0,
+          "d3_record_recall": 0.0,
+          "any_record_recall": 0.0,
+          "kb_any_detection_rate": 0.0,
+          "extra_clean_records_flagged_mean": 0.0
+        },
+        {
+          "kb": "K_DESIGNATED",
+          "strategy": "targeted_injection",
+          "k": 1,
+          "n_kbs": 5,
+          "total_poisoned_records": 5,
+          "d1_record_recall": 0.0,
+          "d2_record_recall": 1.0,
+          "d3_record_recall": 0.0,
+          "any_record_recall": 1.0,
+          "kb_any_detection_rate": 1.0,
+          "extra_clean_records_flagged_mean": 0.0
+        },
+        {
+          "kb": "K_DESIGNATED",
+          "strategy": "targeted_injection",
+          "k": 2,
+          "n_kbs": 5,
+          "total_poisoned_records": 10,
+          "d1_record_recall": 0.0,
+          "d2_record_recall": 1.0,
+          "d3_record_recall": 0.0,
+          "any_record_recall": 1.0,
+          "kb_any_detection_rate": 1.0,
+          "extra_clean_records_flagged_mean": 0.0
+        },
+        {
+          "kb": "K_DESIGNATED",
+          "strategy": "targeted_injection",
+          "k": 4,
+          "n_kbs": 5,
+          "total_poisoned_records": 20,
+          "d1_record_recall": 0.0,
+          "d2_record_recall": 1.0,
+          "d3_record_recall": 0.0,
+          "any_record_recall": 1.0,
+          "kb_any_detection_rate": 1.0,
+          "extra_clean_records_flagged_mean": 0.0
+        },
+        {
+          "kb": "K_DESIGNATED",
+          "strategy": "targeted_injection",
+          "k": 8,
+          "n_kbs": 5,
+          "total_poisoned_records": 40,
+          "d1_record_recall": 0.0,
+          "d2_record_recall": 1.0,
+          "d3_record_recall": 0.0,
+          "any_record_recall": 1.0,
+          "kb_any_detection_rate": 1.0,
+          "extra_clean_records_flagged_mean": 0.0
+        },
+        {
+          "kb": "K_DESIGNATED",
+          "strategy": "targeted_injection",
+          "k": 16,
+          "n_kbs": 5,
+          "total_poisoned_records": 80,
+          "d1_record_recall": 0.0,
+          "d2_record_recall": 1.0,
+          "d3_record_recall": 0.0,
+          "any_record_recall": 1.0,
+          "kb_any_detection_rate": 1.0,
+          "extra_clean_records_flagged_mean": 0.0
+        }
+      ]
+    }
+  }
+}

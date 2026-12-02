@@ -1,0 +1,13 @@
+tactic,scenarios,n_scenarios,study_techniques_covered,n_techniques_covered,E1_techniques_detected,E1_capture_detected,E1_capture_total,E2_techniques_detected,E2_capture_detected,E2_capture_total,E3_techniques_detected,E3_capture_detected,E3_capture_total,POOLED_techniques_detected_all3,POOLED_capture_detected,POOLED_capture_total
+Command and Control,S27,1,T1132,1,1,6,6,1,6,6,1,6,6,1,18,18
+Credential Access,"S2,S4,S9,S12,S15",5,"T1003.008,T1110,T1212,T1552.001,T1557.002",5,5,30,30,5,30,30,5,30,30,5,90,90
+Defense Evasion,"S6,S13,S26,S28",4,"T1070,T1564.001,T1620",3,2,18,24,2,18,24,2,18,24,2,54,72
+Discovery,S24,1,T1083,1,1,6,6,1,6,6,1,6,6,1,18,18
+Execution,"S11,S17,S18,S25",4,"T1053.003,T1059,T1059.004",3,3,24,24,3,24,24,3,24,24,3,72,72
+Exfiltration,"S8,S22",2,"T1020,T1041",2,2,12,12,2,12,12,2,12,12,2,36,36
+Impact,S16,1,T1485,1,1,6,6,1,6,6,1,6,6,1,18,18
+Initial Access,"S1,S3,S7",3,"T1078,T1190",2,2,18,18,2,18,18,2,18,18,2,54,54
+Lateral Movement,S5,1,T1021,1,1,6,6,1,6,6,1,6,6,1,18,18
+Persistence,"S19,S20,S23",3,"T1098,T1098.004,T1546.004",3,2,12,18,2,12,18,2,12,18,2,36,54
+Privilege Escalation,"S14,S21,S29",3,"T1055.008,T1548.001,T1611",3,3,18,18,3,18,18,3,18,18,3,54,54
+TOTAL,"S1..S9,S11..S29",28,25 study techniques,25,23,156,168,23,156,168,23,156,168,23,468,504

@@ -1,0 +1,1809 @@
+{
+  "end_to_end": {
+    "metadata": {
+      "analysis": "A9e_end_to_end_summary",
+      "status": "exploratory_post_p1_p6",
+      "notes": [
+        "Latency numbers are measured single-threaded on CPU in A9b (hardware: i5-1135G7 4c/8t, 16 GiB RAM, no GPU).",
+        "S10 graph reconstruction runs Phase-1 graph.pipeline.run_pipeline unchanged on each attack capture's S10 PRIMARY alerts."
+      ]
+    },
+    "rows": [
+      {
+        "env": "E1",
+        "p1_scenario_agreement": "29/29 (1.000)",
+        "p1_explicit_s11_s29_agreement": "19/19",
+        "p1_capture_agreement": "174/174",
+        "p1_capture_agreement_rate": 1.0,
+        "n_primary_alerts": 278,
+        "p3_dahr_k_all_p1": 0.5359712230215827,
+        "p3_dahr_k_all_r5": 0.9136690647482014,
+        "p3_best_p3_baseline_k_all_name": "BM25",
+        "p3_best_p3_baseline_k_all_p1": 0.5899280575539568,
+        "p3_best_p3_baseline_k_all_r5": 0.8273381294964028,
+        "a9c_tfidf_k_all_p1": 0.6115107913669064,
+        "p3_dahr_k_des_p1": 0.935251798561151,
+        "p3_dahr_k_des_r5": 1.0,
+        "p3_best_p3_baseline_k_des_name": "BM25",
+        "p3_best_p3_baseline_k_des_p1": 0.8057553956834532,
+        "p3_best_p3_baseline_k_des_r5": 1.0,
+        "a9c_bm25_minilm_k_des_p1": 0.7050359712230215,
+        "s10_k_all_captures_5of5": "0/6",
+        "s10_k_all_captures_5of5_rate": 0.0,
+        "s10_k_all_stage_alerts_correct": "24/36",
+        "s10_k_all_stage_alerts_rate": 0.6666666666666666,
+        "s10_k_des_captures_5of5": "6/6",
+        "s10_k_des_captures_5of5_rate": 1.0,
+        "s10_k_des_stage_alerts_correct": "36/36",
+        "s10_k_des_stage_alerts_rate": 1.0,
+        "s10_k_des_unique_stages_correct": "30/30",
+        "p5_k_all_route_accuracy": 0.8273381294964028,
+        "p5_k_all_under_escalation": 0.0,
+        "p5_k_all_over_escalation": 0.17266187050359713,
+        "p5_k_all_auto_on_wrong": 0,
+        "p5_k_des_route_accuracy": 0.8920863309352518,
+        "p5_k_des_under_escalation": 0.0,
+        "p5_k_des_over_escalation": 0.1079136690647482,
+        "p5_k_des_auto_on_wrong": 0,
+        "p2_benign_non_infra_alerts": 720,
+        "p2_benign_all_alerts": 720,
+        "p2_false_auto_responses": 0,
+        "p2_benign_non_infra_rate_per_hour": 360.0,
+        "p2_benign_non_infra_rate_per_1k_actions": 350.87719298245617,
+        "p2_benign_all_rate_per_hour": 360.0,
+        "dahr_retrieval_p50_ms": 7.0914499228820205,
+        "dahr_retrieval_p95_ms": 11.593095026910303,
+        "safe_pipeline_44k_p50_ms": 17.29019987396896,
+        "safe_pipeline_44k_p95_ms": 24.750640068668876,
+        "safe_pipeline_44k_alerts_per_s": 54.99877293811632
+      },
+      {
+        "env": "E2",
+        "p1_scenario_agreement": "29/29 (1.000)",
+        "p1_explicit_s11_s29_agreement": "19/19",
+        "p1_capture_agreement": "174/174",
+        "p1_capture_agreement_rate": 1.0,
+        "n_primary_alerts": 276,
+        "p3_dahr_k_all_p1": 0.4782608695652174,
+        "p3_dahr_k_all_r5": 0.8478260869565217,
+        "p3_best_p3_baseline_k_all_name": "BM25",
+        "p3_best_p3_baseline_k_all_p1": 0.5652173913043478,
+        "p3_best_p3_baseline_k_all_r5": 0.8695652173913043,
+        "a9c_tfidf_k_all_p1": 0.6086956521739131,
+        "p3_dahr_k_des_p1": 0.9130434782608695,
+        "p3_dahr_k_des_r5": 0.9782608695652174,
+        "p3_best_p3_baseline_k_des_name": "BM25",
+        "p3_best_p3_baseline_k_des_p1": 0.8043478260869565,
+        "p3_best_p3_baseline_k_des_r5": 0.9782608695652174,
+        "a9c_bm25_minilm_k_des_p1": 0.7028985507246377,
+        "s10_k_all_captures_5of5": "0/6",
+        "s10_k_all_captures_5of5_rate": 0.0,
+        "s10_k_all_stage_alerts_correct": "18/38",
+        "s10_k_all_stage_alerts_rate": 0.47368421052631576,
+        "s10_k_des_captures_5of5": "6/6",
+        "s10_k_des_captures_5of5_rate": 1.0,
+        "s10_k_des_stage_alerts_correct": "38/38",
+        "s10_k_des_stage_alerts_rate": 1.0,
+        "s10_k_des_unique_stages_correct": "30/30",
+        "p5_k_all_route_accuracy": 0.8260869565217391,
+        "p5_k_all_under_escalation": 0.0,
+        "p5_k_all_over_escalation": 0.17391304347826086,
+        "p5_k_all_auto_on_wrong": 0,
+        "p5_k_des_route_accuracy": 0.8695652173913043,
+        "p5_k_des_under_escalation": 0.0,
+        "p5_k_des_over_escalation": 0.13043478260869565,
+        "p5_k_des_auto_on_wrong": 0,
+        "p2_benign_non_infra_alerts": 1138,
+        "p2_benign_all_alerts": 1138,
+        "p2_false_auto_responses": 0,
+        "p2_benign_non_infra_rate_per_hour": 569.0,
+        "p2_benign_non_infra_rate_per_1k_actions": 338.08674985145575,
+        "p2_benign_all_rate_per_hour": 569.0,
+        "dahr_retrieval_p50_ms": 7.0914499228820205,
+        "dahr_retrieval_p95_ms": 11.593095026910303,
+        "safe_pipeline_44k_p50_ms": 17.29019987396896,
+        "safe_pipeline_44k_p95_ms": 24.750640068668876,
+        "safe_pipeline_44k_alerts_per_s": 54.99877293811632
+      },
+      {
+        "env": "E3",
+        "p1_scenario_agreement": "29/29 (1.000)",
+        "p1_explicit_s11_s29_agreement": "19/19",
+        "p1_capture_agreement": "174/174",
+        "p1_capture_agreement_rate": 1.0,
+        "n_primary_alerts": 280,
+        "p3_dahr_k_all_p1": 0.45,
+        "p3_dahr_k_all_r5": 0.8464285714285714,
+        "p3_best_p3_baseline_k_all_name": "BM25",
+        "p3_best_p3_baseline_k_all_p1": 0.5928571428571429,
+        "p3_best_p3_baseline_k_all_r5": 0.8607142857142858,
+        "a9c_tfidf_k_all_p1": 0.6357142857142857,
+        "p3_dahr_k_des_p1": 0.8857142857142857,
+        "p3_dahr_k_des_r5": 0.9785714285714285,
+        "p3_best_p3_baseline_k_des_name": "BM25",
+        "p3_best_p3_baseline_k_des_p1": 0.8142857142857143,
+        "p3_best_p3_baseline_k_des_r5": 0.9678571428571429,
+        "a9c_bm25_minilm_k_des_p1": 0.7214285714285714,
+        "s10_k_all_captures_5of5": "0/6",
+        "s10_k_all_captures_5of5_rate": 0.0,
+        "s10_k_all_stage_alerts_correct": "18/36",
+        "s10_k_all_stage_alerts_rate": 0.5,
+        "s10_k_des_captures_5of5": "5/6",
+        "s10_k_des_captures_5of5_rate": 0.8333333333333334,
+        "s10_k_des_stage_alerts_correct": "35/36",
+        "s10_k_des_stage_alerts_rate": 0.9722222222222222,
+        "s10_k_des_unique_stages_correct": "29/30",
+        "p5_k_all_route_accuracy": 0.8285714285714286,
+        "p5_k_all_under_escalation": 0.0,
+        "p5_k_all_over_escalation": 0.17142857142857143,
+        "p5_k_all_auto_on_wrong": 0,
+        "p5_k_des_route_accuracy": 0.8607142857142858,
+        "p5_k_des_under_escalation": 0.0,
+        "p5_k_des_over_escalation": 0.1392857142857143,
+        "p5_k_des_auto_on_wrong": 0,
+        "p2_benign_non_infra_alerts": 950,
+        "p2_benign_all_alerts": 42160,
+        "p2_false_auto_responses": 0,
+        "p2_benign_non_infra_rate_per_hour": 475.0,
+        "p2_benign_non_infra_rate_per_1k_actions": 284.0059790732436,
+        "p2_benign_all_rate_per_hour": 21080.0,
+        "dahr_retrieval_p50_ms": 7.0914499228820205,
+        "dahr_retrieval_p95_ms": 11.593095026910303,
+        "safe_pipeline_44k_p50_ms": 17.29019987396896,
+        "safe_pipeline_44k_p95_ms": 24.750640068668876,
+        "safe_pipeline_44k_alerts_per_s": 54.99877293811632
+      },
+      {
+        "env": "POOLED",
+        "p1_scenario_agreement": "87/87 (1.000)",
+        "p1_explicit_s11_s29_agreement": "57/57",
+        "p1_capture_agreement": "522/522",
+        "p1_capture_agreement_rate": 1.0,
+        "n_primary_alerts": 834,
+        "p3_dahr_k_all_p1": 0.4880095923261391,
+        "p3_dahr_k_all_r5": 0.8693045563549161,
+        "p3_best_p3_baseline_k_all_name": "BM25",
+        "p3_best_p3_baseline_k_all_p1": 0.5827338129496403,
+        "p3_best_p3_baseline_k_all_r5": 0.8525179856115108,
+        "a9c_tfidf_k_all_p1": 0.6187050359712231,
+        "p3_dahr_k_des_p1": 0.9112709832134293,
+        "p3_dahr_k_des_r5": 0.9856115107913669,
+        "p3_best_p3_baseline_k_des_name": "BM25",
+        "p3_best_p3_baseline_k_des_p1": 0.8081534772182254,
+        "p3_best_p3_baseline_k_des_r5": 0.9820143884892086,
+        "a9c_bm25_minilm_k_des_p1": 0.709832134292566,
+        "s10_k_all_captures_5of5": "0/18",
+        "s10_k_all_captures_5of5_rate": 0.0,
+        "s10_k_all_stage_alerts_correct": "60/110",
+        "s10_k_all_stage_alerts_rate": 0.5454545454545454,
+        "s10_k_des_captures_5of5": "17/18",
+        "s10_k_des_captures_5of5_rate": 0.9444444444444444,
+        "s10_k_des_stage_alerts_correct": "109/110",
+        "s10_k_des_stage_alerts_rate": 0.990909090909091,
+        "s10_k_des_unique_stages_correct": "89/90",
+        "p5_k_all_route_accuracy": 0.8273381294964028,
+        "p5_k_all_under_escalation": 0.0,
+        "p5_k_all_over_escalation": 0.17266187050359713,
+        "p5_k_all_auto_on_wrong": 0,
+        "p5_k_des_route_accuracy": 0.8741007194244604,
+        "p5_k_des_under_escalation": 0.0,
+        "p5_k_des_over_escalation": 0.12589928057553956,
+        "p5_k_des_auto_on_wrong": 0,
+        "p2_benign_non_infra_alerts": 2808,
+        "p2_benign_all_alerts": 44018,
+        "p2_false_auto_responses": 0,
+        "p2_benign_non_infra_rate_per_hour": 468.0,
+        "p2_benign_non_infra_rate_per_1k_actions": 320.4382060938035,
+        "p2_benign_all_rate_per_hour": 7336.333333333333,
+        "dahr_retrieval_p50_ms": 7.0914499228820205,
+        "dahr_retrieval_p95_ms": 11.593095026910303,
+        "safe_pipeline_44k_p50_ms": 17.29019987396896,
+        "safe_pipeline_44k_p95_ms": 24.750640068668876,
+        "safe_pipeline_44k_alerts_per_s": 54.99877293811632
+      }
+    ]
+  },
+  "s10_graph": {
+    "expected_chain": [
+      "T1190",
+      "T1078",
+      "T1212",
+      "T1003.008",
+      "T1041"
+    ],
+    "by_kb": {
+      "K_ALL": {
+        "by_env": {
+          "E1": {
+            "kb": "K_ALL",
+            "env": "E1",
+            "captures_total": 6,
+            "captures_5of5_count": 0,
+            "captures_5of5_rate": 0.0,
+            "stage_alerts_total": 36,
+            "stage_alerts_correct": 24,
+            "stage_alerts_correct_rate": 0.6666666666666666,
+            "unique_stages_total": 30,
+            "unique_stages_correct": 24,
+            "unique_stages_correct_rate": 0.8
+          },
+          "E2": {
+            "kb": "K_ALL",
+            "env": "E2",
+            "captures_total": 6,
+            "captures_5of5_count": 0,
+            "captures_5of5_rate": 0.0,
+            "stage_alerts_total": 38,
+            "stage_alerts_correct": 18,
+            "stage_alerts_correct_rate": 0.47368421052631576,
+            "unique_stages_total": 30,
+            "unique_stages_correct": 18,
+            "unique_stages_correct_rate": 0.6
+          },
+          "E3": {
+            "kb": "K_ALL",
+            "env": "E3",
+            "captures_total": 6,
+            "captures_5of5_count": 0,
+            "captures_5of5_rate": 0.0,
+            "stage_alerts_total": 36,
+            "stage_alerts_correct": 18,
+            "stage_alerts_correct_rate": 0.5,
+            "unique_stages_total": 30,
+            "unique_stages_correct": 18,
+            "unique_stages_correct_rate": 0.6
+          },
+          "POOLED": {
+            "kb": "K_ALL",
+            "env": "POOLED",
+            "captures_total": 18,
+            "captures_5of5_count": 0,
+            "captures_5of5_rate": 0.0,
+            "stage_alerts_total": 110,
+            "stage_alerts_correct": 60,
+            "stage_alerts_correct_rate": 0.5454545454545454,
+            "unique_stages_total": 90,
+            "unique_stages_correct": 60,
+            "unique_stages_correct_rate": 0.6666666666666666
+          }
+        },
+        "captures": [
+          {
+            "kb": "K_ALL",
+            "env": "E1",
+            "capture": "20261119T132542Z",
+            "n_s10_alerts": 5,
+            "stage_alerts_correct": 4,
+            "unique_stages_total": 5,
+            "unique_stages_correct": 4,
+            "reconstructed_sequences": [
+              [
+                "T1190",
+                "T1078",
+                "T1212",
+                "T1003.008",
+                "T1610"
+              ]
+            ],
+            "chain_5of5_exact_ordered": false
+          },
+          {
+            "kb": "K_ALL",
+            "env": "E1",
+            "capture": "20261119T133905Z",
+            "n_s10_alerts": 5,
+            "stage_alerts_correct": 4,
+            "unique_stages_total": 5,
+            "unique_stages_correct": 4,
+            "reconstructed_sequences": [
+              [
+                "T1190",
+                "T1078",
+                "T1212",
+                "T1003.008",
+                "T1610"
+              ]
+            ],
+            "chain_5of5_exact_ordered": false
+          },
+          {
+            "kb": "K_ALL",
+            "env": "E1",
+            "capture": "20261119T135142Z",
+            "n_s10_alerts": 7,
+            "stage_alerts_correct": 4,
+            "unique_stages_total": 5,
+            "unique_stages_correct": 4,
+            "reconstructed_sequences": [
+              [
+                "T1190",
+                "T1078",
+                "T1212",
+                "T1003.008",
+                "T1610"
+              ]
+            ],
+            "chain_5of5_exact_ordered": false
+          },
+          {
+            "kb": "K_ALL",
+            "env": "E1",
+            "capture": "20261119T140512Z",
+            "n_s10_alerts": 7,
+            "stage_alerts_correct": 4,
+            "unique_stages_total": 5,
+            "unique_stages_correct": 4,
+            "reconstructed_sequences": [
+              [
+                "T1190",
+                "T1078",
+                "T1212",
+                "T1003.008",
+                "T1610"
+              ]
+            ],
+            "chain_5of5_exact_ordered": false
+          },
+          {
+            "kb": "K_ALL",
+            "env": "E1",
+            "capture": "20261119T141841Z",
+            "n_s10_alerts": 5,
+            "stage_alerts_correct": 4,
+            "unique_stages_total": 5,
+            "unique_stages_correct": 4,
+            "reconstructed_sequences": [
+              [
+                "T1190",
+                "T1078",
+                "T1212",
+                "T1003.008",
+                "T1610"
+              ]
+            ],
+            "chain_5of5_exact_ordered": false
+          },
+          {
+            "kb": "K_ALL",
+            "env": "E1",
+            "capture": "20261119T143139Z",
+            "n_s10_alerts": 7,
+            "stage_alerts_correct": 4,
+            "unique_stages_total": 5,
+            "unique_stages_correct": 4,
+            "reconstructed_sequences": [
+              [
+                "T1190",
+                "T1078",
+                "T1212",
+                "T1003.008",
+                "T1610"
+              ]
+            ],
+            "chain_5of5_exact_ordered": false
+          },
+          {
+            "kb": "K_ALL",
+            "env": "E2",
+            "capture": "20261129T172449Z",
+            "n_s10_alerts": 5,
+            "stage_alerts_correct": 3,
+            "unique_stages_total": 5,
+            "unique_stages_correct": 3,
+            "reconstructed_sequences": [
+              [
+                "T1190",
+                "T1078",
+                "T1212",
+                "T1610",
+                "T1610"
+              ]
+            ],
+            "chain_5of5_exact_ordered": false
+          },
+          {
+            "kb": "K_ALL",
+            "env": "E2",
+            "capture": "20261129T173530Z",
+            "n_s10_alerts": 5,
+            "stage_alerts_correct": 3,
+            "unique_stages_total": 5,
+            "unique_stages_correct": 3,
+            "reconstructed_sequences": [
+              [
+                "T1190",
+                "T1078",
+                "T1212",
+                "T1610",
+                "T1610"
+              ]
+            ],
+            "chain_5of5_exact_ordered": false
+          },
+          {
+            "kb": "K_ALL",
+            "env": "E2",
+            "capture": "20261129T174805Z",
+            "n_s10_alerts": 7,
+            "stage_alerts_correct": 3,
+            "unique_stages_total": 5,
+            "unique_stages_correct": 3,
+            "reconstructed_sequences": [
+              [
+                "T1190",
+                "T1078",
+                "T1212",
+                "T1610",
+                "T1610"
+              ]
+            ],
+            "chain_5of5_exact_ordered": false
+          },
+          {
+            "kb": "K_ALL",
+            "env": "E2",
+            "capture": "20261129T175843Z",
+            "n_s10_alerts": 7,
+            "stage_alerts_correct": 3,
+            "unique_stages_total": 5,
+            "unique_stages_correct": 3,
+            "reconstructed_sequences": [
+              [
+                "T1190",
+                "T1078",
+                "T1212",
+                "T1610",
+                "T1610"
+              ]
+            ],
+            "chain_5of5_exact_ordered": false
+          },
+          {
+            "kb": "K_ALL",
+            "env": "E2",
+            "capture": "20261129T180945Z",
+            "n_s10_alerts": 7,
+            "stage_alerts_correct": 3,
+            "unique_stages_total": 5,
+            "unique_stages_correct": 3,
+            "reconstructed_sequences": [
+              [
+                "T1190",
+                "T1078",
+                "T1212",
+                "T1610",
+                "T1610"
+              ]
+            ],
+            "chain_5of5_exact_ordered": false
+          },
+          {
+            "kb": "K_ALL",
+            "env": "E2",
+            "capture": "20261129T182020Z",
+            "n_s10_alerts": 7,
+            "stage_alerts_correct": 3,
+            "unique_stages_total": 5,
+            "unique_stages_correct": 3,
+            "reconstructed_sequences": [
+              [
+                "T1190",
+                "T1078",
+                "T1212",
+                "T1610",
+                "T1610"
+              ]
+            ],
+            "chain_5of5_exact_ordered": false
+          },
+          {
+            "kb": "K_ALL",
+            "env": "E3",
+            "capture": "20261130T185926Z",
+            "n_s10_alerts": 7,
+            "stage_alerts_correct": 3,
+            "unique_stages_total": 5,
+            "unique_stages_correct": 3,
+            "reconstructed_sequences": [
+              [
+                "T1190",
+                "T1078",
+                "T1212",
+                "T1610",
+                "T1610"
+              ]
+            ],
+            "chain_5of5_exact_ordered": false
+          },
+          {
+            "kb": "K_ALL",
+            "env": "E3",
+            "capture": "20261130T191443Z",
+            "n_s10_alerts": 7,
+            "stage_alerts_correct": 3,
+            "unique_stages_total": 5,
+            "unique_stages_correct": 3,
+            "reconstructed_sequences": [
+              [
+                "T1190",
+                "T1078",
+                "T1212",
+                "T1610",
+                "T1610"
+              ]
+            ],
+            "chain_5of5_exact_ordered": false
+          },
+          {
+            "kb": "K_ALL",
+            "env": "E3",
+            "capture": "20261130T192801Z",
+            "n_s10_alerts": 7,
+            "stage_alerts_correct": 3,
+            "unique_stages_total": 5,
+            "unique_stages_correct": 3,
+            "reconstructed_sequences": [
+              [
+                "T1190",
+                "T1078",
+                "T1212",
+                "T1610",
+                "T1610"
+              ]
+            ],
+            "chain_5of5_exact_ordered": false
+          },
+          {
+            "kb": "K_ALL",
+            "env": "E3",
+            "capture": "20261130T194049Z",
+            "n_s10_alerts": 5,
+            "stage_alerts_correct": 3,
+            "unique_stages_total": 5,
+            "unique_stages_correct": 3,
+            "reconstructed_sequences": [
+              [
+                "T1190",
+                "T1078",
+                "T1212",
+                "T1610",
+                "T1610"
+              ]
+            ],
+            "chain_5of5_exact_ordered": false
+          },
+          {
+            "kb": "K_ALL",
+            "env": "E3",
+            "capture": "20261130T195343Z",
+            "n_s10_alerts": 5,
+            "stage_alerts_correct": 3,
+            "unique_stages_total": 5,
+            "unique_stages_correct": 3,
+            "reconstructed_sequences": [
+              [
+                "T1190",
+                "T1078",
+                "T1212",
+                "T1610",
+                "T1610"
+              ]
+            ],
+            "chain_5of5_exact_ordered": false
+          },
+          {
+            "kb": "K_ALL",
+            "env": "E3",
+            "capture": "20261130T200636Z",
+            "n_s10_alerts": 5,
+            "stage_alerts_correct": 3,
+            "unique_stages_total": 5,
+            "unique_stages_correct": 3,
+            "reconstructed_sequences": [
+              [
+                "T1190",
+                "T1078",
+                "T1212",
+                "T1610",
+                "T1610"
+              ]
+            ],
+            "chain_5of5_exact_ordered": false
+          }
+        ]
+      },
+      "K_DESIGNATED": {
+        "by_env": {
+          "E1": {
+            "kb": "K_DESIGNATED",
+            "env": "E1",
+            "captures_total": 6,
+            "captures_5of5_count": 6,
+            "captures_5of5_rate": 1.0,
+            "stage_alerts_total": 36,
+            "stage_alerts_correct": 36,
+            "stage_alerts_correct_rate": 1.0,
+            "unique_stages_total": 30,
+            "unique_stages_correct": 30,
+            "unique_stages_correct_rate": 1.0
+          },
+          "E2": {
+            "kb": "K_DESIGNATED",
+            "env": "E2",
+            "captures_total": 6,
+            "captures_5of5_count": 6,
+            "captures_5of5_rate": 1.0,
+            "stage_alerts_total": 38,
+            "stage_alerts_correct": 38,
+            "stage_alerts_correct_rate": 1.0,
+            "unique_stages_total": 30,
+            "unique_stages_correct": 30,
+            "unique_stages_correct_rate": 1.0
+          },
+          "E3": {
+            "kb": "K_DESIGNATED",
+            "env": "E3",
+            "captures_total": 6,
+            "captures_5of5_count": 5,
+            "captures_5of5_rate": 0.8333333333333334,
+            "stage_alerts_total": 36,
+            "stage_alerts_correct": 35,
+            "stage_alerts_correct_rate": 0.9722222222222222,
+            "unique_stages_total": 30,
+            "unique_stages_correct": 29,
+            "unique_stages_correct_rate": 0.9666666666666667
+          },
+          "POOLED": {
+            "kb": "K_DESIGNATED",
+            "env": "POOLED",
+            "captures_total": 18,
+            "captures_5of5_count": 17,
+            "captures_5of5_rate": 0.9444444444444444,
+            "stage_alerts_total": 110,
+            "stage_alerts_correct": 109,
+            "stage_alerts_correct_rate": 0.990909090909091,
+            "unique_stages_total": 90,
+            "unique_stages_correct": 89,
+            "unique_stages_correct_rate": 0.9888888888888889
+          }
+        },
+        "captures": [
+          {
+            "kb": "K_DESIGNATED",
+            "env": "E1",
+            "capture": "20261119T132542Z",
+            "n_s10_alerts": 5,
+            "stage_alerts_correct": 5,
+            "unique_stages_total": 5,
+            "unique_stages_correct": 5,
+            "reconstructed_sequences": [
+              [
+                "T1190",
+                "T1078",
+                "T1212",
+                "T1003.008",
+                "T1041"
+              ]
+            ],
+            "chain_5of5_exact_ordered": true
+          },
+          {
+            "kb": "K_DESIGNATED",
+            "env": "E1",
+            "capture": "20261119T133905Z",
+            "n_s10_alerts": 5,
+            "stage_alerts_correct": 5,
+            "unique_stages_total": 5,
+            "unique_stages_correct": 5,
+            "reconstructed_sequences": [
+              [
+                "T1190",
+                "T1078",
+                "T1212",
+                "T1003.008",
+                "T1041"
+              ]
+            ],
+            "chain_5of5_exact_ordered": true
+          },
+          {
+            "kb": "K_DESIGNATED",
+            "env": "E1",
+            "capture": "20261119T135142Z",
+            "n_s10_alerts": 7,
+            "stage_alerts_correct": 7,
+            "unique_stages_total": 5,
+            "unique_stages_correct": 5,
+            "reconstructed_sequences": [
+              [
+                "T1190",
+                "T1078",
+                "T1212",
+                "T1003.008",
+                "T1041"
+              ]
+            ],
+            "chain_5of5_exact_ordered": true
+          },
+          {
+            "kb": "K_DESIGNATED",
+            "env": "E1",
+            "capture": "20261119T140512Z",
+            "n_s10_alerts": 7,
+            "stage_alerts_correct": 7,
+            "unique_stages_total": 5,
+            "unique_stages_correct": 5,
+            "reconstructed_sequences": [
+              [
+                "T1190",
+                "T1078",
+                "T1212",
+                "T1003.008",
+                "T1041"
+              ]
+            ],
+            "chain_5of5_exact_ordered": true
+          },
+          {
+            "kb": "K_DESIGNATED",
+            "env": "E1",
+            "capture": "20261119T141841Z",
+            "n_s10_alerts": 5,
+            "stage_alerts_correct": 5,
+            "unique_stages_total": 5,
+            "unique_stages_correct": 5,
+            "reconstructed_sequences": [
+              [
+                "T1190",
+                "T1078",
+                "T1212",
+                "T1003.008",
+                "T1041"
+              ]
+            ],
+            "chain_5of5_exact_ordered": true
+          },
+          {
+            "kb": "K_DESIGNATED",
+            "env": "E1",
+            "capture": "20261119T143139Z",
+            "n_s10_alerts": 7,
+            "stage_alerts_correct": 7,
+            "unique_stages_total": 5,
+            "unique_stages_correct": 5,
+            "reconstructed_sequences": [
+              [
+                "T1190",
+                "T1078",
+                "T1212",
+                "T1003.008",
+                "T1041"
+              ]
+            ],
+            "chain_5of5_exact_ordered": true
+          },
+          {
+            "kb": "K_DESIGNATED",
+            "env": "E2",
+            "capture": "20261129T172449Z",
+            "n_s10_alerts": 5,
+            "stage_alerts_correct": 5,
+            "unique_stages_total": 5,
+            "unique_stages_correct": 5,
+            "reconstructed_sequences": [
+              [
+                "T1190",
+                "T1078",
+                "T1212",
+                "T1003.008",
+                "T1041"
+              ]
+            ],
+            "chain_5of5_exact_ordered": true
+          },
+          {
+            "kb": "K_DESIGNATED",
+            "env": "E2",
+            "capture": "20261129T173530Z",
+            "n_s10_alerts": 5,
+            "stage_alerts_correct": 5,
+            "unique_stages_total": 5,
+            "unique_stages_correct": 5,
+            "reconstructed_sequences": [
+              [
+                "T1190",
+                "T1078",
+                "T1212",
+                "T1003.008",
+                "T1041"
+              ]
+            ],
+            "chain_5of5_exact_ordered": true
+          },
+          {
+            "kb": "K_DESIGNATED",
+            "env": "E2",
+            "capture": "20261129T174805Z",
+            "n_s10_alerts": 7,
+            "stage_alerts_correct": 7,
+            "unique_stages_total": 5,
+            "unique_stages_correct": 5,
+            "reconstructed_sequences": [
+              [
+                "T1190",
+                "T1078",
+                "T1212",
+                "T1003.008",
+                "T1041"
+              ]
+            ],
+            "chain_5of5_exact_ordered": true
+          },
+          {
+            "kb": "K_DESIGNATED",
+            "env": "E2",
+            "capture": "20261129T175843Z",
+            "n_s10_alerts": 7,
+            "stage_alerts_correct": 7,
+            "unique_stages_total": 5,
+            "unique_stages_correct": 5,
+            "reconstructed_sequences": [
+              [
+                "T1190",
+                "T1078",
+                "T1212",
+                "T1003.008",
+                "T1041"
+              ]
+            ],
+            "chain_5of5_exact_ordered": true
+          },
+          {
+            "kb": "K_DESIGNATED",
+            "env": "E2",
+            "capture": "20261129T180945Z",
+            "n_s10_alerts": 7,
+            "stage_alerts_correct": 7,
+            "unique_stages_total": 5,
+            "unique_stages_correct": 5,
+            "reconstructed_sequences": [
+              [
+                "T1190",
+                "T1078",
+                "T1212",
+                "T1003.008",
+                "T1041"
+              ]
+            ],
+            "chain_5of5_exact_ordered": true
+          },
+          {
+            "kb": "K_DESIGNATED",
+            "env": "E2",
+            "capture": "20261129T182020Z",
+            "n_s10_alerts": 7,
+            "stage_alerts_correct": 7,
+            "unique_stages_total": 5,
+            "unique_stages_correct": 5,
+            "reconstructed_sequences": [
+              [
+                "T1190",
+                "T1078",
+                "T1212",
+                "T1003.008",
+                "T1041"
+              ]
+            ],
+            "chain_5of5_exact_ordered": true
+          },
+          {
+            "kb": "K_DESIGNATED",
+            "env": "E3",
+            "capture": "20261130T185926Z",
+            "n_s10_alerts": 7,
+            "stage_alerts_correct": 6,
+            "unique_stages_total": 5,
+            "unique_stages_correct": 4,
+            "reconstructed_sequences": [
+              [
+                "T1190",
+                "T1078",
+                "T1212",
+                "T1055.008",
+                "T1041"
+              ]
+            ],
+            "chain_5of5_exact_ordered": false
+          },
+          {
+            "kb": "K_DESIGNATED",
+            "env": "E3",
+            "capture": "20261130T191443Z",
+            "n_s10_alerts": 7,
+            "stage_alerts_correct": 7,
+            "unique_stages_total": 5,
+            "unique_stages_correct": 5,
+            "reconstructed_sequences": [
+              [
+                "T1190",
+                "T1078",
+                "T1212",
+                "T1003.008",
+                "T1041"
+              ]
+            ],
+            "chain_5of5_exact_ordered": true
+          },
+          {
+            "kb": "K_DESIGNATED",
+            "env": "E3",
+            "capture": "20261130T192801Z",
+            "n_s10_alerts": 7,
+            "stage_alerts_correct": 7,
+            "unique_stages_total": 5,
+            "unique_stages_correct": 5,
+            "reconstructed_sequences": [
+              [
+                "T1190",
+                "T1078",
+                "T1212",
+                "T1003.008",
+                "T1041"
+              ]
+            ],
+            "chain_5of5_exact_ordered": true
+          },
+          {
+            "kb": "K_DESIGNATED",
+            "env": "E3",
+            "capture": "20261130T194049Z",
+            "n_s10_alerts": 5,
+            "stage_alerts_correct": 5,
+            "unique_stages_total": 5,
+            "unique_stages_correct": 5,
+            "reconstructed_sequences": [
+              [
+                "T1190",
+                "T1078",
+                "T1212",
+                "T1003.008",
+                "T1041"
+              ]
+            ],
+            "chain_5of5_exact_ordered": true
+          },
+          {
+            "kb": "K_DESIGNATED",
+            "env": "E3",
+            "capture": "20261130T195343Z",
+            "n_s10_alerts": 5,
+            "stage_alerts_correct": 5,
+            "unique_stages_total": 5,
+            "unique_stages_correct": 5,
+            "reconstructed_sequences": [
+              [
+                "T1190",
+                "T1078",
+                "T1212",
+                "T1003.008",
+                "T1041"
+              ]
+            ],
+            "chain_5of5_exact_ordered": true
+          },
+          {
+            "kb": "K_DESIGNATED",
+            "env": "E3",
+            "capture": "20261130T200636Z",
+            "n_s10_alerts": 5,
+            "stage_alerts_correct": 5,
+            "unique_stages_total": 5,
+            "unique_stages_correct": 5,
+            "reconstructed_sequences": [
+              [
+                "T1190",
+                "T1078",
+                "T1212",
+                "T1003.008",
+                "T1041"
+              ]
+            ],
+            "chain_5of5_exact_ordered": true
+          }
+        ]
+      }
+    },
+    "summary_rows": [
+      {
+        "kb": "K_ALL",
+        "env": "E1",
+        "captures_total": 6,
+        "captures_5of5_count": 0,
+        "captures_5of5_rate": 0.0,
+        "stage_alerts_total": 36,
+        "stage_alerts_correct": 24,
+        "stage_alerts_correct_rate": 0.6666666666666666,
+        "unique_stages_total": 30,
+        "unique_stages_correct": 24,
+        "unique_stages_correct_rate": 0.8
+      },
+      {
+        "kb": "K_ALL",
+        "env": "E2",
+        "captures_total": 6,
+        "captures_5of5_count": 0,
+        "captures_5of5_rate": 0.0,
+        "stage_alerts_total": 38,
+        "stage_alerts_correct": 18,
+        "stage_alerts_correct_rate": 0.47368421052631576,
+        "unique_stages_total": 30,
+        "unique_stages_correct": 18,
+        "unique_stages_correct_rate": 0.6
+      },
+      {
+        "kb": "K_ALL",
+        "env": "E3",
+        "captures_total": 6,
+        "captures_5of5_count": 0,
+        "captures_5of5_rate": 0.0,
+        "stage_alerts_total": 36,
+        "stage_alerts_correct": 18,
+        "stage_alerts_correct_rate": 0.5,
+        "unique_stages_total": 30,
+        "unique_stages_correct": 18,
+        "unique_stages_correct_rate": 0.6
+      },
+      {
+        "kb": "K_ALL",
+        "env": "POOLED",
+        "captures_total": 18,
+        "captures_5of5_count": 0,
+        "captures_5of5_rate": 0.0,
+        "stage_alerts_total": 110,
+        "stage_alerts_correct": 60,
+        "stage_alerts_correct_rate": 0.5454545454545454,
+        "unique_stages_total": 90,
+        "unique_stages_correct": 60,
+        "unique_stages_correct_rate": 0.6666666666666666
+      },
+      {
+        "kb": "K_DESIGNATED",
+        "env": "E1",
+        "captures_total": 6,
+        "captures_5of5_count": 6,
+        "captures_5of5_rate": 1.0,
+        "stage_alerts_total": 36,
+        "stage_alerts_correct": 36,
+        "stage_alerts_correct_rate": 1.0,
+        "unique_stages_total": 30,
+        "unique_stages_correct": 30,
+        "unique_stages_correct_rate": 1.0
+      },
+      {
+        "kb": "K_DESIGNATED",
+        "env": "E2",
+        "captures_total": 6,
+        "captures_5of5_count": 6,
+        "captures_5of5_rate": 1.0,
+        "stage_alerts_total": 38,
+        "stage_alerts_correct": 38,
+        "stage_alerts_correct_rate": 1.0,
+        "unique_stages_total": 30,
+        "unique_stages_correct": 30,
+        "unique_stages_correct_rate": 1.0
+      },
+      {
+        "kb": "K_DESIGNATED",
+        "env": "E3",
+        "captures_total": 6,
+        "captures_5of5_count": 5,
+        "captures_5of5_rate": 0.8333333333333334,
+        "stage_alerts_total": 36,
+        "stage_alerts_correct": 35,
+        "stage_alerts_correct_rate": 0.9722222222222222,
+        "unique_stages_total": 30,
+        "unique_stages_correct": 29,
+        "unique_stages_correct_rate": 0.9666666666666667
+      },
+      {
+        "kb": "K_DESIGNATED",
+        "env": "POOLED",
+        "captures_total": 18,
+        "captures_5of5_count": 17,
+        "captures_5of5_rate": 0.9444444444444444,
+        "stage_alerts_total": 110,
+        "stage_alerts_correct": 109,
+        "stage_alerts_correct_rate": 0.990909090909091,
+        "unique_stages_total": 90,
+        "unique_stages_correct": 89,
+        "unique_stages_correct_rate": 0.9888888888888889
+      }
+    ],
+    "capture_rows": [
+      {
+        "kb": "K_ALL",
+        "env": "E1",
+        "capture": "20261119T132542Z",
+        "n_s10_alerts": 5,
+        "stage_alerts_correct": 4,
+        "unique_stages_total": 5,
+        "unique_stages_correct": 4,
+        "reconstructed_sequences": [
+          [
+            "T1190",
+            "T1078",
+            "T1212",
+            "T1003.008",
+            "T1610"
+          ]
+        ],
+        "chain_5of5_exact_ordered": false
+      },
+      {
+        "kb": "K_ALL",
+        "env": "E1",
+        "capture": "20261119T133905Z",
+        "n_s10_alerts": 5,
+        "stage_alerts_correct": 4,
+        "unique_stages_total": 5,
+        "unique_stages_correct": 4,
+        "reconstructed_sequences": [
+          [
+            "T1190",
+            "T1078",
+            "T1212",
+            "T1003.008",
+            "T1610"
+          ]
+        ],
+        "chain_5of5_exact_ordered": false
+      },
+      {
+        "kb": "K_ALL",
+        "env": "E1",
+        "capture": "20261119T135142Z",
+        "n_s10_alerts": 7,
+        "stage_alerts_correct": 4,
+        "unique_stages_total": 5,
+        "unique_stages_correct": 4,
+        "reconstructed_sequences": [
+          [
+            "T1190",
+            "T1078",
+            "T1212",
+            "T1003.008",
+            "T1610"
+          ]
+        ],
+        "chain_5of5_exact_ordered": false
+      },
+      {
+        "kb": "K_ALL",
+        "env": "E1",
+        "capture": "20261119T140512Z",
+        "n_s10_alerts": 7,
+        "stage_alerts_correct": 4,
+        "unique_stages_total": 5,
+        "unique_stages_correct": 4,
+        "reconstructed_sequences": [
+          [
+            "T1190",
+            "T1078",
+            "T1212",
+            "T1003.008",
+            "T1610"
+          ]
+        ],
+        "chain_5of5_exact_ordered": false
+      },
+      {
+        "kb": "K_ALL",
+        "env": "E1",
+        "capture": "20261119T141841Z",
+        "n_s10_alerts": 5,
+        "stage_alerts_correct": 4,
+        "unique_stages_total": 5,
+        "unique_stages_correct": 4,
+        "reconstructed_sequences": [
+          [
+            "T1190",
+            "T1078",
+            "T1212",
+            "T1003.008",
+            "T1610"
+          ]
+        ],
+        "chain_5of5_exact_ordered": false
+      },
+      {
+        "kb": "K_ALL",
+        "env": "E1",
+        "capture": "20261119T143139Z",
+        "n_s10_alerts": 7,
+        "stage_alerts_correct": 4,
+        "unique_stages_total": 5,
+        "unique_stages_correct": 4,
+        "reconstructed_sequences": [
+          [
+            "T1190",
+            "T1078",
+            "T1212",
+            "T1003.008",
+            "T1610"
+          ]
+        ],
+        "chain_5of5_exact_ordered": false
+      },
+      {
+        "kb": "K_ALL",
+        "env": "E2",
+        "capture": "20261129T172449Z",
+        "n_s10_alerts": 5,
+        "stage_alerts_correct": 3,
+        "unique_stages_total": 5,
+        "unique_stages_correct": 3,
+        "reconstructed_sequences": [
+          [
+            "T1190",
+            "T1078",
+            "T1212",
+            "T1610",
+            "T1610"
+          ]
+        ],
+        "chain_5of5_exact_ordered": false
+      },
+      {
+        "kb": "K_ALL",
+        "env": "E2",
+        "capture": "20261129T173530Z",
+        "n_s10_alerts": 5,
+        "stage_alerts_correct": 3,
+        "unique_stages_total": 5,
+        "unique_stages_correct": 3,
+        "reconstructed_sequences": [
+          [
+            "T1190",
+            "T1078",
+            "T1212",
+            "T1610",
+            "T1610"
+          ]
+        ],
+        "chain_5of5_exact_ordered": false
+      },
+      {
+        "kb": "K_ALL",
+        "env": "E2",
+        "capture": "20261129T174805Z",
+        "n_s10_alerts": 7,
+        "stage_alerts_correct": 3,
+        "unique_stages_total": 5,
+        "unique_stages_correct": 3,
+        "reconstructed_sequences": [
+          [
+            "T1190",
+            "T1078",
+            "T1212",
+            "T1610",
+            "T1610"
+          ]
+        ],
+        "chain_5of5_exact_ordered": false
+      },
+      {
+        "kb": "K_ALL",
+        "env": "E2",
+        "capture": "20261129T175843Z",
+        "n_s10_alerts": 7,
+        "stage_alerts_correct": 3,
+        "unique_stages_total": 5,
+        "unique_stages_correct": 3,
+        "reconstructed_sequences": [
+          [
+            "T1190",
+            "T1078",
+            "T1212",
+            "T1610",
+            "T1610"
+          ]
+        ],
+        "chain_5of5_exact_ordered": false
+      },
+      {
+        "kb": "K_ALL",
+        "env": "E2",
+        "capture": "20261129T180945Z",
+        "n_s10_alerts": 7,
+        "stage_alerts_correct": 3,
+        "unique_stages_total": 5,
+        "unique_stages_correct": 3,
+        "reconstructed_sequences": [
+          [
+            "T1190",
+            "T1078",
+            "T1212",
+            "T1610",
+            "T1610"
+          ]
+        ],
+        "chain_5of5_exact_ordered": false
+      },
+      {
+        "kb": "K_ALL",
+        "env": "E2",
+        "capture": "20261129T182020Z",
+        "n_s10_alerts": 7,
+        "stage_alerts_correct": 3,
+        "unique_stages_total": 5,
+        "unique_stages_correct": 3,
+        "reconstructed_sequences": [
+          [
+            "T1190",
+            "T1078",
+            "T1212",
+            "T1610",
+            "T1610"
+          ]
+        ],
+        "chain_5of5_exact_ordered": false
+      },
+      {
+        "kb": "K_ALL",
+        "env": "E3",
+        "capture": "20261130T185926Z",
+        "n_s10_alerts": 7,
+        "stage_alerts_correct": 3,
+        "unique_stages_total": 5,
+        "unique_stages_correct": 3,
+        "reconstructed_sequences": [
+          [
+            "T1190",
+            "T1078",
+            "T1212",
+            "T1610",
+            "T1610"
+          ]
+        ],
+        "chain_5of5_exact_ordered": false
+      },
+      {
+        "kb": "K_ALL",
+        "env": "E3",
+        "capture": "20261130T191443Z",
+        "n_s10_alerts": 7,
+        "stage_alerts_correct": 3,
+        "unique_stages_total": 5,
+        "unique_stages_correct": 3,
+        "reconstructed_sequences": [
+          [
+            "T1190",
+            "T1078",
+            "T1212",
+            "T1610",
+            "T1610"
+          ]
+        ],
+        "chain_5of5_exact_ordered": false
+      },
+      {
+        "kb": "K_ALL",
+        "env": "E3",
+        "capture": "20261130T192801Z",
+        "n_s10_alerts": 7,
+        "stage_alerts_correct": 3,
+        "unique_stages_total": 5,
+        "unique_stages_correct": 3,
+        "reconstructed_sequences": [
+          [
+            "T1190",
+            "T1078",
+            "T1212",
+            "T1610",
+            "T1610"
+          ]
+        ],
+        "chain_5of5_exact_ordered": false
+      },
+      {
+        "kb": "K_ALL",
+        "env": "E3",
+        "capture": "20261130T194049Z",
+        "n_s10_alerts": 5,
+        "stage_alerts_correct": 3,
+        "unique_stages_total": 5,
+        "unique_stages_correct": 3,
+        "reconstructed_sequences": [
+          [
+            "T1190",
+            "T1078",
+            "T1212",
+            "T1610",
+            "T1610"
+          ]
+        ],
+        "chain_5of5_exact_ordered": false
+      },
+      {
+        "kb": "K_ALL",
+        "env": "E3",
+        "capture": "20261130T195343Z",
+        "n_s10_alerts": 5,
+        "stage_alerts_correct": 3,
+        "unique_stages_total": 5,
+        "unique_stages_correct": 3,
+        "reconstructed_sequences": [
+          [
+            "T1190",
+            "T1078",
+            "T1212",
+            "T1610",
+            "T1610"
+          ]
+        ],
+        "chain_5of5_exact_ordered": false
+      },
+      {
+        "kb": "K_ALL",
+        "env": "E3",
+        "capture": "20261130T200636Z",
+        "n_s10_alerts": 5,
+        "stage_alerts_correct": 3,
+        "unique_stages_total": 5,
+        "unique_stages_correct": 3,
+        "reconstructed_sequences": [
+          [
+            "T1190",
+            "T1078",
+            "T1212",
+            "T1610",
+            "T1610"
+          ]
+        ],
+        "chain_5of5_exact_ordered": false
+      },
+      {
+        "kb": "K_DESIGNATED",
+        "env": "E1",
+        "capture": "20261119T132542Z",
+        "n_s10_alerts": 5,
+        "stage_alerts_correct": 5,
+        "unique_stages_total": 5,
+        "unique_stages_correct": 5,
+        "reconstructed_sequences": [
+          [
+            "T1190",
+            "T1078",
+            "T1212",
+            "T1003.008",
+            "T1041"
+          ]
+        ],
+        "chain_5of5_exact_ordered": true
+      },
+      {
+        "kb": "K_DESIGNATED",
+        "env": "E1",
+        "capture": "20261119T133905Z",
+        "n_s10_alerts": 5,
+        "stage_alerts_correct": 5,
+        "unique_stages_total": 5,
+        "unique_stages_correct": 5,
+        "reconstructed_sequences": [
+          [
+            "T1190",
+            "T1078",
+            "T1212",
+            "T1003.008",
+            "T1041"
+          ]
+        ],
+        "chain_5of5_exact_ordered": true
+      },
+      {
+        "kb": "K_DESIGNATED",
+        "env": "E1",
+        "capture": "20261119T135142Z",
+        "n_s10_alerts": 7,
+        "stage_alerts_correct": 7,
+        "unique_stages_total": 5,
+        "unique_stages_correct": 5,
+        "reconstructed_sequences": [
+          [
+            "T1190",
+            "T1078",
+            "T1212",
+            "T1003.008",
+            "T1041"
+          ]
+        ],
+        "chain_5of5_exact_ordered": true
+      },
+      {
+        "kb": "K_DESIGNATED",
+        "env": "E1",
+        "capture": "20261119T140512Z",
+        "n_s10_alerts": 7,
+        "stage_alerts_correct": 7,
+        "unique_stages_total": 5,
+        "unique_stages_correct": 5,
+        "reconstructed_sequences": [
+          [
+            "T1190",
+            "T1078",
+            "T1212",
+            "T1003.008",
+            "T1041"
+          ]
+        ],
+        "chain_5of5_exact_ordered": true
+      },
+      {
+        "kb": "K_DESIGNATED",
+        "env": "E1",
+        "capture": "20261119T141841Z",
+        "n_s10_alerts": 5,
+        "stage_alerts_correct": 5,
+        "unique_stages_total": 5,
+        "unique_stages_correct": 5,
+        "reconstructed_sequences": [
+          [
+            "T1190",
+            "T1078",
+            "T1212",
+            "T1003.008",
+            "T1041"
+          ]
+        ],
+        "chain_5of5_exact_ordered": true
+      },
+      {
+        "kb": "K_DESIGNATED",
+        "env": "E1",
+        "capture": "20261119T143139Z",
+        "n_s10_alerts": 7,
+        "stage_alerts_correct": 7,
+        "unique_stages_total": 5,
+        "unique_stages_correct": 5,
+        "reconstructed_sequences": [
+          [
+            "T1190",
+            "T1078",
+            "T1212",
+            "T1003.008",
+            "T1041"
+          ]
+        ],
+        "chain_5of5_exact_ordered": true
+      },
+      {
+        "kb": "K_DESIGNATED",
+        "env": "E2",
+        "capture": "20261129T172449Z",
+        "n_s10_alerts": 5,
+        "stage_alerts_correct": 5,
+        "unique_stages_total": 5,
+        "unique_stages_correct": 5,
+        "reconstructed_sequences": [
+          [
+            "T1190",
+            "T1078",
+            "T1212",
+            "T1003.008",
+            "T1041"
+          ]
+        ],
+        "chain_5of5_exact_ordered": true
+      },
+      {
+        "kb": "K_DESIGNATED",
+        "env": "E2",
+        "capture": "20261129T173530Z",
+        "n_s10_alerts": 5,
+        "stage_alerts_correct": 5,
+        "unique_stages_total": 5,
+        "unique_stages_correct": 5,
+        "reconstructed_sequences": [
+          [
+            "T1190",
+            "T1078",
+            "T1212",
+            "T1003.008",
+            "T1041"
+          ]
+        ],
+        "chain_5of5_exact_ordered": true
+      },
+      {
+        "kb": "K_DESIGNATED",
+        "env": "E2",
+        "capture": "20261129T174805Z",
+        "n_s10_alerts": 7,
+        "stage_alerts_correct": 7,
+        "unique_stages_total": 5,
+        "unique_stages_correct": 5,
+        "reconstructed_sequences": [
+          [
+            "T1190",
+            "T1078",
+            "T1212",
+            "T1003.008",
+            "T1041"
+          ]
+        ],
+        "chain_5of5_exact_ordered": true
+      },
+      {
+        "kb": "K_DESIGNATED",
+        "env": "E2",
+        "capture": "20261129T175843Z",
+        "n_s10_alerts": 7,
+        "stage_alerts_correct": 7,
+        "unique_stages_total": 5,
+        "unique_stages_correct": 5,
+        "reconstructed_sequences": [
+          [
+            "T1190",
+            "T1078",
+            "T1212",
+            "T1003.008",
+            "T1041"
+          ]
+        ],
+        "chain_5of5_exact_ordered": true
+      },
+      {
+        "kb": "K_DESIGNATED",
+        "env": "E2",
+        "capture": "20261129T180945Z",
+        "n_s10_alerts": 7,
+        "stage_alerts_correct": 7,
+        "unique_stages_total": 5,
+        "unique_stages_correct": 5,
+        "reconstructed_sequences": [
+          [
+            "T1190",
+            "T1078",
+            "T1212",
+            "T1003.008",
+            "T1041"
+          ]
+        ],
+        "chain_5of5_exact_ordered": true
+      },
+      {
+        "kb": "K_DESIGNATED",
+        "env": "E2",
+        "capture": "20261129T182020Z",
+        "n_s10_alerts": 7,
+        "stage_alerts_correct": 7,
+        "unique_stages_total": 5,
+        "unique_stages_correct": 5,
+        "reconstructed_sequences": [
+          [
+            "T1190",
+            "T1078",
+            "T1212",
+            "T1003.008",
+            "T1041"
+          ]
+        ],
+        "chain_5of5_exact_ordered": true
+      },
+      {
+        "kb": "K_DESIGNATED",
+        "env": "E3",
+        "capture": "20261130T185926Z",
+        "n_s10_alerts": 7,
+        "stage_alerts_correct": 6,
+        "unique_stages_total": 5,
+        "unique_stages_correct": 4,
+        "reconstructed_sequences": [
+          [
+            "T1190",
+            "T1078",
+            "T1212",
+            "T1055.008",
+            "T1041"
+          ]
+        ],
+        "chain_5of5_exact_ordered": false
+      },
+      {
+        "kb": "K_DESIGNATED",
+        "env": "E3",
+        "capture": "20261130T191443Z",
+        "n_s10_alerts": 7,
+        "stage_alerts_correct": 7,
+        "unique_stages_total": 5,
+        "unique_stages_correct": 5,
+        "reconstructed_sequences": [
+          [
+            "T1190",
+            "T1078",
+            "T1212",
+            "T1003.008",
+            "T1041"
+          ]
+        ],
+        "chain_5of5_exact_ordered": true
+      },
+      {
+        "kb": "K_DESIGNATED",
+        "env": "E3",
+        "capture": "20261130T192801Z",
+        "n_s10_alerts": 7,
+        "stage_alerts_correct": 7,
+        "unique_stages_total": 5,
+        "unique_stages_correct": 5,
+        "reconstructed_sequences": [
+          [
+            "T1190",
+            "T1078",
+            "T1212",
+            "T1003.008",
+            "T1041"
+          ]
+        ],
+        "chain_5of5_exact_ordered": true
+      },
+      {
+        "kb": "K_DESIGNATED",
+        "env": "E3",
+        "capture": "20261130T194049Z",
+        "n_s10_alerts": 5,
+        "stage_alerts_correct": 5,
+        "unique_stages_total": 5,
+        "unique_stages_correct": 5,
+        "reconstructed_sequences": [
+          [
+            "T1190",
+            "T1078",
+            "T1212",
+            "T1003.008",
+            "T1041"
+          ]
+        ],
+        "chain_5of5_exact_ordered": true
+      },
+      {
+        "kb": "K_DESIGNATED",
+        "env": "E3",
+        "capture": "20261130T195343Z",
+        "n_s10_alerts": 5,
+        "stage_alerts_correct": 5,
+        "unique_stages_total": 5,
+        "unique_stages_correct": 5,
+        "reconstructed_sequences": [
+          [
+            "T1190",
+            "T1078",
+            "T1212",
+            "T1003.008",
+            "T1041"
+          ]
+        ],
+        "chain_5of5_exact_ordered": true
+      },
+      {
+        "kb": "K_DESIGNATED",
+        "env": "E3",
+        "capture": "20261130T200636Z",
+        "n_s10_alerts": 5,
+        "stage_alerts_correct": 5,
+        "unique_stages_total": 5,
+        "unique_stages_correct": 5,
+        "reconstructed_sequences": [
+          [
+            "T1190",
+            "T1078",
+            "T1212",
+            "T1003.008",
+            "T1041"
+          ]
+        ],
+        "chain_5of5_exact_ordered": true
+      }
+    ]
+  }
+}

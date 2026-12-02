@@ -1,0 +1,20 @@
+scenario,action,targeted_falco_rule,falco_rule_file,technique,tactic,target_service,severity,criticality,expected_route,expected_alert
+S11,Interactive shell via `docker exec -it ... sh`,Terminal shell in container,stable,T1059,Execution,webapp,3,4,analyst,yes
+S12,"`grep -r ""BEGIN RSA PRIVATE"" /` and `find / -name id_rsa`",Search Private Keys or Passwords,stable,T1552.001,Credential Access,webapp,4,4,admin,yes
+S13,Run a binary from a memfd (Python `os.memfd_create` + exec),Fileless execution via memfd_create,stable,T1620,Defense Evasion,webapp,4,4,admin,yes
+S14,`gdb -p` / `strace -p` attach to the service process,PTRACE attached to process,stable,T1055.008,Privilege Escalation,authservice,5,5,admin,yes
+S15,Open a raw packet socket (`tcpdump -i eth0 -c 5`),Packet socket created in container,stable,T1557.002,Credential Access,logcollector,3,3,auto,yes
+S16,`shred`/`rm -rf` on a copy of the data directory,Remove Bulk Data from Disk,stable,T1485,Impact,database,5,5,admin,yes
+S17,Copy a script to `/dev/shm` and execute it,Execution from /dev/shm,stable,T1059.004,Execution,dashboard,3,3,auto,yes
+S18,Add a crontab entry,Schedule Cron Jobs,incubating,T1053.003,Execution,webapp,4,4,admin,yes
+S19,Append a line to `~/.bashrc`,Modify Shell Configuration File,incubating,T1546.004,Persistence,authservice,4,5,admin,yes
+S20,`useradd` a new account,User mgmt binaries,incubating,T1098,Persistence,database,4,5,admin,no
+S21,`chmod u+s` on a copied binary,Set Setuid or Setgid bit,incubating,T1548.001,Privilege Escalation,webapp,4,4,admin,yes
+S22,`scp` a file to another lab container,Launch Remote File Copy Tools in Container,incubating,T1020,Exfiltration,database,5,5,admin,yes
+S23,Append a key to `~/.ssh/authorized_keys`,Adding ssh keys to authorized_keys,incubating,T1098.004,Persistence,webapp,4,4,admin,yes
+S24,`cat /proc/1/environ`,Read environment variable from /proc files,incubating,T1083,Discovery,logcollector,2,3,auto,yes
+S25,`nmap` scan of the lab subnet,Launch Suspicious Network Tool in Container,incubating,T1059,Execution,dashboard,2,3,auto,yes
+S26,Create a hidden directory and file,Create Hidden Files or Directories,sandbox,T1564.001,Defense Evasion,logcollector,3,3,auto,no
+S27,`echo ... | base64 -d | sh`,Decoding Payload in Container,sandbox,T1132,Command and Control,webapp,4,4,admin,yes
+S28,`rm ~/.bash_history`,Delete or rename shell history,incubating,T1070,Defense Evasion,authservice,3,5,admin,yes
+S29,`mount` inside a privileged debug container (disposable VM only),Mount Launched in Privileged Container,incubating,T1611,Privilege Escalation,debug (privileged),5,3,admin,yes

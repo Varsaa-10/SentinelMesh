@@ -86,7 +86,7 @@ MINILM_CHECKSUMS: Dict[str, Tuple[str, str]] = {
     ),
     "tokenizer.json": (
         "tokenizer.json",
-        "da0e79933b9ed51798a3ae7893d3c5fa4a201126cef75586296df9b4d2c62a0",
+        "da0e79933b9ed51798a3ae27893d3c5fa4a201126cef75586296df9b4d2c62a0",
     ),
 }
 

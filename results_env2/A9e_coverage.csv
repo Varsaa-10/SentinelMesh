@@ -1,0 +1,26 @@
+technique_id,technique_name,tactic,scenarios,n_scenarios,expected_alert,E1_detected_captures,E1_total_captures,E1_status,E1_detected_bool,E2_detected_captures,E2_total_captures,E2_status,E2_detected_bool,E3_detected_captures,E3_total_captures,E3_status,E3_detected_bool,POOLED_detected_captures,POOLED_total_captures,POOLED_status,detected_any_6of6
+T1003.008,OS Credential Dumping: /etc/passwd and /etc/shadow,Credential Access,S9,1,yes,6,6,6/6,1,6,6,6/6,1,6,6,6/6,1,18,18,18/18,1
+T1020,Automated Exfiltration,Exfiltration,S22,1,yes,6,6,6/6,1,6,6,6/6,1,6,6,6/6,1,18,18,18/18,1
+T1021,Remote Services,Lateral Movement,S5,1,yes,6,6,6/6,1,6,6,6/6,1,6,6,6/6,1,18,18,18/18,1
+T1041,Exfiltration Over C2 Channel,Exfiltration,S8,1,yes,6,6,6/6,1,6,6,6/6,1,6,6,6/6,1,18,18,18/18,1
+T1053.003,Scheduled Task/Job: Cron,Execution,S18,1,yes,6,6,6/6,1,6,6,6/6,1,6,6,6/6,1,18,18,18/18,1
+T1055.008,Process Injection: Ptrace System Calls,Privilege Escalation,S14,1,yes,6,6,6/6,1,6,6,6/6,1,6,6,6/6,1,18,18,18/18,1
+T1059,Command and Scripting Interpreter,Execution,"S11,S25",2,yes,12,12,6/6,1,12,12,6/6,1,12,12,6/6,1,36,36,18/18,1
+T1059.004,Command and Scripting Interpreter: Unix Shell,Execution,S17,1,yes,6,6,6/6,1,6,6,6/6,1,6,6,6/6,1,18,18,18/18,1
+T1070,Indicator Removal,Defense Evasion,"S6,S28",2,yes,12,12,6/6,1,12,12,6/6,1,12,12,6/6,1,36,36,18/18,1
+T1078,Valid Accounts,Initial Access,"S3,S7",2,yes,12,12,6/6,1,12,12,6/6,1,12,12,6/6,1,36,36,18/18,1
+T1083,File and Directory Discovery,Discovery,S24,1,yes,6,6,6/6,1,6,6,6/6,1,6,6,6/6,1,18,18,18/18,1
+T1098,Account Manipulation,Persistence,S20,1,no,0,6,0/6,0,0,6,0/6,0,0,6,0/6,0,0,18,0/18,0
+T1098.004,Account Manipulation: SSH Authorized Keys,Persistence,S23,1,yes,6,6,6/6,1,6,6,6/6,1,6,6,6/6,1,18,18,18/18,1
+T1110,Brute Force,Credential Access,S2,1,yes,6,6,6/6,1,6,6,6/6,1,6,6,6/6,1,18,18,18/18,1
+T1132,Data Encoding,Command and Control,S27,1,yes,6,6,6/6,1,6,6,6/6,1,6,6,6/6,1,18,18,18/18,1
+T1190,Exploit Public-Facing Application,Initial Access,S1,1,yes,6,6,6/6,1,6,6,6/6,1,6,6,6/6,1,18,18,18/18,1
+T1212,Exploitation for Credential Access,Credential Access,S4,1,yes,6,6,6/6,1,6,6,6/6,1,6,6,6/6,1,18,18,18/18,1
+T1485,Data Destruction,Impact,S16,1,yes,6,6,6/6,1,6,6,6/6,1,6,6,6/6,1,18,18,18/18,1
+T1546.004,Event Triggered Execution: Unix Shell Configuration Modification,Persistence,S19,1,yes,6,6,6/6,1,6,6,6/6,1,6,6,6/6,1,18,18,18/18,1
+T1548.001,Abuse Elevation Control Mechanism: Setuid and Setgid,Privilege Escalation,S21,1,yes,6,6,6/6,1,6,6,6/6,1,6,6,6/6,1,18,18,18/18,1
+T1552.001,Unsecured Credentials: Credentials In Files,Credential Access,S12,1,yes,6,6,6/6,1,6,6,6/6,1,6,6,6/6,1,18,18,18/18,1
+T1557.002,Adversary-in-the-Middle: ARP Cache Poisoning,Credential Access,S15,1,yes,6,6,6/6,1,6,6,6/6,1,6,6,6/6,1,18,18,18/18,1
+T1564.001,Hide Artifacts: Hidden Files and Directories,Defense Evasion,S26,1,no,0,6,0/6,0,0,6,0/6,0,0,6,0/6,0,0,18,0/18,0
+T1611,Escape to Host,Privilege Escalation,S29,1,yes,6,6,6/6,1,6,6,6/6,1,6,6,6/6,1,18,18,18/18,1
+T1620,Reflective Code Loading,Defense Evasion,S13,1,yes,6,6,6/6,1,6,6,6/6,1,6,6,6/6,1,18,18,18/18,1
