@@ -1,0 +1,30 @@
+scenario,technique_id,tactic,cve,cvss_matched,target_container,target_service,in_compose_yml,plan_severity,gt_severity,derived_severity,plan_criticality,gt_criticality,derived_criticality,plan_expected_route,derived_impact_route_safe_fallback5
+S1,T1190,Initial Access,,,sentinelmesh-webapp,webapp,True,5,5,4,4,4,3,admin,analyst
+S2,T1110,Credential Access,,,sentinelmesh-webapp,webapp,True,3,3,4,4,4,3,analyst,analyst
+S3,T1078,Initial Access,,,sentinelmesh-authservice,authservice,True,4,4,4,5,5,4,admin,admin
+S4,T1212,Credential Access,CVE-2022-29217,7.5,sentinelmesh-authservice,authservice,True,5,5,4,5,5,4,admin,admin
+S5,T1021,Lateral Movement,,,sentinelmesh-database,database,True,4,4,4,5,5,5,admin,admin
+S6,T1070,Defense Evasion,,,sentinelmesh-logcollector,logcollector,True,4,4,3,3,3,1,analyst,auto
+S7,T1078,Initial Access,,,sentinelmesh-dashboard,dashboard,True,4,4,4,3,3,4,analyst,admin
+S8,T1041,Exfiltration,,,sentinelmesh-webapp,webapp,True,5,5,5,4,4,3,admin,admin
+S9,T1003.008,Credential Access,,,sentinelmesh-webapp,webapp,True,5,5,4,4,5,3,admin,analyst
+S10,"N/A — composite of T1190, T1078, T1212, T1003.008, T1041",Multiple (chained),CVE-2022-29217 (stage 3),,"sentinelmesh-webapp, sentinelmesh-authservice","webapp, authservice",False,5,5,3,5,5,,admin,admin
+S11,T1059,Execution,,,sentinelmesh-webapp,webapp,True,3,3,4,4,4,3,analyst,analyst
+S12,T1552.001,Credential Access,,,sentinelmesh-webapp,webapp,True,4,4,4,4,4,3,admin,analyst
+S13,T1620,Defense Evasion,,,sentinelmesh-webapp,webapp,True,4,4,3,4,4,3,admin,auto
+S14,T1055.008,Privilege Escalation,,,sentinelmesh-authservice,authservice,True,5,5,4,5,5,4,admin,admin
+S15,T1557.002,Credential Access,,,sentinelmesh-logcollector,logcollector,True,3,3,4,3,3,1,auto,auto
+S16,T1485,Impact,,,sentinelmesh-database,database,True,5,5,5,5,5,5,admin,admin
+S17,T1059.004,Execution,,,sentinelmesh-dashboard,dashboard,True,3,3,4,3,3,4,auto,admin
+S18,T1053.003,Execution,,,sentinelmesh-webapp,webapp,True,4,4,4,4,4,3,admin,analyst
+S19,T1546.004,Persistence,,,sentinelmesh-authservice,authservice,True,4,4,3,5,5,4,admin,analyst
+S20,T1098,Persistence,,,sentinelmesh-database,database,True,4,4,3,5,5,5,admin,admin
+S21,T1548.001,Privilege Escalation,,,sentinelmesh-webapp,webapp,True,4,4,4,4,4,3,admin,analyst
+S22,T1020,Exfiltration,,,sentinelmesh-database,database,True,5,5,5,5,5,5,admin,admin
+S23,T1098.004,Persistence,,,sentinelmesh-webapp,webapp,True,4,4,3,4,4,3,admin,auto
+S24,T1083,Discovery,,,sentinelmesh-logcollector,logcollector,True,2,2,2,3,3,1,auto,auto
+S25,T1059,Execution,,,sentinelmesh-dashboard,dashboard,True,2,2,4,3,3,4,auto,admin
+S26,T1564.001,Defense Evasion,,,sentinelmesh-logcollector,logcollector,True,3,3,3,3,3,1,auto,auto
+S27,T1132,Command and Control,,,sentinelmesh-webapp,webapp,True,4,4,3,4,4,3,admin,auto
+S28,T1070,Defense Evasion,,,sentinelmesh-authservice,authservice,True,3,3,3,5,5,4,admin,analyst
+S29,T1611,Privilege Escalation,,,sentinelmesh-debug,debug,False,5,5,4,3,3,,admin,admin
